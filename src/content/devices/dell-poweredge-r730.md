@@ -60,7 +60,7 @@ Power supply choices include Titanium 750 W AC, Platinum 495 W, 750 W or 1100 W 
 
 ## How much power does an R730 use in a homelab?
 
-Our estimate is about 80 W idle and 240 W at typical load; the maximum in our catalogue is 750 W. Running 24/7 at typical draw that is about 175 kWh a month, or about €53 at €0.30/kWh. Fewer DIMMs, one CPU and SSDs instead of spinning disks pull the real figure down, so measure at the wall before you plan a rack around it.
+Our estimates are about 80 W idle, 240 W at typical load and 750 W at most. Running 24/7 at typical draw that is about 175 kWh a month, or about €53 at €0.30/kWh. Fewer DIMMs, one CPU and SSDs instead of spinning disks pull the real figure down, so measure at the wall before you plan a rack around it.
 
 ## What are the key R730 versus R740 differences?
 

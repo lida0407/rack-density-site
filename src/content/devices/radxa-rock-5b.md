@@ -1,7 +1,7 @@
 ---
 device: "sbc/radxa/rock-5b"
 title: "Radxa ROCK 5B (ROCK 5 Model B) Specs, Power and Storage"
-description: "Radxa ROCK 5B (ROCK 5 Model B) specs: RK3588 with 8 cores, up to 16 GB RAM, M.2 NVMe, 2.5GbE, 30 W+ USB-C power and about 7 W typical draw."
+description: "Radxa ROCK 5B (ROCK 5 Model B) specs: RK3588 with 8 cores, up to 16 GB RAM, M.2 NVMe, 2.5GbE, 30 W+ USB-C power and about 7 W typical draw (our estimate)."
 aka: ["ROCK 5 Model B", "Rock 5B"]
 updated: "2026-12-01"
 faq:
@@ -14,7 +14,7 @@ faq:
   - q: "Which power supply does Radxa recommend?"
     a: "A USB-C supply rated above 30 W. Radxa recommends its own PD 30W adapter and names a 12 V / 4 A USB-C adapter as a suitable example."
   - q: "How much electricity does ROCK 5B use continuously?"
-    a: "At the catalogue typical draw of 7 W, it uses about 5 kWh a month. That is about €2 a month at €0.30/kWh."
+    a: "At our estimated typical draw of 7 W, running 24/7 uses about 5 kWh a month. That is about €2 a month at €0.30/kWh."
   - q: "Which operating systems does Radxa list?"
     a: "Radxa lists Debian-based Radxa OS and Android, plus third-party systems including Armbian and FydeOS."
 sources:
@@ -60,6 +60,6 @@ USB-C power supports PD 2.0 at 9 V, 12 V, 15 V or 20 V with 2 A, or a fixed 5 to
 
 ## What does it cost to run 24/7, and which systems run on it?
 
-Catalogue draw is 2.2 W idle, 7 W typical and 18 W maximum. At typical draw, running 24/7 uses about 5 kWh a month, roughly €2 at €0.30/kWh.
+Our estimates are about 2.2 W idle, 7 W typical and 18 W at most. At typical draw, running 24/7 uses about 5 kWh a month, roughly €2 at €0.30/kWh.
 
 Radxa lists Debian-based Radxa OS and Android, alongside third-party Armbian and FydeOS.

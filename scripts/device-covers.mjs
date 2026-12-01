@@ -56,7 +56,7 @@ const sbc = (x, y, w) => {
 
 const DEVICES = {
   'radxa-rock-5b': { name: 'Radxa ROCK 5B', draw: () => sbc(70, 210, 430),
-    lines: ['RK3588, 8 cores (4× A76 + 4× A55)', '4 / 8 / 16 GB LPDDR4X', 'M.2 M key PCIe 3.0 x4 NVMe', '2.5 GbE · 2× HDMI out · HDMI in', 'USB-C PD power, 30 W+ adapter', 'about 7 W typical'] },
+    lines: ['RK3588, 8 cores (4× A76 + 4× A55)', '4 / 8 / 16 GB LPDDR4X', 'M.2 M key PCIe 3.0 x4 NVMe', '2.5 GbE · 2× HDMI out · HDMI in', 'USB-C PD power, 30 W+ adapter', 'about 7 W typical (estimate)'] },
   'dell-poweredge-r730': { name: 'Dell PowerEdge R730', draw: () => server2u(40, 300, 560, 8),
     lines: ['2U, 2× Xeon E5-2600 v3 / v4', '24 DIMMs DDR4, up to 3 TB', '8× 3.5" or 16× 2.5" bays', 'up to 7 PCIe 3.0 slots', 'iDRAC8 · 495 to 1100 W PSUs', 'about 240 W typical (estimate)'] },
   'dell-poweredge-r740': { name: 'Dell PowerEdge R740', draw: () => server2u(40, 300, 560, 16),

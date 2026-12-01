@@ -56,7 +56,7 @@ Network daughter card options are four 1GbE ports, two 10GbE plus two 1GbE ports
 
 AC options include Titanium 750 W and Platinum 495 W, 750 W, 1100 W, 1600 W, 2000 W or 2400 W supplies. DC options are Gold 1100 W at −48 VDC, plus 750 W at 240 VDC and 1100 W at 380 VDC, which Dell sells in China and Japan only.
 
-Our estimate is about 85 W idle and 280 W typical; the maximum in our catalogue is 750 W. Running 24/7 at typical draw that is about 204 kWh a month, or about €61 at €0.30/kWh. GPUs, a second CPU and a full set of drives move it up fast.
+Our estimates are about 85 W idle, 280 W typical and 750 W at most. Running 24/7 at typical draw that is about 204 kWh a month, or about €61 at €0.30/kWh. GPUs, a second CPU and a full set of drives move it up fast.
 
 ## How deep must the rack and rail mounting be?
 
