@@ -33,7 +33,9 @@ export const INDEX_DEVICES = ['/devices/sbc/radxa/rock-5b/', '/devices/server/de
   '/devices/switch/dell/s5248f-on/',
   '/devices/ups/apc/back-ups-pro-1500/',
   '/devices/ups/cyberpower/cp1500pfclcd/',
-]; // the rest of /devices/<category>/ (27) and /devices/<category>/<brand>/<device>/ (247) stays held
+  // SEO/GEO job sd791e973a6ba8ce95ec (2026-12-01, Dali): Uniflair note checked against Schneider brochures and catalogues.
+  '/devices/crah/schneider/uniflair-mbc/',
+]; // the rest of /devices/<category>/ (27) and /devices/<category>/<brand>/<device>/ (246) stays held
 export const INDEX_WORLD = false;   // /dc/world/<country>/<site>/ (129) and /dc/world/{data,estates,imagined}/
 export const INDEX_LOCALES = false; // every /de/ and /zh/ page; while held there is no hreflang to them either
 
