@@ -11,7 +11,29 @@
 // scripts/check-dist.mjs.
 // Reopened 2026-12-01 (Dali, SEO/GEO job tp9rokfabf334t8j3yvp): models with hand-written, vendor-checked notes (src/content/devices/).
 export const INDEX_DEVICES = ['/devices/sbc/radxa/rock-5b/', '/devices/server/dell/poweredge-r730/', '/devices/server/dell/poweredge-r740/',
-  '/devices/mini-pc/dell/optiplex-7060-micro/']; // the rest of /devices/<category>/ (27) and /devices/<category>/<brand>/<device>/ (247) stays held
+  '/devices/mini-pc/dell/optiplex-7060-micro/',
+  // Batch 2 (2026-12-01, Dali): the next 20 models by Google impressions, each with vendor-checked notes.
+  '/devices/drive/samsung/pm9a3-384tb-u2/',
+  '/devices/fire-detection/xtralis/vesda-vlf/',
+  '/devices/fire-suppression/fike/ecaro-25/',
+  '/devices/mini-pc/dell/optiplex-7010-micro/',
+  '/devices/mini-pc/hp/elitedesk-800-g9-mini/',
+  '/devices/mini-pc/lenovo/thinkcentre-m720q-tiny/',
+  '/devices/mini-pc/lenovo/thinkcentre-m75q-tiny/',
+  '/devices/mini-pc/lenovo/thinkcentre-m90q-tiny/',
+  '/devices/mini-pc/lenovo/thinkcentre-m920q-tiny/',
+  '/devices/server/cisco/ucs-c240-m7/',
+  '/devices/server/dell/poweredge-r630/',
+  '/devices/server/huawei/atlas-800t-a2/',
+  '/devices/server/lenovo/thinksystem-sr650-v3/',
+  '/devices/server/nvidia/dgx-h100/',
+  '/devices/server/nvidia/dgx-h200/',
+  '/devices/storage/dell/powerstore-500t/',
+  '/devices/switch/cisco/nexus-9364d-gx2a/',
+  '/devices/switch/dell/s5248f-on/',
+  '/devices/ups/apc/back-ups-pro-1500/',
+  '/devices/ups/cyberpower/cp1500pfclcd/',
+]; // the rest of /devices/<category>/ (27) and /devices/<category>/<brand>/<device>/ (247) stays held
 export const INDEX_WORLD = false;   // /dc/world/<country>/<site>/ (129) and /dc/world/{data,estates,imagined}/
 export const INDEX_LOCALES = false; // every /de/ and /zh/ page; while held there is no hreflang to them either
 

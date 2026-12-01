@@ -33,6 +33,8 @@ const deviceNotes = defineCollection({
     aka: z.array(z.string()).default([]),
     faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     sources: z.array(z.object({ title: z.string(), url: z.string().url() })).default([]),
+    // Cover drawing for scripts/device-covers.mjs (the first four notes keep theirs in the script).
+    cover: z.object({ kind: z.enum(['rack', 'mini-pc', 'sbc', 'tower', 'drive', 'cylinder', 'panel']), u: z.number().optional(), front: z.enum(['bays', 'ports', 'vents']).optional(), lines: z.array(z.string()).min(3).max(6) }).optional(),
   }),
 });
 
