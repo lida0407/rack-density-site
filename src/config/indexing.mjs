@@ -9,7 +9,9 @@
 // An open page is indexable and listed in sitemap.xml (unless SITEMAP_SKIP); a held one is neither. Section index pages
 // (/devices/, /dc/world/) are always open. Used by both layouts, src/i18n (hreflang), scripts/sitemap-single.mjs and
 // scripts/check-dist.mjs.
-export const INDEX_DEVICES = false; // /devices/<category>/ (27) and /devices/<category>/<brand>/<device>/ (247)
+// Reopened 2026-12-01 (Dali, SEO/GEO job tp9rokfabf334t8j3yvp): models with hand-written, vendor-checked notes (src/content/devices/).
+export const INDEX_DEVICES = ['/devices/sbc/radxa/rock-5b/', '/devices/server/dell/poweredge-r730/', '/devices/server/dell/poweredge-r740/',
+  '/devices/mini-pc/dell/optiplex-7060-micro/']; // the rest of /devices/<category>/ (27) and /devices/<category>/<brand>/<device>/ (247) stays held
 export const INDEX_WORLD = false;   // /dc/world/<country>/<site>/ (129) and /dc/world/{data,estates,imagined}/
 export const INDEX_LOCALES = false; // every /de/ and /zh/ page; while held there is no hreflang to them either
 
