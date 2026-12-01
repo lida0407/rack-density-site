@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Faq from '../../../components/Faq.astro';
 import SeeIn3D from '../../../components/SeeIn3D.astro';
+import YouTube from '../../../components/site/YouTube.astro';
 import { getCollection, render } from 'astro:content';
 import { u, abs } from '../../../lib/url';
 import { BRAND, SITE_URL } from '../../../config/brand';
@@ -32,6 +33,7 @@ const howto = d.howto && { '@context': 'https://schema.org', '@type': 'HowTo', n
       <p class="small muted">Updated <time datetime={iso(d.updated)}>{d.updated.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p>
       <div class="prose">
         <p class="answer">{d.answer}</p>
+        {d.video && <YouTube id={d.video} />}
         <Content />
         <SeeIn3D title={d.cta.title} body={d.cta.body} button={d.cta.button} utm={d.slug} />
         <Faq items={d.faq.map((f) => ({ q: f.q, a: f.a }))} />

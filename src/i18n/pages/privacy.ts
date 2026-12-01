@@ -15,7 +15,7 @@ export const en = {
   ] },
   site: {
     h2: 'This website',
-    analyticsOn: "We count visits with Cloudflare Web Analytics: no cookies, no browser storage, no fingerprinting. It records the page, the referring site, the country and the device type, and we only see totals. No other analytics, no ads, and no other third-party scripts except Cloudflare's bot check on the waitlist form.",
+    analyticsOn: "We count visits with Cloudflare Web Analytics: no cookies, no browser storage, no fingerprinting. It records the page, the referring site, the country and the device type, and we only see totals. No other analytics, no ads, and no other third-party scripts except Cloudflare's bot check on the waitlist form. Some pages show one of our YouTube videos: nothing loads from YouTube until you press play, and then the video plays from youtube-nocookie.com.",
     analyticsOff: "No analytics, no cookies, no ads and no third-party scripts (one exception: Cloudflare's bot check on the waitlist form, below).",
     hosting: " The site is hosted on Cloudflare Pages; Cloudflare receives your IP address to deliver and protect the pages, as described in Cloudflare's privacy policy.",
     items: [
@@ -58,7 +58,7 @@ export const de: Deep<typeof en> = {
   ] },
   site: {
     h2: 'Diese Website',
-    analyticsOn: 'Wir zählen Besuche mit Cloudflare Web Analytics: keine Cookies, kein Browserspeicher, kein Fingerprinting. Erfasst werden die Seite, die verweisende Website, das Land und der Gerätetyp, und wir sehen nur Summen. Keine andere Analyse, keine Werbung und keine anderen Skripte Dritter außer der Bot-Prüfung von Cloudflare im Formular der Warteliste.',
+    analyticsOn: 'Wir zählen Besuche mit Cloudflare Web Analytics: keine Cookies, kein Browserspeicher, kein Fingerprinting. Erfasst werden die Seite, die verweisende Website, das Land und der Gerätetyp, und wir sehen nur Summen. Keine andere Analyse, keine Werbung und keine anderen Skripte Dritter außer der Bot-Prüfung von Cloudflare im Formular der Warteliste. Einige Seiten zeigen eines unserer YouTube-Videos: Von YouTube wird nichts geladen, bis Sie auf Abspielen drücken; dann läuft das Video über youtube-nocookie.com.',
     analyticsOff: 'Keine Analyse, keine Cookies, keine Werbung und keine Skripte Dritter (eine Ausnahme: die Bot-Prüfung von Cloudflare im Formular der Warteliste, siehe unten).',
     hosting: ' Die Website wird bei Cloudflare Pages gehostet; Cloudflare erhält Ihre IP-Adresse, um die Seiten auszuliefern und zu schützen, wie in der Datenschutzerklärung von Cloudflare beschrieben.',
     items: [
@@ -101,7 +101,7 @@ export const zh: Deep<typeof en> = {
   ] },
   site: {
     h2: '本网站',
-    analyticsOn: '我们使用 Cloudflare Web Analytics 统计访问量：不使用 Cookie，不使用浏览器存储，不进行设备指纹识别。该服务记录访问页面、来源网站、国家或地区及设备类型，我们仅可查看汇总数据。除候补名单表单上的 Cloudflare 人机验证外，本网站不使用其他统计工具、广告或第三方脚本。',
+    analyticsOn: '我们使用 Cloudflare Web Analytics 统计访问量：不使用 Cookie，不使用浏览器存储，不进行设备指纹识别。该服务记录访问页面、来源网站、国家或地区及设备类型，我们仅可查看汇总数据。除候补名单表单上的 Cloudflare 人机验证外，本网站不使用其他统计工具、广告或第三方脚本。部分页面嵌入了我们的 YouTube 视频：在您点击播放之前不会从 YouTube 加载任何内容，点击后视频通过 youtube-nocookie.com 播放。',
     analyticsOff: '本网站不使用统计工具、Cookie、广告或第三方脚本（唯一例外为候补名单表单上的 Cloudflare 人机验证，详见下文）。',
     hosting: '本网站托管于 Cloudflare Pages；Cloudflare 会接收您的 IP 地址，用于传输和保护网页，详见 Cloudflare 隐私政策。',
     items: [

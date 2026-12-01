@@ -5,6 +5,7 @@
 // The earth script is one bundle for every locale: its templates, labels, country names and number format come from data-i18n.
 import Base from "../../../layouts/dc/Base.astro";
 import Faq from "../../../components/dc/Faq.astro";
+import YouTube from "../../../components/site/YouTube.astro";
 import { SITES, ESTATES, IMAGINED, REGIONS, TYPE_LABEL, KIND_LABEL, countryName } from "../../../lib/dc/world";
 import { u, abs, root, ORG_ID } from "../../../lib/dc/url";
 import { faqLd } from "../../../lib/dc/schema";
@@ -114,6 +115,10 @@ const worldI18n = JSON.stringify({
         <h2 id="wi-h">{t("index.imagined.h2")}</h2>
         <p class="small muted">{t("index.imagined.note", { IMAGINED_LABEL: w.imaginedLabel })}</p>
         <ul>{IMAGINED.map((g) => <li><a href={w.href(`world/imagined/${g.id}/`)}>{g.name}</a>{w.enOnly(`world/imagined/${g.id}/`)} <span class="wl-meta">{g.concept}</span> <button type="button" class="wl-est" data-estate={g.id}>{t("index.estates.open")}</button></li>)}</ul>
+      </section>}
+      {locale === "en" && <section class="wg-estates" aria-labelledby="wv-h">
+        <h2 id="wv-h">Watch: the earth in DC Sim</h2>
+        <div class="grid grid-2"><YouTube id="lgvTsZ6uRLY" /><YouTube id="SnrIXXvw8LM" /></div>
       </section>}
       <p class="wg-data"><a class="cs-btn cs-btn--secondary" href={w.href("world/data/")}>{t("index.btn.dataset")}</a> <a class="cs-btn cs-btn--primary" href={w.href("product/")}>{t("index.btn.product")}</a></p>
       <Faq items={faq} locale={locale} />

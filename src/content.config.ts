@@ -17,6 +17,8 @@ const learn = defineCollection({
     howto: z.object({ name: z.string(), totalTime: z.string().optional(), steps: z.array(z.object({ name: z.string(), text: z.string() })).min(2) }).optional(),
     related: z.array(z.string()).max(3).optional(),
     tools: z.array(z.string()).default(['/calculator']),
+    // One published YouTube video that shows the guide's topic (an id from src/config/youtube.ts), under the answer.
+    video: z.string().optional(),
   }),
 });
 const changelog = defineCollection({
