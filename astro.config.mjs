@@ -48,7 +48,10 @@ const DEVICE_UPDATED = new Map((existsSync('src/data/devices/public.json') ? JSO
   .map((d) => { const [c, v, m] = d.id.split('/'); return [`devices/${c.replace(/_/g, '-')}/${v}/${m}`, d.updated]; }));
 const lastmod = (url) => {
   const p = decodeURIComponent(new URL(url).pathname).slice(siteBase.length).replace(/\/$/, '');
-  if (DEVICE_UPDATED.has(p)) return new Date(DEVICE_UPDATED.get(p)).toISOString();
+  if (DEVICE_UPDATED.has(p)) { // catalog record date, or the last commit of the page's hand-written notes if newer
+    const rec = new Date(DEVICE_UPDATED.get(p)).toISOString(), note = lastmodFiles([`src/content/devices/${p.split('/').slice(-2).join('-')}.md`]);
+    return note && note > rec ? note : rec;
+  }
   if (p.startsWith('devices')) return lastmodFiles(['src/data/devices/public.json']);
   return lastmodFiles(sourcesFor(p));
 };

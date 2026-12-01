@@ -25,8 +25,9 @@ interface Props {
   noindex?: boolean;
   locale?: Locale;      // marketing/I18N.md: /de/dc/… and /zh/dc/…; `path` stays the English path relative to /dc/
   fallback?: boolean;   // some copy fell back to English → the shared "not translated yet" note
+  ogImage?: string;     // site-root path of a page's own 1200×630 card (e.g. "/dc/og/<guide>.png"); default: the DC hero still
 }
-const { title, description, path, jsonLd = [], crumbs = [], noindex = false, locale = "en", fallback = false } = Astro.props;
+const { title, description, path, jsonLd = [], crumbs = [], noindex = false, locale = "en", fallback = false, ogImage } = Astro.props;
 const sitePath = `/dc/${path}`.replace(/[?#].*$/, "");
 // A page held for review (DC_PREVIEW, /<locale>/dc/preview/…) is readable but noindex, outside hreflang and points to English.
 const preview = dcPreview(sitePath, locale);
@@ -36,7 +37,7 @@ const alts = isLive(locale) && !preview ? alternates(sitePath) : [];
 // Template sections and translated copies held back from search for now (src/config/indexing.mjs): noindex, follow.
 const hold = heldPage(sitePath, locale);
 const og = await getImage({ src: ogSrc, width: 1200, format: "jpg", quality: 80 });
-const ogUrl = new URL(og.src, SITE_URL).href;
+const ogUrl = ogImage ? new URL(ogImage.replace(/^\//, ""), SITE_URL.replace(/\/?$/, "/")).href : new URL(og.src, SITE_URL).href;
 
 const org = {
   "@type": "Organization",

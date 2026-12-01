@@ -1,6 +1,8 @@
 ---
 // /devices/<category>/<vendor>/<model>/: one device's public specs and dated list price, with sources (Product schema).
 import Base from '../../../../layouts/Base.astro';
+import Faq from '../../../../components/Faq.astro';
+import { getCollection, render } from 'astro:content';
 import { u, abs } from '../../../../lib/url';
 import { BRAND, PRODUCT_NAME, DC_PRODUCT_NAME } from '../../../../config/brand';
 import { DEVICES, CATEGORIES, catLabel, catSlug, deviceParts, devicePath, fmtW, fmtNum, fmtPrice, isEstimated, PRICE_KIND, CATALOG, type Device } from '../../../../lib/devices';
@@ -10,6 +12,11 @@ export function getStaticPaths() {
 }
 const { d } = Astro.props as { d: Device };
 const path = devicePath(d);
+// Optional hand-written notes for this model (src/content/devices/): own title/description, sections, FAQ, extra sources, cover.
+const note = (await getCollection('deviceNotes')).find((n) => n.data.device === d.id);
+const Note = note ? (await render(note)).Content : null;
+const slug = `${deviceParts(d).vendor}-${deviceParts(d).model}`;
+const cover = note ? `/devices/covers/${slug}.svg` : null;
 const label = catLabel(d.category);
 const one = CATEGORIES[d.category]?.one ?? label;
 const ed = CATEGORIES[d.category]?.edition ?? 'both';
@@ -35,7 +42,7 @@ const product = { '@context': 'https://schema.org', '@type': 'Product', '@id': a
     prop('Airflow', d.airflow), prop('Ports', d.ports_summary), prop('List price (USD)', d.list_price?.usd), prop('List price date', d.list_price?.date)].filter(Boolean),
   subjectOf: { '@id': abs('/devices/') + '#dataset' } };
 const base = `${full} Specs & Power`;
-const title = `${base} | ${BRAND}`.length <= 60 ? `${base} | ${BRAND}` : base.length <= 60 ? base : `${full.slice(0, 48).trim()} Specs`;
+const title = note?.data.title ?? (`${base} | ${BRAND}`.length <= 60 ? `${base} | ${BRAND}` : base.length <= 60 ? base : `${full.slice(0, 48).trim()} Specs`);
 const desc = [`${full}`, d.rack_units && `${d.rack_units}U`, p.idle && `idle ${fmtW(p.idle)}`, p.typical && `typical ${fmtW(p.typical)}`, p.max && `max ${fmtW(p.max)}`, d.weight_kg && `${fmtNum(d.weight_kg)} kg`, price].filter(Boolean).join(', ') + '. Dimensions, ports, airflow and sources.';
 const siblings = DEVICES.filter((x) => x.category === d.category && x.id !== d.id).slice(0, 8);
 const rows: [string, string | null][] = [
@@ -46,13 +53,14 @@ const rows: [string, string | null][] = [
   ['List price', price ? `${price}${d.list_price?.kind ? ` · ${PRICE_KIND[d.list_price.kind] ?? d.list_price.kind}` : ''}${d.list_price?.config ? ` · ${d.list_price.config}` : ''}` : null],
 ];
 ---
-<Base title={title} description={desc.slice(0, 155)} path={path} ogImage="/og/hub.png" schema={[product]} section="hub"
+<Base title={title} description={note?.data.description ?? desc.slice(0, 155)} path={path} ogImage={note ? `/devices/og/${slug}.png` : '/og/hub.png'} schema={[product]} section="hub"
   crumbs={[{ name: 'Devices', path: '/devices' }, { name: label, path: `/devices/${catSlug(d.category)}` }, { name: d.model }]}>
   <section class="section-tight">
     <div class="wrap narrow">
       <p class="eyebrow">{label} · {d.vendor}</p>
       <h1>{full}</h1>
-      <p class="muted">{d.name}</p>
+      <p class="muted">{d.name}{note && note.data.aka.length > 0 && <> · also searched as {note.data.aka.join(', ')}</>}</p>
+      {cover && <img class="cover" src={u(cover)} width="1200" height="630" alt={`Line drawing of the ${full} with its key specs`} />}
       <p class="answer">{answer}</p>
       <div class="tbl"><table><tbody>
         {rows.filter(([, v]) => v).map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
@@ -60,8 +68,12 @@ const rows: [string, string | null][] = [
       {kwh && <p class="small">Running 24/7 at typical draw: about {fmtNum(kwh)} kWh a month, roughly €{fmtNum(kwh * 0.3)} at €0.30/kWh or ${fmtNum(kwh * 0.17)} at $0.17/kWh (estimated; your own load decides).</p>}
       {d.status === 'blocked' && <p class="small muted">The full documentation sits behind a partner login: these are the public specs.</p>}
       {d.estimated.some((e) => e.startsWith('power.')) && <p class="small muted">≈ = our estimate where the vendor publishes no figure.</p>}
+      {Note && <div class="note"><Note /></div>}
+      {note && note.data.faq.length > 0 && <Faq items={note.data.faq} heading={`${full}: common questions`} />}
+      {note && <p class="small muted">Notes checked against the vendor documents below on {note.data.updated}.</p>}
       <h2>Sources</h2>
       <ol class="src">
+        {note?.data.sources.filter((s) => !d.sources.some((x) => x.url === s.url)).map((s) => <li><a href={s.url} rel="noopener nofollow">{s.title}</a><span class="muted"> · read {note.data.updated}</span></li>)}
         {d.sources.map((s) => <li><a href={s.url} rel="noopener nofollow">{s.title || new URL(s.url).hostname}</a>{s.retrieved && <span class="muted"> · read {s.retrieved}</span>}</li>)}
         {d.list_price?.source && !d.sources.some((s) => s.url === d.list_price!.source) && <li><a href={d.list_price.source} rel="noopener nofollow">List price source</a>{d.list_price.date && <span class="muted"> · {d.list_price.date}</span>}</li>}
       </ol>
@@ -83,5 +95,7 @@ const rows: [string, string | null][] = [
   td { font-family: var(--font-mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .src, .sib { padding-left: 1.3em; display: grid; gap: 4px; }
   .src a { overflow-wrap: anywhere; }
+  .cover { display: block; width: 100%; height: auto; margin: 14px 0 4px; border: 1px solid var(--line); }
+  .note :global(table) { margin: 12px 0; } .note :global(h2) { margin-top: 1.6em; }
   .see { margin: 24px 0; } .see h2 { font-size: 1.15rem; margin: 0 0 6px; }
 </style>

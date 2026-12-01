@@ -15,6 +15,7 @@ import { mailto } from "../../../../config/dc/product";
 import { Image } from "astro:assets";
 import seeIt from "../../../../assets/dc/shots/hero-lightsoff-crop.png";
 import seeItLit from "../../../../assets/dc/shots/hero-lit-crop.png";
+import { existsSync } from "node:fs";
 
 export async function getStaticPaths() {
   const guides = await getCollection("guides");
@@ -26,6 +27,8 @@ const tr = withTry(`guide/${guide.id}`, guide.data, guide.rendered?.html ?? "");
 const d = { ...guide.data, directAnswer: tr.directAnswer, faq: tr.faq };
 const { Content } = await render(guide);
 const path = `resources/guides/${guide.id}/`;
+// A guide's own social card, when one was made (public/dc/og/<slug>.png).
+const ogImage = existsSync(`public/dc/og/${guide.id}.png`) ? `/dc/og/${guide.id}.png` : undefined;
 const jsonLd = [
   { ...articleLd(d.h1, d.description, path), ...(d.updated ? { dateModified: d.updated } : {}) },
   ...howToLd(d.h1, d.description, d.steps, d.totalTime),
@@ -39,6 +42,7 @@ const jsonLd = [
   path={path}
   crumbs={[{ name: "Resources", path: "resources/" }, { name: "Guides", path: "resources/guides/" }, { name: d.h1, path }]}
   jsonLd={jsonLd}
+  ogImage={ogImage}
 >
   <article class="container page guide">
     <div class="guide-head">

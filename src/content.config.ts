@@ -24,5 +24,17 @@ const changelog = defineCollection({
   schema: z.object({ date: z.coerce.date(), title: z.string(), summary: z.string().max(200) }),
 });
 
+// Device notes (/devices/<category>/<vendor>/<model>/): hand-written, sourced text for the few models people search for,
+// shown under the catalog table. `device` = the catalog id; `updated` drives the page's lastmod (astro.config.mjs).
+const deviceNotes = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/devices' }),
+  schema: z.object({
+    device: z.string(), title: z.string().max(60), description: z.string().max(155), updated: z.string(),
+    aka: z.array(z.string()).default([]),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    sources: z.array(z.object({ title: z.string(), url: z.string().url() })).default([]),
+  }),
+});
+
 // DC Sim collections ("pages", "guides") are defined by DC marketing in src/content/dc/collections.ts.
-export const collections = { learn, changelog, ...dcCollections };
+export const collections = { learn, changelog, deviceNotes, ...dcCollections };
