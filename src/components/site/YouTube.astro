@@ -17,7 +17,7 @@ const ld = JSON.stringify({
 ---
 <figure class="ytf">
   <button type="button" class="ytf-btn" data-ytf={id} data-title={v.title} aria-label={`Play video: ${v.title}`}>
-    <img src={u(`/media/yt/${id}.jpg`)} alt="" width="480" height="360" loading="lazy" decoding="async" />
+    <img src={u(`/media/yt/${id}.jpg`)} alt={`Video thumbnail: ${v.title}`} width="480" height="360" loading="lazy" decoding="async" />
     <span class="ytf-play" aria-hidden="true"></span>
   </button>
   <figcaption><strong>{v.title}</strong> <span class="muted">({ytClock(v.seconds)}, YouTube. Nothing loads from YouTube until you press play.)</span></figcaption>
