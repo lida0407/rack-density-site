@@ -4,8 +4,12 @@ import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
 import { u, abs } from '../../lib/url';
 import { BRAND } from '../../config/brand';
-import { CATALOG, DEVICES, byCategory, catLabel, catSlug, median, fmtW } from '../../lib/devices';
+import { CATALOG, DEVICES, byCategory, catLabel, catSlug, devicePath, median, fmtW } from '../../lib/devices';
+import { held } from '../../config/indexing.mjs';
 const cats = byCategory();
+// Models open for search (src/config/indexing.mjs), linked from this page so each has a link from a page in sitemap.xml.
+// The list follows the config: reopen a model there and it shows up here.
+const noted = [...cats].map(([c, list]) => ({ c, list: list.filter((d) => !held(devicePath(d))).sort((a, b) => a.name.localeCompare(b.name)) })).filter((g) => g.list.length);
 const priced = DEVICES.filter((d) => d.list_price?.usd).length;
 const sources = DEVICES.reduce((a, d) => a + d.sources.length, 0);
 const updated = DEVICES.map((d) => d.updated).sort().at(-1)!;
@@ -58,6 +62,20 @@ const faq = [
           </a>
         ))}
       </div>
+      {noted.length > 0 && (
+        <>
+          <h2>Models with field notes</h2>
+          <p class="muted">These models have a written guide next to the numbers: configuration options, rack fit, power and running cost, checked against the maker's documents.</p>
+          <div class="grid grid-3 noted">
+            {noted.map((g) => (
+              <div>
+                <h3><a href={u(`/devices/${catSlug(g.c)}`)}>{catLabel(g.c)}</a></h3>
+                <ul>{g.list.map((d) => <li><a href={u(devicePath(d))}>{d.name}</a>{d.power_w?.typical != null && <span class="muted small"> {fmtW(d.power_w.typical)} typical</span>}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
       <h2>Use the data</h2>
       <ul>
         <li><a href={u('/devices/rack-density-devices.csv')} download>rack-density-devices.csv</a> — one row per device</li>
@@ -77,4 +95,7 @@ const faq = [
   .cat h3 { margin: 0 0 4px; font-size: 1.05rem; }
   .cat:hover { border-color: var(--accent); }
   .big2 { margin: 6px 0 0; }
+  .noted { margin-top: 12px; }
+  .noted h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  .noted ul { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 4px; }
 </style>

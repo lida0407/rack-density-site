@@ -51,6 +51,7 @@ export const FOOTER = {
     { href: '/', label: 'All products' },
     { href: '/calculator', label: 'Rack Density Calculator' },
     { href: '/calculator/ups-runtime', label: 'UPS Runtime Calculator' },
+    { href: '/calculator/server-power', label: 'Server Power Calculator' },
     { href: '/devices', label: 'Device database' },
     { href: '/homelab/learn', label: 'Learn' },
   ],

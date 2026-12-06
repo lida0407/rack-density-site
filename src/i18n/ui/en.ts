@@ -14,7 +14,7 @@ export const en = {
   /** Nav and footer labels, keyed by the English label (also used for DC labels until DC adds its own). */
   labels: {
     Calculator: 'Calculator', Devices: 'Devices', Learn: 'Learn', Pricing: 'Pricing', Changelog: 'Changelog', 'See it': 'See it',
-    'All products': 'All products', 'Rack Density Calculator': 'Rack Density Calculator', 'UPS Runtime Calculator': 'UPS Runtime Calculator',
+    'All products': 'All products', 'Rack Density Calculator': 'Rack Density Calculator', 'UPS Runtime Calculator': 'UPS Runtime Calculator', 'Server Power Calculator': 'Server Power Calculator',
     About: 'About', 'Device database': 'Device database', Overview: 'Overview', Privacy: 'Privacy', 'Legal notice': 'Legal notice',
     Product: 'Product', Integrations: 'Integrations', Partners: 'Partners', Resources: 'Resources', 'Excel template': 'Excel template',
     Guides: 'Guides', 'Security & data': 'Security & data', Contact: 'Contact', Waitlist: 'Waitlist', Comparisons: 'Comparisons', 'Famous data centers': 'Famous data centers',

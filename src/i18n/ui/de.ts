@@ -14,7 +14,7 @@ export const de: Deep<UI> = {
   simulated: 'simulierte Daten', demoLab: 'Demo-Lab', transcript: 'Was der Clip zeigt', impressum: 'Impressum',
   labels: {
     Calculator: 'Rechner', Devices: 'Geräte', Learn: 'Ratgeber', Pricing: 'Preise', Changelog: 'Änderungen', 'See it': 'Ansehen',
-    'All products': 'Alle Produkte', 'Rack Density Calculator': 'Rack-Rechner', 'UPS Runtime Calculator': 'USV-Laufzeitrechner',
+    'All products': 'Alle Produkte', 'Rack Density Calculator': 'Rack-Rechner', 'UPS Runtime Calculator': 'USV-Laufzeitrechner', 'Server Power Calculator': 'Server-Stromrechner',
     About: 'Über uns', 'Device database': 'Gerätedatenbank', Overview: 'Überblick', Privacy: 'Datenschutz', 'Legal notice': 'Impressum',
     Product: 'Produkt', Integrations: 'Integrationen', Partners: 'Partner', Resources: 'Ressourcen', 'Excel template': 'Excel-Vorlage',
     Guides: 'Leitfäden', 'Security & data': 'Sicherheit & Daten', Contact: 'Kontakt', Waitlist: 'Warteliste', Comparisons: 'Vergleiche', 'Famous data centers': 'Bekannte Rechenzentren',
