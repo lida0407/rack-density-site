@@ -27,7 +27,7 @@ Regional totals add up fast. A study by the Houston Advanced Research Center and
 
 ## 2. The closed loop is not where the water goes
 
-AI racks are liquid cooled because air cannot keep up. A colocation provider's sustainability head told CNBC that water is about 3,000 times more efficient than air for cooling GPUs. Inside the hall, coolant runs through cold plates on the chips in a sealed loop and loses very little. Leak planning for that loop is its own subject, covered in our [liquid cooling leak what-if](resources/guides/liquid-cooling-leak-what-if/) guide.
+AI racks are liquid cooled because air cannot keep up. A colocation provider's sustainability head told CNBC that water is about 3,000 times more efficient than air for cooling GPUs. Inside the hall, coolant runs through cold plates on the chips in a sealed loop and loses very little. Leak planning for that loop is its own subject, covered in our [liquid cooling leak what-if](/dc/resources/guides/liquid-cooling-leak-what-if/) guide.
 
 The water use happens at the next step, when the heat from that loop has to go outside. "That's where the water usage comes in," Ren told CNBC. A cooling tower or wet pad evaporates part of the water to carry the heat away, and evaporated water leaves the local supply. The [University of Georgia Extension](https://fieldreport.caes.uga.edu/publications/TP121/how-data-centers-impact-surface-and-ground-waters/) says closed-loop systems can cut water consumption by up to 70% compared with open evaporative cooling, at a higher cost.
 
@@ -35,7 +35,7 @@ The water use happens at the next step, when the heat from that loop has to go o
 
 There are two main ways to reject the heat, and each costs something different. Dry cooling uses far less water but can need far more power, especially in the hot climates where many AI campuses are going up, CNBC reports. Dry coolers work by blowing outside air across coils; when that air is hot, sites turn on refrigeration first. "That's a very power-intensive process, and that's exactly why we have power shortages in the summer," Ren said. Evaporative cooling uses very little power and a lot of water.
 
-Many sites mix the two by season, with dry cooling in cold months and evaporative cooling when it is hot. The Indiana campus above keeps power use down in summer by spraying mist into the air rather than relying only on refrigeration. For a planner, every gallon saved in summer shows up as extra electrical load, which has to fit inside the site's power envelope; see [rack power capacity planning](resources/guides/rack-power-capacity-planning/).
+Many sites mix the two by season, with dry cooling in cold months and evaporative cooling when it is hot. The Indiana campus above keeps power use down in summer by spraying mist into the air rather than relying only on refrigeration. For a planner, every gallon saved in summer shows up as extra electrical load, which has to fit inside the site's power envelope; see [rack power capacity planning](/dc/resources/guides/rack-power-capacity-planning/).
 
 Disclosed totals keep rising. CNBC reports that one global colocation operator used 1.2 billion gallons of water across its operations in 2025, up 10% on the year before. The Lincoln Institute notes that one large search company reported more than 5 billion gallons across its data centers in 2023, with 31% of its freshwater withdrawals from watersheds at medium or high risk of scarcity.
 
@@ -49,7 +49,7 @@ Some operators now build their own treatment. CNBC reports one hyperscale operat
 
 ## 5. What boards ask, and what to have ready
 
-Water is now part of the local vote. CNBC reports that in the 3 November 2026 elections, voters passed 40 of 41 ballot measures that would put limits on new data centers; our [data center ballot measures in Ohio](resources/guides/data-center-ballot-measures-ohio-2026/) guide covers one state's results. Water often travels with the power question in these fights, as in [data center power line disputes](resources/guides/data-center-power-line-disputes/).
+Water is now part of the local vote. CNBC reports that in the 3 November 2026 elections, voters passed 40 of 41 ballot measures that would put limits on new data centers; our [data center ballot measures in Ohio](/dc/resources/guides/data-center-ballot-measures-ohio-2026/) guide covers one state's results. Water often travels with the power question in these fights, as in [data center power line disputes](/dc/resources/guides/data-center-power-line-disputes/).
 
 An operator that wants a smooth review should have these answers ready, and a board or buyer should ask for them:
 
