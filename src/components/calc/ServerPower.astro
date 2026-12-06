@@ -1,0 +1,102 @@
+---
+// Server power consumption calculator (/calculator/server-power/): pick models from the device database (public catalog,
+// CC BY 4.0), get idle / typical / max watts, average and peak draw, energy and cost. Math: lib/calc/powerCost.ts.
+import PriceField from './PriceField.astro';
+import { DEVICES, catLabel } from '../../lib/devices';
+const CATS = ['server', 'gpu_server', 'rack_system', 'storage', 'switch', 'nas', 'mini_pc', 'sbc'];
+const pick = DEVICES.filter((d) => CATS.includes(d.category) && d.power_w && (d.power_w.typical || d.power_w.max))
+  .sort((a, b) => CATS.indexOf(a.category) - CATS.indexOf(b.category) || a.name.localeCompare(b.name));
+const opts = pick.map((d) => {
+  const p = d.power_w!; const typ = p.typical ?? p.max!; const max = p.max ?? typ; const idle = p.idle ?? typ;
+  const est = ['idle', 'typical', 'max'].some((f) => d.estimated.includes(`power.${f}_w`)) || p.idle == null || p.max == null;
+  return { n: d.name, c: catLabel(d.category), i: idle, t: typ, m: max, e: est };
+});
+---
+<div class="calc" data-calc="srvpower">
+  <h3>Server power consumption calculator</h3>
+  <script type="application/json" data-models set:html={JSON.stringify(opts)} />
+  <datalist id="srv-models">{opts.map((o) => <option value={o.n}>{o.c}</option>)}</datalist>
+  <p class="small muted">Type a model ({opts.length} servers, GPU systems, storage arrays, switches and mini PCs) to fill its watts, or enter your own.</p>
+  <div class="rowlist" data-rows></div>
+  <div class="btn-row" style="margin:12px 0 16px">
+    <button type="button" class="btn btn-ghost" data-add>+ Add device</button>
+  </div>
+  <div class="calc-grid">
+    <PriceField />
+    <label class="field">Supply voltage (V) <input data-v type="number" inputmode="decimal" min="100" max="480" value="230" /><span class="hint">for the current at peak, single-phase</span></label>
+  </div>
+  <div class="results" aria-live="polite">
+    <div class="result big"><div class="k">Average draw</div><div class="v" data-o="w">–</div></div>
+    <div class="result"><div class="k">Peak draw (max)</div><div class="v" data-o="pk">–</div></div>
+    <div class="result"><div class="k">Current at peak</div><div class="v" data-o="a">–</div></div>
+    <div class="result"><div class="k">Energy</div><div class="v" data-o="kwh" style="font-size:1rem">–</div></div>
+    <div class="result"><div class="k">Cost per month</div><div class="v" data-o="cm">–</div></div>
+    <div class="result"><div class="k">Cost per year</div><div class="v" data-o="cy">–</div></div>
+    <div class="result"><div class="k">Heat at peak</div><div class="v" data-o="btu">–</div></div>
+  </div>
+  <ul class="notes" data-o="notes"></ul>
+</div>
+<template id="srv-row">
+  <div class="row">
+    <label class="field name">Model <input data-f="name" list="srv-models" /></label>
+    <label class="field">Qty <input data-f="qty" type="number" inputmode="decimal" min="0" step="1" /></label>
+    <label class="field">Idle W <input data-f="idleW" type="number" inputmode="decimal" min="0" /></label>
+    <label class="field">Typical W <input data-f="loadW" type="number" inputmode="decimal" min="0" /></label>
+    <label class="field">Max W <input data-f="maxW" type="number" inputmode="decimal" min="0" /></label>
+    <label class="field">Busy h/day <input data-f="loadHoursPerDay" type="number" inputmode="decimal" min="0" max="24" step="0.5" /></label>
+    <button type="button" class="icon-btn" data-del aria-label="Remove device">×</button>
+  </div>
+</template>
+<script>
+  import { labCost, BTU_PER_W } from '../../lib/calc/powerCost';
+  import { bindPrice, num, fmt, money } from '../../lib/prefs';
+  type Opt = { n: string; c: string; i: number; t: number; m: number; e: boolean };
+  type Row = { name: string; qty: number; idleW: number; loadW: number; maxW: number; loadHoursPerDay: number };
+  document.querySelectorAll<HTMLElement>('[data-calc="srvpower"]').forEach((root) => {
+    const models: Opt[] = JSON.parse(root.querySelector('[data-models]')!.textContent || '[]');
+    const rows = root.querySelector<HTMLElement>('[data-rows]')!;
+    const tpl = document.getElementById('srv-row') as HTMLTemplateElement;
+    const out = (k: string, v: string) => { (root.querySelector(`[data-o="${k}"]`) as HTMLElement).textContent = v; };
+    const fill = (el: HTMLElement, o: Opt) => {
+      const set = (k: string, v: number) => { (el.querySelector(`[data-f="${k}"]`) as HTMLInputElement).value = String(v); };
+      set('idleW', o.i); set('loadW', o.t); set('maxW', o.m);
+    };
+    const add = (r: Row) => {
+      const el = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
+      (Object.keys(r) as (keyof Row)[]).forEach((k) => { (el.querySelector(`[data-f="${k}"]`) as HTMLInputElement).value = String(r[k]); });
+      el.querySelector('[data-del]')!.addEventListener('click', () => { el.remove(); run(); });
+      const name = el.querySelector('[data-f="name"]') as HTMLInputElement;
+      name.addEventListener('change', () => { const o = models.find((x) => x.n === name.value); if (o) { fill(el, o); run(); } });
+      rows.appendChild(el);
+    };
+    const read = (): Row[] => [...rows.querySelectorAll<HTMLElement>('.row')].map((el) => {
+      const f = (k: string) => el.querySelector(`[data-f="${k}"]`) as HTMLInputElement;
+      const loadW = num(f('loadW'));
+      return { name: f('name').value || 'Device', qty: num(f('qty'), 1), idleW: num(f('idleW')), loadW, maxW: num(f('maxW'), loadW), loadHoursPerDay: num(f('loadHoursPerDay')) };
+    });
+    let price: () => { currency: string; price: number };
+    const run = () => {
+      const p = price(); const list = read();
+      const r = labCost(list, p.price);
+      const peak = list.reduce((s, d) => s + Math.max(0, d.qty) * Math.max(d.maxW, d.loadW), 0);
+      const v = num(root.querySelector('[data-v]') as HTMLInputElement, 230);
+      out('w', `${fmt(r.avgW)} W`); out('pk', `${fmt(peak)} W`);
+      out('a', v > 0 ? `${fmt(peak / v)} A` : '–');
+      out('kwh', `${fmt(r.kwhMonth)} kWh/month · ${fmt(r.kwhYear)} kWh/year`);
+      out('cm', money(p.currency, r.costMonth)); out('cy', money(p.currency, r.costYear, 0)); out('btu', `${fmt(peak * BTU_PER_W)} BTU/h`);
+      const notes: string[] = [];
+      const est = list.filter((d) => models.find((o) => o.n === d.name)?.e).map((d) => d.name);
+      if (est.length) notes.push(`Estimated or incomplete maker figures for: ${est.join(', ')}. Replace them with measured values when you have them.`);
+      const budget = 0.8 * 32 * v;
+      if (peak > budget) notes.push(`Peak ${fmt(peak)} W is above ${fmt(budget)} W, the 80 % limit of one 32 A feed at ${v} V: with A/B feeds, each feed must carry it all.`);
+      root.querySelector<HTMLElement>('[data-o="notes"]')!.replaceChildren(...notes.map((n) => Object.assign(document.createElement('li'), { textContent: n })));
+    };
+    const start = (name: string, qty: number, h: number) => { const o = models.find((x) => x.n.includes(name)); if (o) add({ name: o.n, qty, idleW: o.i, loadW: o.t, maxW: o.m, loadHoursPerDay: h }); };
+    start('PowerEdge R740', 4, 12); start('S5248F', 1, 24);
+    if (!rows.children.length) add({ name: '', qty: 1, idleW: 100, loadW: 300, maxW: 500, loadHoursPerDay: 12 });
+    root.querySelector('[data-add]')!.addEventListener('click', () => { add({ name: '', qty: 1, idleW: 100, loadW: 300, maxW: 500, loadHoursPerDay: 12 }); run(); });
+    price = bindPrice(root, run);
+    root.addEventListener('input', run);
+    run();
+  });
+</script>

@@ -6,6 +6,7 @@ directAnswer: "Rack power capacity planning means knowing, for every rack, how m
 calculator: "rack-power"
 section: "guides"
 order: 1
+updated: "2026-12-06"
 clips:
   - { name: "feed-a-fails-lightsoff", title: "Lose feed A at peak", caption: "Why the 80 % rule is about failover: lose feed A and PDU-R05-B carries 113.9 % (31 s)." }
 related:
@@ -14,6 +15,22 @@ related:
   - { href: "resources/guides/document-data-center-in-excel/", label: "How to document your data center in Excel", kind: "Guide" }
 faq: [{"q": "What is the 80 % rule?", "a": "Continuous load on a breaker, PDU or UPS should not exceed 80 % of its rating; the remaining 20 % is for inrush, imbalance and measurement error."}, {"q": "Should I plan with nameplate or measured watts?", "a": "Measured, when you have a week of readings. Until then, a per-model catalog estimate, labelled as such — never a flat percentage of nameplate."}, {"q": "How do I check A/B redundancy across the whole room?", "a": "Fail feed A in a model that knows every cord and every PDU rating, and read the surviving side's load per node. A rack-by-rack spreadsheet cannot see the upstream sums."}, {"q": "Does this apply to a 5-rack server room?", "a": "Especially. Small rooms are where both PDUs end up on the same feed and nobody notices until the electrician's maintenance window."}, {"q": "Can DC Sim do this from my existing spreadsheet?", "a": "If it has rack, U and model per device, yes; rename the headers or keep them — common synonyms are recognised. Add the Power sheet for the chain and the checks run at import."}]
 ---
+
+## What is power capacity planning for racks?
+
+Power capacity planning for racks is working out, before you add a device, whether every rack, PDU, breaker and UPS on its path can carry the new peak load under 80 % of its rating, on each feed alone. The output is a number per rack: kilowatts left before something crosses 80 %.
+
+### Worked example: one 42U rack on two 32 A feeds
+
+| Step | Arithmetic | Result |
+|---|---|---|
+| Capacity of one feed | 32 A × 230 V, single-phase | 7.36 kW |
+| Usable under the 80 % rule | 7.36 × 0.8 | 5.9 kW |
+| Rack budget with A/B redundancy | each feed must carry the whole rack | **5.9 kW**, not 11.8 |
+| Planned load | 12 servers × 350 W + 2 switches × 150 W + storage 600 W | 5.1 kW |
+| Headroom | 5.9 − 5.1 | 0.8 kW, about two more 350 W servers |
+
+The common mistake is the third row: adding both feeds together. With two PDUs at 4 kW each the rack looks half full, but if feed A fails, PDU B has to carry 8 kW on a 7.36 kW feed, and its breaker trips. The same arithmetic for a 16 A three-phase feed at 400 V gives 11.1 kW per feed and 8.9 kW at 80 %. To try your own numbers, use the [rack power calculator](https://rack-density.com/calculator/).
 
 ## 1. Start with the three numbers that matter per rack
 

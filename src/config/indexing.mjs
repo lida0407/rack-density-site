@@ -36,7 +36,14 @@ export const INDEX_DEVICES = ['/devices/sbc/radxa/rock-5b/', '/devices/server/de
   // SEO/GEO job sd791e973a6ba8ce95ec (2026-12-01, Dali): Uniflair note checked against Schneider brochures and catalogues.
   '/devices/crah/schneider/uniflair-mbc/',
 ]; // the rest of /devices/<category>/ (27) and /devices/<category>/<brand>/<device>/ (246) stays held
-export const INDEX_WORLD = false;   // /dc/world/<country>/<site>/ (129) and /dc/world/{data,estates,imagined}/
+// Batch 1 (2026-12-06, Dali "build the fixes", rack-density SEO/GEO plan): the world pages with the most Google impressions
+// (17 Oct – 23 Nov 2026 weekly exports, ≥ 25 each). The rest stays held.
+export const INDEX_WORLD = ['/dc/world/be/google-st-ghislain/', '/dc/world/id/nongsa-digital-park-batam/', '/dc/world/us/meta-prineville/',
+  '/dc/world/it/cineca-leonardo-bologna/', '/dc/world/us/westin-building-seattle/', '/dc/world/ch/cscs-alps-lugano/',
+  '/dc/world/de/equinix-fr5-frankfurt/', '/dc/world/fr/interxion-mrs3-marseille/', '/dc/world/us/60-hudson-street-nyc/'];
+// Single pages reopened without opening everything below them (exact paths). 2026-12-06: the category pages with Google
+// impressions or a sizing note (switch 162, rack-pdu 62, cdu 34, ups, rack-system); their device pages stay as INDEX_DEVICES says.
+export const INDEX_PAGES = ['/devices/switch/', '/devices/rack-pdu/', '/devices/cdu/', '/devices/ups/', '/devices/rack-system/'];
 export const INDEX_LOCALES = false; // every /de/ and /zh/ page; while held there is no hreflang to them either
 
 // The tag a held page gets: 'robots' holds it for every search engine, 'googlebot' for Google only. 'googlebot' (planner
@@ -62,6 +69,7 @@ export function held(sitePath) {
   const m = p.match(LOCALE_PREFIX);
   if (m && !localeIndexed(m[1])) return true;
   const en = m ? norm(p.slice(m[0].length)) : p;
+  if (INDEX_PAGES.includes(en)) return false;
   if (/^\/devices\/.+/.test(en) && !open(INDEX_DEVICES, en)) return true;
   if (/^\/dc\/world\/.+/.test(en) && !open(INDEX_WORLD, en)) return true;
   return false;

@@ -1,0 +1,65 @@
+---
+// Server Power Consumption Calculator: hub tool page (rack-density SEO/GEO plan 2026-12-05, new page 2).
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import ServerPower from '../../components/calc/ServerPower.astro';
+import { u, abs } from '../../lib/url';
+import { BRAND, DC_PRODUCT_NAME } from '../../config/brand';
+const faq = [
+  { q: 'How do I calculate server power consumption?', a: 'Average watts = idle watts × idle hours + typical watts × busy hours, divided by 24. Energy per month = average watts × 730 hours ÷ 1,000 in kWh; cost = kWh × your price. Peak watts, the figure for breakers, PDUs and UPS sizing, is the sum of each device’s maximum draw.' },
+  { q: 'Why not use the power supply rating?', a: 'The power supply rating is what the supply can deliver, not what the server draws. A server with two 750 W supplies usually draws a fraction of that. Use measured values, or per-model idle, typical and maximum figures.' },
+  { q: 'What is the difference between typical and maximum power?', a: 'Typical is the draw under a normal workload; maximum is the most the configured server draws at full load. Plan energy cost with idle and typical, and plan breakers, PDUs and UPS capacity with maximum.' },
+  { q: 'How much power does a rack of servers use?', a: 'Add the peak draw of every device in the rack. A rack of twelve 1U servers at 350 W plus two switches and a storage node is about 5 kW at peak; GPU systems are 10 to 15 kW each, and rack-scale GPU systems about 120 kW per rack.' },
+  { q: 'Where do the per-model figures come from?', a: 'From our device database: makers’ data sheets and documentation where they publish power figures, and estimates where they do not, marked as estimates. Measure at the PDU for real numbers.' },
+];
+const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Server Power Consumption Calculator', url: abs('/calculator/server-power'),
+  description: 'Pick servers, GPU systems, storage and switches by model and get idle, typical and peak watts, current at peak, energy per month and cost.',
+  applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': `${abs('/')}#org` } };
+---
+<Base title={`Server Power Consumption Calculator | ${BRAND}`}
+  description="Free server power consumption calculator: pick a server, GPU system, storage array or switch by model and get average and peak watts, amps, kWh per month and cost."
+  path="/calculator/server-power" schema={[app]} section="hub"
+  crumbs={[{ name: 'Calculator', path: '/calculator' }, { name: 'Server power' }]}>
+  <section class="section-tight">
+    <div class="wrap narrow">
+      <p class="eyebrow">Free tool · runs in your browser, no data leaves it</p>
+      <h1>Server Power Consumption Calculator</h1>
+      <p class="answer">Average draw = (idle W × idle hours + typical W × busy hours) ÷ 24; energy per month = average W × 730 h ÷ 1,000. Plan cost with the average and plan breakers, PDUs and UPS with the peak: the sum of each device's maximum draw, never its power supply rating. Pick a model below to fill in its watts.</p>
+      <ServerPower />
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="wrap narrow prose">
+      <h2>How the numbers work</h2>
+      <pre><code>avg_W       = qty × (idle_W × (24 − busy_h) + typical_W × busy_h) ÷ 24
+kWh_month   = avg_W × 730 ÷ 1000
+cost_month  = kWh_month × price_per_kWh
+peak_W      = Σ qty × max_W
+amps        = peak_W ÷ volts          (single-phase)
+heat_BTU_h  = peak_W × 3.412</code></pre>
+      <p>Per-model idle, typical and maximum watts come from the <a href={u('/devices')}>device database</a>: makers' figures where they publish them, our estimates where they do not, and the calculator says which. A model with no idle figure uses its typical figure for idle, so the average errs high.</p>
+      <h2>Three rules for planning with these numbers</h2>
+      <ol>
+        <li><strong>Cost from the average, capacity from the peak.</strong> Energy bills follow the average; breakers trip on the peak.</li>
+        <li><strong>80 % of the rating at peak.</strong> A 32 A feed at 230 V gives 7.36 kW, so plan 5.9 kW. With A/B feeds, each feed must carry the whole load.</li>
+        <li><strong>Replace estimates with measurements.</strong> A week of PDU readings beats any data sheet.</li>
+      </ol>
+      <h2>Related</h2>
+      <ul>
+        <li><a href={u('/dc/resources/guides/rack-power-capacity-planning')}>Rack power capacity planning with the 80 % rule</a></li>
+        <li><a href={u('/dc/resources/guides/ups-sizing-for-a-server-rack')}>How to size a UPS for a server rack</a></li>
+        <li><a href={u('/calculator/ups-runtime')}>UPS runtime calculator</a> and the <a href={u('/calculator')}>Rack Density Calculator</a></li>
+        <li><a href={u('/homelab/learn/how-much-power-does-a-homelab-use')}>How much power does a homelab use?</a></li>
+      </ul>
+      <aside class="card see">
+        <h2>See the whole power chain</h2>
+        <p class="muted">{DC_PRODUCT_NAME} sums these figures on every PDU, breaker and UPS in a model of your room, flags anything above 80 %, and lets you fail a feed to see what overloads. Estimated from each model unless you add readings.</p>
+        <a class="btn btn-primary" href={u('/dc/')}>See {DC_PRODUCT_NAME}</a>
+      </aside>
+    </div>
+  </section>
+  <section class="section"><div class="wrap narrow"><Faq items={faq} /></div></section>
+</Base>
+<style>
+  .see { margin-top: 2em; } .see h2 { font-size: 1.15rem; margin: 0 0 6px; }
+</style>

@@ -19,6 +19,16 @@ const ed = CATEGORIES[c]?.edition ?? 'both';
 const items = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${label}: power, size and list prices`, url: abs(path), isPartOf: { '@id': abs('/devices/') + '#dataset' },
   mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((d, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(devicePath(d)), name: `${d.vendor} ${d.model}` })) } };
 const title = [`${label}: Power, Size & List Prices | ${BRAND}`, `${label}: Power, Size & List Prices`, `${label}: Power & Specs | ${BRAND}`, `${label}: Power & Specs`].find((t) => t.length <= 60)!;
+// A short "how to size" note per category, linking the guide or calculator that answers the sizing question (SEO/GEO plan 2026-12-05).
+const SIZING: Record<string, { h: string; text: string; href: string; link: string }> = {
+  cdu: { h: 'How to size a CDU', text: 'Add up the heat the racks send to liquid, set the coolant rise, and work out the flow: about 14.3 L/min per kW ÷ ΔT for water, so a 120 kW rack at a 10 K rise needs about 172 L/min. Check the rating at your facility water temperature, then add one unit for N+1.', href: '/dc/resources/guides/how-to-size-a-cdu/', link: 'How to size a CDU, with a worked example' },
+  ups: { h: 'How to size a UPS for a rack', text: 'Take the measured peak load in kW and divide by 0.8: that is the smallest kW rating. Check the kVA rating too, read runtime from the maker’s chart, and for A/B feeds size each UPS for the whole rack.', href: '/dc/resources/guides/ups-sizing-for-a-server-rack/', link: 'How to size a UPS for a server rack' },
+  rack_pdu: { h: 'How much a rack PDU can carry', text: 'A 32 A single-phase PDU at 230 V carries 7.36 kW, and 5.9 kW under the 80 % rule. With A/B feeds, each PDU must carry the whole rack alone.', href: '/dc/resources/guides/rack-power-capacity-planning/', link: 'Rack power capacity planning with the 80 % rule' },
+  rack_system: { h: 'Power and cooling per rack', text: 'Rack-scale GPU systems draw around 120 kW per rack and need liquid cooling, a CDU and feeds sized for the whole rack on each side.', href: '/dc/resources/guides/gb200-nvl72-power-and-cooling-per-rack/', link: 'GB200 NVL72 power and cooling per rack' },
+  server: { h: 'Add up a rack of servers', text: 'Pick models, quantities and busy hours to get average and peak watts, current at peak, kWh and cost.', href: '/calculator/server-power/', link: 'Server power consumption calculator' },
+  gpu_server: { h: 'Add up a rack of GPU servers', text: 'Pick models, quantities and busy hours to get average and peak watts, current at peak, kWh and cost.', href: '/calculator/server-power/', link: 'Server power consumption calculator' },
+};
+const sizing = SIZING[c];
 const others = [...byCategory()].filter(([k]) => k !== c && (CATEGORIES[k]?.edition === ed || CATEGORIES[k]?.edition === 'both')).slice(0, 6);
 ---
 <Base title={title}
@@ -30,6 +40,7 @@ const others = [...byCategory()].filter(([k]) => k !== c && (CATEGORIES[k]?.edit
       <h1>{label}: power, size and list prices</h1>
       <p class="answer">Across the {list.length} models in this category, the median draw is {fmtW(m('idle'))} idle, {fmtW(m('typical'))} typical and {fmtW(m('max'))} at most{w ? `, and the median weight ${fmtNum(w)} kg` : ''}{us.length ? `; rack-mount models take ${us.join(', ')}U` : ''}. Every model lists its sources; ≈ marks our estimates.</p>
       {byU.length > 1 && <p class="small">{byU.map((b) => <span class="cs-chip">{b.n}U: median idle {fmtW(b.idle)} · {b.count} models</span>)}</p>}
+      {sizing && <aside class="card sizing"><h2>{sizing.h}</h2><p>{sizing.text}</p><p><a href={u(sizing.href)}>{sizing.link} →</a></p></aside>}
       <div class="tbl"><table>
         <thead><tr><th scope="col">Model</th><th scope="col">U</th><th scope="col">Idle</th><th scope="col">Typical</th><th scope="col">Max</th><th scope="col">Weight</th><th scope="col">List price</th></tr></thead>
         <tbody>{list.map((d) => (
@@ -61,5 +72,6 @@ const others = [...byCategory()].filter(([k]) => k !== c && (CATEGORIES[k]?.edit
   td { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
   tbody th { font-weight: 500; white-space: normal; min-width: 14em; }
   .cs-chip { margin: 0 6px 6px 0; }
+  .sizing { margin: 18px 0; } .sizing h2 { font-size: 1.1rem; margin: 0 0 6px; } .sizing p { margin: 0 0 6px; }
   .see { margin: 24px 0; } .see h2 { font-size: 1.15rem; margin: 0 0 6px; }
 </style>

@@ -5,7 +5,7 @@ h1: "Data center digital twin: what it is, and what it isn't"
 directAnswer: "A data center digital twin is a model of a room's physical infrastructure that knows where every device sits, what each one depends on (power chain, cooling, network) and how the room behaves when something changes or fails. A 3D picture is not a twin, DCIM is not a twin, and a twin is not CFD: the test is whether it can answer \"what happens if this fails?\" before you touch the room."
 section: "guides"
 order: 0
-updated: "2026-10-15"
+updated: "2026-12-06"
 steps:
   - { name: "Fill the Devices sheet", text: "One row per device: rack, U position and model. Model names the way the vendor prints them; an empty U means the device sits outside a rack." }
   - { name: "Add the power chain", text: "In the Power sheet, list each UPS, panel, breaker and PDU with its rating and what feeds it, and note A, B or AB power cords on each device." }
@@ -20,6 +20,21 @@ related:
   - { href: "resources/guides/document-data-center-in-excel/", label: "How to document your data center in Excel", kind: "Guide" }
 faq: [{"q": "What is a data center digital twin?", "a": "A model of the room's physical infrastructure that knows where every device is, what it depends on for power, cooling and network, and how the room behaves when something changes or fails. It answers what-if questions before anything is touched in the room."}, {"q": "Is a digital twin the same as DCIM?", "a": "No. DCIM manages assets, capacity and change workflows. A twin models behaviour: what fails with what, how hot it gets, what a change would do. They work together; a twin can be fed from DCIM data."}, {"q": "Does a digital twin need live sensor data?", "a": "Not to be useful. The layout, the power chain and the cords come from a spreadsheet and already answer most failure questions. Measured readings from monitoring tools make loads and temperatures closer to the real room; projections stay labelled as estimates."}, {"q": "Does a digital twin replace airflow simulation?", "a": "No, and DC Sim is not CFD. Computational fluid dynamics solves airflow in detail for engineers and takes hours per run. A zonal model gives estimated minutes to 27, 32 and 35 °C in seconds, which is enough for most operational what-ifs."}, {"q": "How long does it take to build one?", "a": "For a small room, the time it takes to fill one sheet: rack, U and model per device. The power chain and cords add the failure answers. Monitoring readings and cables can come later."}]
 ---
+
+## Digital twin vs DCIM: what is actually different
+
+DCIM and a digital twin are often sold as the same thing. They answer different questions, and most rooms that need one end up feeding it from the other.
+
+| | DCIM | Digital twin |
+|---|---|---|
+| **Question it answers** | What do we own, where is it, and who changed it? | What happens if this fails, or if we add that? |
+| **Data it starts from** | Asset records, change tickets, contracts | Positions, the power and cooling chain, device ratings; readings optional |
+| **How often it updates** | With every move, add and change, through workflows | When the room or a plan changes; readings refine it |
+| **Failure what-if** | Usually not: it records dependencies, it does not run them | The core feature: fail a UPS, feed, cooling unit or link and read the result |
+| **Typical cost model** | Per-rack or per-device licences per year, plus implementation | Per project for design work, or per rack for an operating model |
+| **Who uses it** | Asset, facilities and change teams | Operations, designers, integrators planning a change |
+
+The short version: DCIM is the system of record; a twin is where you try the failure first. A twin can be built from a DCIM export or a spreadsheet, and its answers are only as good as the dependencies in that data. For licence ranges, see our [DCIM pricing guide](/resources/guides/dcim-pricing/).
 
 ## 1. A definition that survives a real room
 
