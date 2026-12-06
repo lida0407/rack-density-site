@@ -4,9 +4,9 @@ metaTitle: "How Much Power Does a Homelab Use? | RACKDENSITY"
 metaDescription: "Typical homelab power draw by setup: about 70 W for two mini PCs and a NAS, 120 W for a mini-PC cluster, 300+ W with used servers. With monthly costs."
 slug: how-much-power-does-a-homelab-use
 date: 2026-10-15
-updated: 2026-10-15
+updated: 2026-12-06
 keyword: how much power does a homelab use
-supporting: [homelab power usage, homelab power draw, how many watts does a server use, how much electricity does a home server use]
+supporting: [homelab power consumption tips, reduce homelab power consumption, homelab power usage, homelab power draw, how many watts does a server use, how much electricity does a home server use]
 answer: "Most homelabs draw between about 50 and 350 W around the clock. Two low-power mini PCs with a 4-bay NAS, a small switch and a router average about 70 W; a three-node mini-PC cluster with a managed switch about 120 W; two used 2U servers push the lab past 300 W. Every 100 W running 24/7 is 73 kWh a month, about €22 at €0.30/kWh or $12 at $0.17/kWh."
 calculator: PowerCost
 tools: [/calculator, /calculator/ups-runtime]
@@ -82,6 +82,21 @@ Pick your devices, set the hours they are busy, and enter your price per kWh:
 - **Disks add up.** Every spinning 3.5-inch disk adds a few watts around the clock.
 - **PoE is real power.** Cameras and access points powered by the switch show up in the switch's draw, not in their own.
 - **The UPS has losses too,** and its runtime depends on the total: check it with the [UPS runtime calculator](/calculator/ups-runtime/).
+
+## Homelab power consumption tips
+
+Start with the change that removes the most idle watts, and measure at the wall before and after each step: the device figures above are calculator presets, not measurements.
+
+1. **Retire the biggest idle draw first.** In the table above an older 2U server idles at about 110 W and a 6 to 8 core mini PC at about 12 W. Moving that server's services to a mini PC cuts about 98 W around the clock: 98 × 730 ÷ 1,000 ≈ 72 kWh a month, about €21 at €0.30/kWh or $12 at $0.17/kWh.
+2. **Allow deep C-states and PCIe ASPM in the BIOS.** Many servers and some desktop boards ship with them off or set to a performance profile, and turning them on is often the biggest single change on a host you keep.
+3. **Run `powertop --auto-tune`.** It turns on power management for USB, SATA and PCIe devices. Run it for a day before making it permanent, since some network cards and USB devices dislike it.
+4. **Spin down disks that really sit idle.** Skip disks that a ZFS pool or a VM touches every few minutes: constant spin-ups cost more than they save.
+5. **Pull hardware you do not use.** Spare HBAs, 10G network cards, GPUs and extra drives each draw several watts or more all day.
+6. **Consolidate idle VMs.** Many small or busy-polling guests keep CPU cores out of deep idle, and a container usually costs less than a full VM for the same service.
+7. **Use a low-power fan profile.** On rack servers the management controller often has a minimum power or optimal profile that lowers fan speed and idle draw.
+8. **Count PoE and the UPS.** Cameras and access points add to the switch's draw, and the UPS adds its own losses.
+
+The [Proxmox power guide](/homelab/learn/proxmox-power-usage/) has the commands, how to measure each host and a payback calculator for new hardware.
 
 ## Sources
 - RACKDENSITY calculator presets (typical idle and load watts per device class; estimates, not measurements)
