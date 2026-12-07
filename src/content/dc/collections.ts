@@ -61,7 +61,9 @@ const compare = defineCollection({
     description: z.string().max(170),
     h1: z.string(),
     directAnswer: z.string(),
-    kind: z.enum(["pricing", "alternative"]),
+    kind: z.enum(["pricing", "alternative", "comparison"]),
+    // "monitoring": Zabbix + DC Sim next to monitoring tools (Dali 2026-12-07); "dcim": DC Sim next to DCIM tools.
+    group: z.enum(["dcim", "monitoring"]).default("dcim"),
     vendor: z.string().optional(),
     order: z.number().default(0),
     lastChecked: z.string(),

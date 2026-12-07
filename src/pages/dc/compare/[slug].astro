@@ -26,7 +26,7 @@ const jsonLd = [{ ...articleLd(d.h1, d.description, path), dateModified: d.lastC
 <Base title={d.title} description={d.description} path={path} crumbs={[{ name: "Comparisons", path: "compare/" }, { name: d.h1, path }]} jsonLd={jsonLd}>
   <article class="container page cmp">
     <div class="cmp-head">
-      <span class="eyebrow">{d.kind === "pricing" ? "Price comparison" : "Alternative"}</span>
+      <span class="eyebrow">{d.kind === "pricing" ? "Price comparison" : d.kind === "comparison" ? "Comparison" : d.group === "monitoring" ? "Zabbix + DC Sim" : "Alternative"}</span>
       <h1>{d.h1}</h1>
       <p class="cmp-checked"><span class="cs-shape cs-shape--ok" aria-hidden="true"></span>Last checked <time datetime={d.lastChecked}>{checked}</time> against the vendors' public pages · sources below</p>
     </div>

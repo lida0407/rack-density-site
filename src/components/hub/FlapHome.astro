@@ -60,6 +60,10 @@ const rows = [
         {i === 0 && <>
           <h1 class="fh-title"><span class="sr-only">{BRAND}: </span>{c.h1}</h1>
           <p class="fh-cap">{c.lead}</p>
+          <div class="fh-btns fh-btns--dc">
+            <a class="fh-btn" href={lp('/dc', locale)}>{c.heroCta.dc} <span aria-hidden="true">→</span></a>
+            <a class="fh-btn fh-btn--ghost" href="/dc/compare/">{c.heroCta.compare}</a>
+          </div>
         </>}
         {i === 1 && <p class="fh-cap fh-cap--first"><span class="sr-only">{r.servers} </span>{fill(f.b2.caption, calcVars)} <a href={`${lp('/calculator', locale)}?preset=${P.id}`}>{f.b2.link}</a></p>}
         {i === 2 && <p class="fh-cap fh-cap--first"><span class="sr-only">{DEVICES.length} </span>{fill(f.b3.caption, devVars)} <a href={lp('/devices', locale)}>{f.b3.link}</a></p>}
@@ -141,6 +145,11 @@ const rows = [
   .fh-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 40px; }
   .fh-btn { display: inline-block; padding: 12px 22px; border: 1px solid var(--accent); border-radius: var(--radius-1); background: var(--accent); color: var(--on-accent); font: 500 13px var(--font-mono); letter-spacing: .03em; text-decoration: none; }
   .fh-btn:hover { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--on-accent); }
+  /* Board 1: DC Sim leads (DC green, tokens.css values) */
+  .fh-btns--dc { margin-top: 26px; --accent: #22c55e; --accent-strong: #4ade80; --on-accent: #04130a; }
+  :global([data-theme='light']) .fh-btns--dc { --accent: #137a34; --accent-strong: #0f6a2c; --on-accent: #fff; }
+  .fh-btn--ghost { background: transparent; color: var(--ink); }
+  .fh-btn--ghost:hover { background: transparent; color: var(--accent); }
   .fh-btn--play { background: transparent; color: var(--ink); box-shadow: var(--glow-accent); }
   .fh-btn--play b { color: var(--accent); font-weight: 700; letter-spacing: .1em; }
   .fh-btn--play > span:last-child { color: var(--accent); }

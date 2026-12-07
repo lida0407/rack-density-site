@@ -4,22 +4,32 @@ import { TRIAL } from '../../config/trial.mjs';
 import type { Deep } from '../config';
 
 export const en = {
-  title: `3D Rack Twins for Homelab & Data Center | ${BRAND}`,
-  description: `3D twins of your racks from the spreadsheet you already keep: ${P} for the homelab, ${D} for the data center. Plus a free rack density calculator.`,
+  title: `${D}: Data Center Simulator and 3D Twin | ${BRAND}`,
+  description: `${D} turns one Excel file, or the Zabbix and NetBox you already run, into a 3D twin of your data center. Fail a UPS, feed or cooler and see what goes dark.`,
   status: 'Free · runs in your browser · no data leaves it',
   /** Hero badge + CTA to /try/ (TRY-SIGNUP.md §10), shown once the trial is built (preview, then go-live) */
   freePlay: { badge: 'FREE PLAY', cta: 'Your own spreadsheet, 60 minutes', ctaShort: 'Your sheet, 60 min' },
-  h1: "See your racks: what they draw, what's plugged where, what fails.",
-  lead: 'Free tools and 3D twins built from the spreadsheet you already keep. One for the rack in your basement, one for the data hall.',
+  h1: 'Your data center in 3D. Fail a UPS, a feed or a cooler and see what goes dark.',
+  lead: `${D} builds the twin from one Excel file, or from the Zabbix and NetBox you already run. ${P} does the same for the rack at home.`,
+  /** Board 1 buttons */
+  heroCta: { dc: `Explore ${D}`, compare: 'Compare with other tools' },
   homelab: {
-    eyebrow: 'For the homelab',
+    eyebrow: 'Also from us · for the homelab',
     body: "Your homelab rack, in 3D. Watts and cost per device, what's plugged where, and what goes dark when one thing fails. Try it free when we open the doors: no account, nothing stored.",
     go: `Explore ${P} →`, badge: 'See it · walkthrough',
   },
   dc: {
-    eyebrow: 'For the data center', h2: D,
+    eyebrow: 'Our main product · for the data center', h2: `${D}: fail it in the model, not in the room`,
     body: 'Turn one Excel file into a 3D twin of your data center. Fail any UPS, feed, switch or cooler and see what goes dark. Built to sit on top of the monitoring you run.',
     go: `Explore ${D} →`,
+    points: [
+      'Power, cooling, liquid, fire, network and token layers on one 3D model',
+      'Reads Zabbix and NetBox with a read-only token, or one Excel file',
+      'Monitoring from {perRack} per rack per month; design licence per project',
+    ],
+    tryCta: 'Try it free with your own file', pricing: 'Pricing',
+    compare: { h3: `Zabbix + ${D} next to other monitoring tools`, body: 'Sourced comparisons: what each tool lists, what it costs, and what the pair adds.', go: 'See the comparisons →' },
+    imgAlt: `${D}: a data hall in 3D with racks, the power chain and one feed failed`,
   },
   /** Split-flap opening (src/components/hub/FlapHome.astro). Board numbers come from the calculator and the device data;
    *  {u} {w} {rack} {a} {v} {space} {cool}: the 42U preset and the circuit; {n} {priced}: devices; {learn}: guides. */
@@ -36,7 +46,7 @@ export const en = {
     },
     reveal: ['WHAT GOES', 'DARK WHEN', 'IT FAILS?'], revealText: 'What goes dark when it fails?', button: 'See all departures',
     departures: {
-      h2: 'Departures', small: 'free tools and two 3D twins', cols: ['No.', 'Destination', 'Remarks', 'Gate'],
+      h2: 'Departures', small: 'the data center simulator, the homelab twin and free tools', cols: ['No.', 'Destination', 'Remarks', 'Gate'],
       tryLabel: 'Try it once', gates: { board: 'Board →', run: 'Run →', open: 'Open →' },
       remarks: {
         '/try': `Free play: your own spreadsheet, ${TRIAL.minutes} minutes, nothing saved`,
@@ -58,19 +68,28 @@ export const en = {
 };
 
 export const de: Deep<typeof en> = {
-  title: `Racks in 3D planen: Homelab und Rechenzentrum | ${BRAND}`,
-  description: `Digitale Zwillinge Ihrer Racks in 3D aus Ihrer Excel-Liste: ${P} für das Homelab, ${D} für das Rechenzentrum. Dazu ein kostenloser Rack-Rechner.`,
+  title: `${D}: Rechenzentrum-Simulator in 3D | ${BRAND}`,
+  description: `${D} macht aus einer Excel-Datei oder aus Ihrem Zabbix und NetBox einen 3D-Zwilling Ihres Rechenzentrums. USV, Einspeisung oder Kühlung ausfallen lassen und sehen, was dunkel wird.`,
   status: 'Kostenlos · läuft im Browser · keine Daten verlassen den Browser',
   freePlay: { badge: 'KOSTENLOS TESTEN', cta: 'Ihre eigene Tabelle, 60 Minuten', ctaShort: 'Eigene Tabelle, 60 Min.' },
-  h1: 'Sehen Sie Ihre Racks: was sie verbrauchen, was wo steckt, was ausfällt.',
-  lead: 'Kostenlose Werkzeuge und 3D-Zwillinge aus der Tabelle, die Sie ohnehin führen. Einer für das Rack im Keller, einer für den Rechenzentrumssaal.',
+  h1: 'Ihr Rechenzentrum in 3D. Lassen Sie eine USV, eine Einspeisung oder ein Kühlgerät ausfallen und sehen Sie, was dunkel wird.',
+  lead: `${D} baut den Zwilling aus einer Excel-Datei oder aus dem Zabbix und NetBox, das Sie bereits betreiben. ${P} macht dasselbe für das Rack zu Hause.`,
+  heroCta: { dc: `${D} entdecken`, compare: 'Mit anderen Werkzeugen vergleichen' },
   homelab: {
-    eyebrow: 'Für das Homelab',
+    eyebrow: 'Außerdem von uns · für das Homelab',
     body: 'Ihr Homelab-Rack in 3D. Watt und Kosten pro Gerät, was wo eingesteckt ist und was dunkel wird, wenn ein Teil ausfällt. Kostenlos testen, sobald wir öffnen: kein Konto, nichts wird gespeichert.',
     go: `${P} entdecken →`, badge: 'Ansehen · Vorführung',
   },
   dc: {
-    eyebrow: 'Für das Rechenzentrum', h2: D,
+    eyebrow: 'Unser Hauptprodukt · für das Rechenzentrum', h2: `${D}: Ausfälle im Modell testen, nicht im Raum`,
+    points: [
+      'Strom, Kühlung, Flüssigkeit, Brand, Netzwerk und Tokens in einem 3D-Modell',
+      'Liest Zabbix und NetBox mit einem Nur-Lese-Token oder eine Excel-Datei',
+      'Monitoring ab {perRack} pro Rack und Monat; Design-Lizenz pro Projekt',
+    ],
+    tryCta: 'Kostenlos mit eigener Datei testen', pricing: 'Preise',
+    compare: { h3: `Zabbix + ${D} neben anderen Monitoring-Werkzeugen`, body: 'Vergleiche mit Quellen (auf Englisch): was jedes Werkzeug aufführt, was es kostet und was das Duo ergänzt.', go: 'Zu den Vergleichen →' },
+    imgAlt: `${D}: ein Rechenzentrumssaal in 3D mit Racks, Stromkette und einer ausgefallenen Einspeisung`,
     body: 'Aus einer Excel-Datei wird ein 3D-Zwilling Ihres Rechenzentrums. Lassen Sie eine USV, eine Einspeisung, einen Switch oder ein Kühlgerät ausfallen und sehen Sie, was dunkel wird. Setzt auf dem Monitoring auf, das Sie bereits betreiben.',
     go: `${D} entdecken →`,
   },
@@ -87,7 +106,7 @@ export const de: Deep<typeof en> = {
     },
     reveal: ['WAS WIRD', 'BEI AUSFALL', 'DUNKEL?'], revealText: 'Was wird bei einem Ausfall dunkel?', button: 'Alle Abfahrten',
     departures: {
-      h2: 'Abfahrten', small: 'kostenlose Werkzeuge und zwei 3D-Zwillinge', cols: ['Nr.', 'Ziel', 'Hinweise', 'Gleis'],
+      h2: 'Abfahrten', small: 'der Rechenzentrum-Simulator, der Homelab-Zwilling und kostenlose Werkzeuge', cols: ['Nr.', 'Ziel', 'Hinweise', 'Gleis'],
       tryLabel: 'Einmal testen', gates: { board: 'Einsteigen →', run: 'Starten →', open: 'Öffnen →' },
       remarks: {
         '/try': `Kostenlos testen: Ihre eigene Tabelle, ${TRIAL.minutes} Minuten, nichts wird gespeichert`,
@@ -109,19 +128,28 @@ export const de: Deep<typeof en> = {
 };
 
 export const zh: Deep<typeof en> = {
-  title: `机柜 3D 规划与数字孪生：Homelab 与数据中心 | ${BRAND}`,
-  description: `基于现有的 Excel/CSV 设备清单生成机柜 3D 视图与数字孪生：${P} 面向 Homelab（家庭机房），${D} 面向数据中心。另提供免费的单机柜功率密度计算器。`,
+  title: `${D}：数据中心仿真与 3D 数字孪生 | ${BRAND}`,
+  description: `${D} 由一份 Excel 清单，或您现有的 Zabbix 与 NetBox 数据，生成数据中心 3D 数字孪生。对 UPS、供电回路或空调进行故障推演，查看受影响的设备。`,
   status: '免费 · 在浏览器本地运行 · 数据不上传、不存储',
   freePlay: { badge: '免费试玩', cta: '使用您自己的清单，60 分钟', ctaShort: '自有清单，60 分钟' },
-  h1: '看清您的机柜：功耗、连接与故障影响。',
-  lead: '基于您现有的设备清单，提供免费工具与 3D 数字孪生：一款面向家庭机房，一款面向数据中心机房。',
+  h1: '以 3D 呈现您的数据中心：对 UPS、供电回路或空调进行故障推演，查看受影响的设备。',
+  lead: `${D} 由一份 Excel 清单或您现有的 Zabbix 与 NetBox 数据生成数字孪生；${P} 则面向家庭机柜。`,
+  heroCta: { dc: `了解 ${D}`, compare: '与其他工具对比' },
   homelab: {
-    eyebrow: '面向 Homelab',
+    eyebrow: '另一款产品 · 面向 Homelab',
     body: '以 3D 呈现您的 Homelab 机柜：每台设备的功耗与电费、线缆连接关系，以及单台设备故障时的影响范围。免费试用开放后无需注册账户，不存储任何数据。',
     go: `了解 ${P} →`, badge: '观看演示 · 预约演示',
   },
   dc: {
-    eyebrow: '面向数据中心', h2: `${D} 数据中心仿真`,
+    eyebrow: '主力产品 · 面向数据中心', h2: `${D}：在模型中推演故障，而不是在机房里`,
+    points: [
+      '供电、制冷、液冷、消防、网络与 token 各层集中在同一 3D 模型',
+      '以只读令牌读取 Zabbix 与 NetBox，或导入一份 Excel 清单',
+      '监控版每机柜每月 {perRack} 起；设计版按项目授权',
+    ],
+    tryCta: '用自己的清单免费试用', pricing: '价格',
+    compare: { h3: `Zabbix + ${D} 与其他监控工具对比`, body: '附来源的对比页（英文）：各工具列出的功能、价格，以及二者组合带来的补充。', go: '查看对比 →' },
+    imgAlt: `${D}：3D 数据中心机房，含机柜、供电链路及一路故障的供电回路`,
     body: '由一份 Excel 清单生成数据中心 3D 数字孪生。可对任意 UPS、供电回路、交换机或空调进行故障推演，查看受影响的设备。可与现有监控系统对接使用。',
     go: `了解 ${D} →`,
   },
@@ -138,7 +166,7 @@ export const zh: Deep<typeof en> = {
     },
     reveal: ['一处故障', '哪些设备', '受影响？'], revealText: '一处故障，哪些设备受影响？', button: '查看全部班次',
     departures: {
-      h2: '出发班次', small: '免费工具与两款 3D 数字孪生', cols: ['编号', '目的地', '说明', '登机口'],
+      h2: '出发班次', small: '数据中心仿真、Homelab 数字孪生与免费工具', cols: ['编号', '目的地', '说明', '登机口'],
       tryLabel: '免费试玩', gates: { board: '登机 →', run: '运行 →', open: '打开 →' },
       remarks: {
         '/try': `免费试玩：使用您自己的清单，${TRIAL.minutes} 分钟，不保存任何数据`,

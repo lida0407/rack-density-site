@@ -20,11 +20,12 @@ export type Section = 'hub' | 'homelab' | 'dc';
 export interface NavLink { href: string; label: string; download?: boolean; exact?: boolean }
 
 export const PRODUCTS = [
-  { edition: 'homelab', label: PRODUCT_NAME, href: '/homelab' },
+  // DC Sim leads everywhere (Dali 2026-12-07: DC Sim is the main offering, Homelab Twin the side one).
   { edition: 'dc', label: DC_PRODUCT_NAME, href: '/dc' },
+  { edition: 'homelab', label: PRODUCT_NAME, href: '/homelab' },
 ] as const;
 
-/** Section menu. On the hub the two switcher pills are the first two items (Homelab Twin · DC Sim), so the menu adds the rest. */
+/** Section menu. On the hub the two switcher pills are the first two items (DC Sim · Homelab Twin), so the menu adds the rest. */
 export const MENU: Record<Section, NavLink[]> = {
   hub: [
     { href: '/calculator', label: 'Calculator' },
