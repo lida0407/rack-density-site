@@ -35,6 +35,20 @@ shots:
 - **Colo and hosting pre-sales**: show prospects their future cage with their own equipment list.
 - **Technology partners**: monitoring and DCIM vendors whose data we read and whose customers want a room view. → [Integrations](/integrations/) and the technology-partner one-pager.
 
+## A page for each kind of service company
+
+What DC Sim does for your business, the jobs it takes over, and a sum you can run with your own hours:
+
+- [MSPs](/dc/for/msps/)
+- [System integrators](/dc/for/system-integrators/)
+- [M&E and MEP consultants](/dc/for/mep-consultants/)
+- [Colocation and hosting pre-sales](/dc/for/colocation-providers/)
+- [Zabbix partners and consultancies](/dc/for/zabbix-partners/)
+- [Resellers (VARs)](/dc/for/value-added-resellers/)
+- [Audit and commissioning firms](/dc/for/audit-commissioning-firms/)
+- [Facility management](/dc/for/facility-management/)
+- [AI and GPU infrastructure consultancies](/dc/for/ai-gpu-infrastructure-consultancies/)
+
 ## How it works
 
 1. **Apply** by email (below). We reply within two working days with the agreement, the price list and a demo session.
