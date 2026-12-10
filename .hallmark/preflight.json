@@ -1,0 +1,8 @@
+{ "scanned": "2026-12-10", "findings": {
+  "fonts": "Inter Variable (@fontsource-variable/inter) + IBM Plex Mono 400/600 (src/styles/global.css L1-3); --font-sans / --font-mono in src/styles/tokens.css",
+  "palette": "Console tokens (src/styles/tokens.css, copied from ~/Sensaka/brand/tokens.css): dark default, data-theme=light bright; hub accent orange #e57000/#ad4a00, DC green #22c55e/#137a34",
+  "motion": "no library; the split-flap shuffle script in src/components/hub/FlapHome.astro",
+  "spacing": "--space-1..8 (4 to 96px) in tokens.css; .wrap 1160px with a 16px gutter in global.css",
+  "framework": "Astro 7.3, en/de/zh views (src/views/Hub.astro) with copy in src/i18n/pages/hub.ts; logos in public/brand/" },
+  "preserve": ["tokens.css and the logos", "Inter + IBM Plex Mono", "shared Header/Footer/Base", "every fact, link, id the page is linked by, script, analytics", "title, description, canonical, JSON-LD"],
+  "introduce": ["Workbench shape", "Banner hero", "section compositions", "homepage-only stylesheet src/styles/home/home.css", "gates"] }

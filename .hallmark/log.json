@@ -1,0 +1,35 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Workbench",
+  "theme": "brand",
+  "axes": "dark/grotesk-sans/chromatic-green",
+  "hero": "Banner",
+  "nav": "kept (shared Header.astro)",
+  "footer": "kept (shared Footer.astro)",
+  "imagery": "screenshots 3: DC Sim stage captures (UPS-A failed), Simulate panel, calculator diagram by capture.mjs",
+  "photos": [],
+  "entry": "none",
+  "fingerprint": "banner/showcase/split-rows/band/figures-flap/split/table",
+  "sections": [
+   "Hero (Banner)",
+   "Showcase (DC Sim hall, UPS-A failed) + split head",
+   "Split + Rows (Simulate panel, three facts, comparisons)",
+   "Band (Homelab Twin)",
+   "Figures (two split-flap boards)",
+   "Split (calculator + its diagram)",
+   "Table (Departures)"
+  ],
+  "signature": "the DC Sim hall with UPS-A failed, under the headline that promises it",
+  "waived": [
+   "59",
+   "77"
+  ],
+  "prompt": "rack-density.com hub: DC Sim leads, Homelab Twin side card, free calculator and device database, departures timetable",
+  "draw": "b713f4",
+  "job": "sign up",
+  "date": "2026-12-10"
+ }
+]

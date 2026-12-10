@@ -1,109 +1,138 @@
 ---
-// The rack-density.com hub (/, /de/, /zh/): DC Sim as the main offering (Dali 2026-12-07), Homelab Twin as the side one, and a teaser for the free calculator (/calculator/, CALCULATOR-PAGE.md).
-// Copy: src/i18n/pages/hub.ts. Opens with the split-flap boards (components/hub/FlapHome.astro, which holds the h1 and, in trial
-// builds, the FREE PLAY button); the product cards and the calculator teaser stay below for search.
+// The rack-density.com hub (/, /de/, /zh/): DC Sim as the main offering (Dali 2026-12-07), Homelab Twin as the side one, and the free
+// tools (the calculator, the device database, the timetable of every destination). Copy: src/i18n/pages/hub.ts.
+// Hallmark redesign 2026-12-10 (design/home-hallmark): a Banner hero, the DC Sim hall with UPS-A failed in full width, DC Sim at work, the Homelab
+// band, the split-flap boards, the calculator beside its own diagram, then the Departures timetable (components/hub/FlapHome.astro).
+// Styles: src/styles/home/home.css, loaded only by this view.
 import Base from '../layouts/Base.astro';
 import { DENSITY_PRESETS } from '../lib/calc/presets';
-import { PRODUCT_NAME } from '../config/brand';
+import { PRODUCT_NAME, BRAND } from '../config/brand';
 import { PRICES as DC_PRICES, DC_TRY_LIVE } from '../config/dc/product';
-import { Image } from 'astro:assets';
-import heroDark from '../assets/dc/shots/hero-lightsoff-crop.png';
-import heroLight from '../assets/dc/shots/hero-lit-crop.png';
+import { getImage } from 'astro:assets';
+// The hall with UPS-A failed: the DC Sim home's own stage captures (src/components/site/HeroStage.astro), lights off and lit.
+import heroDark from '../assets/video/state-dc-power-fail-off.jpg';
+import heroLight from '../assets/video/state-dc-power-fail-on.jpg';
+import simulate from '../assets/dc/shots/simulate.png';
+// The calculator's diagram for its 42U preset, captured from /calculator/ in each language and theme (Hallmark capture.mjs, 2026-12-10).
+import calcEnDark from '../assets/home/calc-en-dark.png';
+import calcEnLight from '../assets/home/calc-en-light.png';
+import calcDeDark from '../assets/home/calc-de-dark.png';
+import calcDeLight from '../assets/home/calc-de-light.png';
+import calcZhDark from '../assets/home/calc-zh-dark.png';
+import calcZhLight from '../assets/home/calc-zh-light.png';
 import { lp, ui, fill, pageCopy, type Locale } from '../i18n';
 import * as copy from '../i18n/pages/hub';
 import FlapHome from '../components/hub/FlapHome.astro';
+import { TRIAL_PAGES } from '../config/trial.mjs';
+import '../styles/home/home.css';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const { c, fellBack } = pageCopy(copy, locale), presets = ui(locale).density.presets;
+
+// The h1 keeps its text; its first sentence is set at display size, the rest a step down (the whitespace between them is kept).
+const [, h1a = c.h1, gap = '', h1b = ''] = c.h1.match(/^(.+?[.:：。])(\s*)(.+)$/) ?? [];
+
+// The hall: one <picture> per theme. The source follows the OS for the preload scanner; the inline script below follows the site's
+// theme switch (data-theme on <html>), so a forced theme shows its own hall.
+const hallWidths = [640, 960, 1280, 1600, 1920];
+const hallSizes = '(min-width: 1160px) 1128px, calc(100vw - 32px)';
+const [hallDark, hallLight] = await Promise.all([heroDark, heroLight].map((src) => getImage({ src, widths: hallWidths, format: 'webp', quality: 74 })));
+const calcSrc = { en: [calcEnDark, calcEnLight], de: [calcDeDark, calcDeLight], zh: [calcZhDark, calcZhLight] }[locale] ?? [calcEnDark, calcEnLight];
+const calcShots = await Promise.all(calcSrc.map((src) => getImage({ src, format: 'webp', quality: 80 })));
 ---
 <Base title={c.title} description={c.description} path="/" ogImage="/og/hub.png" section="hub" locale={locale} fallback={fellBack}>
-  <FlapHome locale={locale} c={c} />
-  <section class="hub-hero" id="dc-sim">
-    <div class="wrap">
-      <p class="status"><span class="dot" aria-hidden="true"></span>{c.status}</p>
-      <div class="card lead product--dc">
-        <div class="lead-copy">
-          <p class="eyebrow">{c.dc.eyebrow}</p>
-          <h2>{c.dc.h2}</h2>
-          <p class="lead-body">{c.dc.body}</p>
-          <ul class="lead-points">{c.dc.points.map((x) => <li>{fill(x, { perRack: `$${DC_PRICES.monitorPerRack}` })}</li>)}</ul>
-          <div class="lead-btns">
-            <a class="btn btn-primary" href={lp('/dc', locale)}>{c.dc.go}</a>
-            {DC_TRY_LIVE && <a class="btn" href={`${lp('/try', locale)}?edition=dc`}>{c.dc.tryCta}</a>}
-            <a class="lead-link" href={lp('/dc/pricing', locale)}>{c.dc.pricing} →</a>
-          </div>
-        </div>
-        <a class="lead-shot" href={lp('/dc', locale)} tabindex="-1" aria-hidden="true">
-          <Image class="only-dark" src={heroDark} alt="" widths={[480, 800, 1200]} sizes="(min-width: 860px) 560px, 100vw" format="webp" quality={74} loading="lazy" />
-          <Image class="only-light" src={heroLight} alt="" widths={[480, 800, 1200]} sizes="(min-width: 860px) 560px, 100vw" format="webp" quality={74} loading="lazy" />
-        </a>
-        <a class="lead-compare" href="/dc/compare/">
-          <span><b>{c.dc.compare.h3}</b> {c.dc.compare.body}</span>
-          <span class="go">{c.dc.compare.go}</span>
-        </a>
-      </div>
-      <a class="card side product--homelab" href={lp('/homelab', locale)}>
+  <section class="hm-hero">
+    <div class="container">
+      <h1><span class="sr-only">{BRAND}: </span><span class="hm-h1a">{h1a}</span>{gap}{h1b && <span class="hm-h1b">{h1b}</span>}</h1>
+      <div class="hm-hero__foot">
         <div>
-          <p class="eyebrow">{c.homelab.eyebrow}</p>
-          <h3>{PRODUCT_NAME}</h3>
-          <p>{c.homelab.body}</p>
+          <p class="lead">{c.lead}</p>
+          {TRIAL_PAGES && <a class="hm-link hm-play" href={`${lp('/try', locale)}?src=home-board`}><b>{c.freePlay.badge}</b> <span class="fp-long">{c.freePlay.cta}</span><span class="fp-short">{c.freePlay.ctaShort}</span></a>}
         </div>
-        <span class="go">{c.homelab.go}</span>
-      </a>
+        <div class="hm-actions">
+          <a class="hm-btn hm-btn--dc" href={lp('/dc', locale)}>{c.heroCta.dc}</a>
+          <a class="hm-btn" href="/dc/compare/">{c.heroCta.compare}</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section-tight teaser" id="calculator">
-    <div class="wrap">
-      <div class="card teaser-card">
+  <section class="hm-dc" id="dc-sim">
+    <div class="container">
+      <figure class="hm-shot hm-shot--hall" data-kind="product">
+        <picture>
+          <source data-hall-light media="(prefers-color-scheme: light)" srcset={hallLight.srcSet.attribute} sizes={hallSizes} type="image/webp" />
+          <img src={hallDark.src} srcset={hallDark.srcSet.attribute} sizes={hallSizes} width="1920" height="1080" alt={c.dc.imgAlt} fetchpriority="high" decoding="async" />
+        </picture>
+      </figure>
+      <script is:inline>
+        (function () {
+          var d = document.documentElement, s = document.querySelector('[data-hall-light]');
+          if (!s) return;
+          var sync = function () { s.media = d.getAttribute('data-theme') === 'light' ? 'all' : 'not all'; };
+          if (d.getAttribute('data-theme-mode') !== 'auto') sync();
+          new MutationObserver(sync).observe(d, { attributes: true, attributeFilter: ['data-theme'] });
+        })();
+      </script>
+      <div class="hm-dc__head">
+        <h2>{c.dc.h2}</h2>
         <div>
-          <p class="eyebrow">{c.teaser.eyebrow}</p>
-          <h2>{c.teaser.h2}</h2>
-          <p class="muted">{c.teaser.body}</p>
-          <div class="chips">
-            {DENSITY_PRESETS.map((p) => <a class="cs-chip" href={lp(`/calculator?preset=${p.id}`, locale)}>{presets[p.id] ?? p.label}</a>)}
+          <p><b>{c.dc.intro}</b> {c.dc.body}</p>
+          <div class="hm-actions">
+            <a class="hm-link hm-link--dc" href={lp('/dc', locale)}>{c.dc.go}</a>
+            {DC_TRY_LIVE && <a class="hm-link hm-link--dc" href={`${lp('/try', locale)}?edition=dc`}>{c.dc.tryCta}</a>}
+            <a class="hm-link hm-link--dc" href={lp('/dc/pricing', locale)}>{c.dc.pricing}</a>
           </div>
+          <p class="hm-terms">{c.status}</p>
         </div>
-        <a class="btn btn-primary" href={lp('/calculator', locale)}>{c.teaser.open}</a>
       </div>
     </div>
   </section>
+
+  <section class="hm-work">
+    <div class="container hm-work__grid">
+      <figure class="hm-shot hm-shot--sim" data-kind="product">
+        <img src={simulate.src} srcset={(await getImage({ src: simulate, widths: [720, 1080, 1440], format: 'webp', quality: 74 })).srcSet.attribute}
+          sizes="(min-width: 1160px) 640px, (min-width: 60rem) 56vw, calc(100vw - 32px)" width="1440" height="900" alt="" loading="lazy" decoding="async" />
+      </figure>
+      <div>
+        <ul class="hm-points">{c.dc.points.map((x) => <li>{fill(x, { perRack: `$${DC_PRICES.monitorPerRack}` })}</li>)}</ul>
+        <a class="hm-compare" href="/dc/compare/">
+          <h3>{c.dc.compare.h3}</h3>
+          <p>{c.dc.compare.body}</p>
+          <span class="hm-link">{c.dc.compare.go}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="hm-homelab">
+    <div class="container hm-homelab__row">
+      <div>
+        <h3>{PRODUCT_NAME}</h3>
+        <p><b>{c.homelab.intro}</b> {c.homelab.body}</p>
+      </div>
+      <a class="hm-btn" href={lp('/homelab', locale)}>{c.homelab.go}</a>
+    </div>
+  </section>
+
+  <FlapHome locale={locale} c={c} part="boards" />
+
+  <section class="hm-calc" id="calculator">
+    <div class="container hm-calc__grid">
+      <div>
+        <h2>{c.teaser.h2}</h2>
+        <p><b>{c.teaser.intro}</b> {c.teaser.body}</p>
+        <ul class="hm-chips">
+          {DENSITY_PRESETS.map((p) => <li><a class="hm-chip" href={lp(`/calculator?preset=${p.id}`, locale)}>{presets[p.id] ?? p.label}</a></li>)}
+        </ul>
+        <a class="hm-btn" href={lp('/calculator', locale)}>{c.teaser.open}</a>
+      </div>
+      <figure class:list={['hm-shot', 'hm-shot--calc', { 'is-zh': locale === 'zh' }]} data-kind="product">
+        {calcShots.map((im, i) => <img class={i ? 'only-light' : 'only-dark'} src={im.src} width={calcSrc[i].width} height={calcSrc[i].height} alt="" loading="lazy" decoding="async" />)}
+      </figure>
+    </div>
+  </section>
+
+  <FlapHome locale={locale} c={c} part="departures" />
 </Base>
-<style>
-  .hub-hero { padding: 40px 0 28px; border-top: 1px solid var(--line); background: radial-gradient(700px 360px at 20% 0%, rgba(229,112,0,.10), transparent 70%), radial-gradient(700px 360px at 85% 10%, rgba(34,197,94,.08), transparent 70%); }
-  .status { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-muted); display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); padding: 6px 10px; border-radius: var(--radius-1); margin: 0; }
-  .status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
-  /* Edition accent per card. Only the accent tokens switch (values from tokens.css, both themes); the card keeps the page's
-     neutrals, so it follows the bright theme too (data-edition on a card would pull in the dark neutrals). */
-  .product--dc { --accent: #22c55e; --accent-strong: #4ade80; --accent-soft: rgba(34,197,94,0.14); --glow-accent: 0 0 0 1px rgba(57,255,20,0.45), 0 0 24px rgba(57,255,20,0.28); }
-  :global([data-theme='light']) .product--dc { --accent: #137a34; --accent-strong: #0f6a2c; --accent-soft: rgba(34,197,94,0.12); --glow-accent: 0 0 0 1px rgba(34,197,94,0.45), 0 0 18px rgba(34,197,94,0.22); }
-  /* DC Sim: the lead card */
-  .lead { margin-top: 28px; display: grid; gap: 24px; border-top: 3px solid var(--accent); }
-  @media (min-width: 860px) { .lead { grid-template-columns: 1.05fr 1fr; align-items: center; } .lead-compare { grid-column: 1 / -1; } }
-  .lead h2 { margin: 4px 0 10px; font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.1; }
-  .lead .eyebrow { margin: 0; color: var(--accent); }
-  .lead-body { color: var(--ink-muted); margin: 0 0 12px; }
-  .lead-points { margin: 0 0 18px; padding-left: 18px; display: grid; gap: 6px; }
-  .lead-points li::marker { color: var(--accent); }
-  .lead-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
-  .lead-link { color: var(--accent); font-weight: 650; text-decoration: none; }
-  .lead-shot { display: block; border: 1px solid var(--line); border-radius: var(--radius-1); overflow: hidden; }
-  .lead-shot :global(img) { width: 100%; height: auto; }
-  .lead-compare { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding-top: 16px; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink-muted); }
-  .lead-compare b { color: var(--ink); font-weight: 650; margin-right: 6px; }
-  .lead-compare .go { color: var(--accent); font-weight: 650; white-space: nowrap; }
-  .lead-compare:hover b { color: var(--accent); }
-  /* Homelab Twin: the side card, one slim row */
-  .side { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-top: 16px; padding-bottom: 16px; text-decoration: none; color: var(--ink); border-left: 3px solid var(--accent); transition: border-color .15s; }
-  .side h3 { margin: 2px 0 4px; font-size: 1.15rem; }
-  .side p { margin: 0; color: var(--ink-muted); font-size: .92rem; max-width: 720px; }
-  .side .eyebrow { margin: 0; }
-  .side .go { color: var(--accent); font-weight: 650; white-space: nowrap; }
-  .side:hover { border-color: var(--accent); color: var(--ink); }
-  .teaser-card { display: grid; gap: 18px; align-items: center; border-top: 3px solid var(--accent); }
-  @media (min-width: 860px) { .teaser-card { grid-template-columns: 1fr auto; } }
-  .teaser-card h2 { margin: 0 0 6px; font-size: clamp(1.3rem, 2.6vw, 1.7rem); }
-  .teaser-card p { margin: 0 0 14px; }
-  .teaser-card .chips { gap: 8px; }
-  .teaser-card .cs-chip { text-decoration: none; min-height: 36px; }
-</style>
