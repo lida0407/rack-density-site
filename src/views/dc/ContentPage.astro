@@ -77,7 +77,7 @@ const jsonLd = [
   ...faqLd(d.faq),
 ];
 ---
-<Base title={d.title} description={d.description} path={path} crumbs={crumbs} jsonLd={jsonLd} locale={locale}>
+<Base title={d.title} description={d.metaDescription ?? d.description} path={path} crumbs={crumbs} jsonLd={jsonLd} locale={locale}>
   {isTool && (
     <section class="int-hero">
       <div class="container int-grid">

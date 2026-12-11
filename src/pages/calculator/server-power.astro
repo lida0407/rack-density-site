@@ -17,7 +17,7 @@ const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name:
   applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': `${abs('/')}#org` } };
 ---
 <Base title={`Server Power Consumption Calculator | ${BRAND}`}
-  description="Free server power consumption calculator: pick a server, GPU system, storage array or switch by model and get average and peak watts, amps, kWh per month and cost."
+  description="Pick a server, GPU system, storage array or switch by model. Calculate average and peak watts, amps, monthly electricity use in kWh and operating cost."
   path="/calculator/server-power" schema={[app]} section="hub"
   crumbs={[{ name: 'Calculator', path: '/calculator' }, { name: 'Server power' }]}>
   <section class="section-tight">

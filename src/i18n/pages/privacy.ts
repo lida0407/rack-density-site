@@ -5,7 +5,7 @@ import type { Deep } from '../config';
 
 export const en = {
   title: `Privacy | ${BRAND}`,
-  description: `No account = we store nothing. How ${P} and this site handle your files: read in your browser, never uploaded.`,
+  description: `Read how ${P} and this site handle your spreadsheet and account data. Your files stay in your browser and are never uploaded.`,
   crumb: 'Privacy', h1: 'Privacy',
   lead: '<strong>Short version:</strong> No account = we store nothing. Your spreadsheet is read in your browser and never sent to us.',
   try: { h2: `${P} without an account (Try)`, items: [

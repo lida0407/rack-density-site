@@ -52,7 +52,7 @@ const ld = VIDEOS.map((v) => ({ "@type": "VideoObject", name: v.title, descripti
 const floors = VIDEOS.filter((v) => v.floor);
 const more = VIDEOS.filter((v) => !v.floor && v.id !== "token-factory");
 ---
-<Base title="Watch DC Sim: the token factory, floor by floor — DC Sim" description="DC Sim on video: an interactive token factory you can turn and click, five deep dives from power and cooling to routing, and explainers on cloud estates and the world's craziest data centers."
+<Base title="Watch DC Sim: the token factory, floor by floor — DC Sim" description="Explore a 3D token factory in DC Sim, watch five videos from power and cooling to routing, and see explainers on cloud estates and unusual data centers."
   path="watch/" crumbs={[{ name: "Watch", path: "watch/" }]} jsonLd={ld}>
   <section class="wt">
     <div class="container wt-head">
@@ -80,7 +80,7 @@ const more = VIDEOS.filter((v) => !v.floor && v.id !== "token-factory");
       <h2>One floor each, about 90 seconds</h2>
       <div class="grid wt-grid">
         {floors.map((v) => (
-          <a class="wt-card" href={`#${v.id}`} data-play={v.id} data-preview={M(`${v.id}-preview.mp4`)}>
+          <a class="wt-card" id={v.id} href={`#${v.id}`} data-play={v.id} data-preview={M(`${v.id}-preview.mp4`)}>
             <div class="wt-media"><img src={M(`${v.id}.jpg`)} alt="" width="1280" height="720" loading="lazy" /><video muted loop playsinline preload="none" aria-hidden="true"></video><span class="wt-dur mono">{fmt(v.dur)}</span></div>
             <span class="eyebrow">Floor {v.floor}</span>
             <h3>{v.short}</h3>
@@ -97,7 +97,7 @@ const more = VIDEOS.filter((v) => !v.floor && v.id !== "token-factory");
       <h2>Explainers</h2>
       <div class="grid grid-2">
         {more.map((v) => (
-          <a class="wt-card" href={`#${v.id}`} data-play={v.id} data-preview={M(`${v.id}-preview.mp4`)}>
+          <a class="wt-card" id={v.id} href={`#${v.id}`} data-play={v.id} data-preview={M(`${v.id}-preview.mp4`)}>
             <div class="wt-media"><img src={M(`${v.id}.jpg`)} alt="" width="1280" height="720" loading="lazy" /><video muted loop playsinline preload="none" aria-hidden="true"></video><span class="wt-dur mono">{fmt(v.dur)}</span></div>
             <h3>{v.title}</h3>
             <p class="small muted">{v.desc}</p>

@@ -23,7 +23,7 @@ const path = `compare/${page.id}/`;
 const checked = new Date(`${d.lastChecked}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const jsonLd = [{ ...articleLd(d.h1, d.description, path), dateModified: d.lastChecked }, ...faqLd(d.faq)];
 ---
-<Base title={d.title} description={d.description} path={path} crumbs={[{ name: "Comparisons", path: "compare/" }, { name: d.h1, path }]} jsonLd={jsonLd}>
+<Base title={d.metaTitle ?? d.title} description={d.metaDescription ?? d.description} path={path} crumbs={[{ name: "Comparisons", path: "compare/" }, { name: d.h1, path }]} jsonLd={jsonLd}>
   <article class="container page cmp">
     <div class="cmp-head">
       <span class="eyebrow">{d.kind === "pricing" ? "Price comparison" : d.kind === "comparison" ? "Comparison" : d.group === "monitoring" ? "Zabbix + DC Sim" : "Alternative"}</span>

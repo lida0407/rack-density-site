@@ -1,5 +1,6 @@
 ---
 title: "What runs out first in an AI data center: power, cooling or space?"
+metaTitle: "AI Data Center Limits: Power, Cooling or Space?"
 description: "Fill 1 MW with GPU racks and check power, liquid cooling, air cooling and floor space in turn. Which one stops you depends on the rack. Worked examples."
 h1: "What runs out first in an AI data center: power, cooling or space?"
 directAnswer: "It depends on the rack. Fill 1 MW of facility power (PUE 1.3, so 769 kW of IT) with liquid-cooled 120 kW GB200 NVL72 racks and power runs out first: six racks fit, a seventh would need 840 kW. Fill the same room with air-cooled DGX B200 systems, two per rack at 14.3 kW each, and the air side runs out first if the hall was built for liquid: nine racks. Give that room full air cooling and floor space stops you at twenty racks. Check all four limits; never just one."

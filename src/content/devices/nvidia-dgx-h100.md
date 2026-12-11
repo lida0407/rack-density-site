@@ -1,7 +1,7 @@
 ---
 device: server/nvidia/dgx-h100
 title: 'NVIDIA DGX H100 Specs: Memory, Rack Space and Power'
-description: Eight H100 GPUs, 640 GB total GPU memory and an 8U chassis. Typical draw is 7,500 W, our estimate.
+description: "See NVIDIA DGX H100 specs for eight H100 GPUs, 640 GB of total GPU memory and an 8U chassis, plus the estimated 7,500 W typical power draw."
 aka:
 - DGX H100 640 GB
 - NVIDIA DGXH100

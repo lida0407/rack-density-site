@@ -1,5 +1,7 @@
 ---
 title: "Data Center Waste Heat Recovery: Endeavour, Trevi and the EU Rules"
+metaTitle: "Data Center Waste Heat Recovery: Projects and EU Rules"
+metaDescription: "See what small data center operators can measure and model for waste heat recovery, with examples from Endeavour and Trevi and the EU rating scheme."
 description: "Data center waste heat recovery after the Endeavour and Trevi desalination deal and the EU rating scheme: what a 1 to 50 rack operator should measure and model now."
 h1: "Data center waste heat recovery: what a small room should measure after the Endeavour and Trevi deal"
 directAnswer: "Data center waste heat recovery means capturing the heat that IT equipment rejects and putting it to use: in a heating network, a greenhouse or, as Endeavour and Trevi Systems announced on 22 October 2026, a desalination plant. Almost every kilowatt a rack draws leaves the room as heat, so the rack power sheet you already keep is also your heat budget. A small or mid-size operator should model it when the site approaches 500 kW of IT load, where EU reporting starts, or 1 MW, where Poland's draft law would make heat reuse an obligation."

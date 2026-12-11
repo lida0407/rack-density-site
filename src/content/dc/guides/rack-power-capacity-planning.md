@@ -1,5 +1,6 @@
 ---
 title: "Rack power capacity planning with the 80 % rule"
+metaDescription: "Plan power for a room with 1 to 50 racks. Compare nameplate and measured watts, apply derating, and check A/B feeds, breakers and PDU limits."
 description: "How to plan rack power for a 1–50 rack room: nameplate vs measured watts, derating, A/B feeds, breaker and PDU limits, and the checks that catch the usual mistakes."
 h1: "Rack power capacity planning with a spreadsheet and the 80 % rule"
 directAnswer: "Rack power capacity planning means knowing, for every rack, how many kilowatts it draws at peak, which feed and breaker carry it, and how much headroom is left under the 80 % rule. For a small room you need three columns per device — rack, model, power cords — and a power sheet with the chain from UPS to PDU. Everything else is arithmetic a tool should do for you."

@@ -79,7 +79,7 @@ export const zh: Deep<typeof en> = {
 
 /** Trial builds (TRY-SIGNUP.md §6, §10): the list is now for accounts; Try itself is open. */
 export const trial: Partial<Record<'en' | 'de' | 'zh', Deep<typeof en>>> = {
-  en: { description: `${P} accounts are coming: one e-mail when they open, no spam, nothing else stored. Try is open now.`, eyebrow: 'Waitlist · accounts', h1: 'Hear when accounts open', lead: 'Accounts that keep your lab come later. Leave your e-mail for one message when they open: no spam, nothing else stored.' },
+  en: { description: `Join the ${P} waitlist for one email when accounts that save your lab open. You can already try the free session with your own spreadsheet.`, eyebrow: 'Waitlist · accounts', h1: 'Hear when accounts open', lead: 'Accounts that keep your lab come later. Leave your e-mail for one message when they open: no spam, nothing else stored.' },
   de: { description: `Konten für ${P} kommen bald: eine E-Mail, wenn sie öffnen, kein Spam, sonst wird nichts gespeichert. Try ist jetzt offen.`, eyebrow: 'Warteliste · Konten', h1: 'Benachrichtigung, wenn Konten öffnen', lead: 'Konten, die Ihr Lab speichern, kommen später. Hinterlassen Sie Ihre E-Mail-Adresse für eine Nachricht, wenn sie öffnen: kein Spam, sonst wird nichts gespeichert.' },
   zh: { description: `${P} 账户功能即将推出：开放时仅发送一封邮件，不发送推广信息，不存储其他数据。免费试玩现已开放。`, eyebrow: '候补名单 · 账户', h1: '账户开放时通知我', lead: '可保存 Homelab 的账户功能将在稍后推出。留下邮箱，开放时我们仅发送一封邮件：不发送推广信息，不存储其他数据。' },
 };

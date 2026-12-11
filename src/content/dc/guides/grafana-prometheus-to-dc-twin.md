@@ -1,5 +1,6 @@
 ---
 title: "Prometheus and Grafana rack power on a 3D DC twin"
+metaDescription: "Export rack power, inlet temperature and GPU metrics from Prometheus and Grafana to CSV, then map them to devices on a 3D data center twin."
 description: "Put Prometheus and Grafana rack power, inlet and GPU metrics on a 3D data center twin today: CSV export into the Readings sheet, series mapped to devices, step by step."
 h1: "Prometheus and Grafana metrics on a data center twin"
 directAnswer: "Today the way in is a CSV. Export a Grafana panel (Inspect → Data → Download CSV) or a Prometheus range query, reshape it into the template's Readings sheet as one row per time, item, metric and value, and import the workbook. item is the device, rack or PDU name in your twin; metric is a name such as power_w, current_a, inlet_temp_c or gpu_util_pct. Measured watts replace the catalog's typical draw, per-phase current drives the PDU phase-balance check, and three or more times per item and metric are kept as a history. A Prometheus collector is built into the DC Sim agent but not yet tested against live exporters, so it is on the Roadmap."

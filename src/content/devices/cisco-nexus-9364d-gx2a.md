@@ -1,7 +1,7 @@
 ---
 device: switch/cisco/nexus-9364d-gx2a
 title: 'Cisco Nexus 9364D-GX2A Specs: Ports and Power'
-description: 64 fixed 400G QSFP-DD ports, 51.2 Tbps bandwidth and a 2U chassis. Typical draw is 980 W, our estimate.
+description: "See Cisco Nexus 9364D-GX2A switch specs for 64 fixed 400G QSFP-DD ports, 51.2 Tbps bandwidth, a 2U chassis and an estimated 980 W typical draw."
 aka:
 - N9K-C9364D-GX2A
 - Cisco N9364D-GX2A

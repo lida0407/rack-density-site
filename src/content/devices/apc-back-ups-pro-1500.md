@@ -1,7 +1,7 @@
 ---
 device: ups/apc/back-ups-pro-1500
 title: APC Back-UPS Pro 1500VA (BR1500MS2) Specs and Power
-description: APC BR1500MS2 provides 1500VA/900W capacity, ten outlets and USB-A plus USB-C charging. It uses a 120 V supply.
+description: "See the APC BR1500MS2 UPS specs, including 1500 VA and 900 W capacity, ten outlets, USB-A and USB-C charging, and its 120 V input."
 aka:
 - APC BR1500MS2
 - APC Back-UPS Pro 1500

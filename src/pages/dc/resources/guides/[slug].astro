@@ -37,8 +37,8 @@ const jsonLd = [
 ];
 ---
 <Base
-  title={d.title}
-  description={d.description}
+  title={d.metaTitle ?? d.title}
+  description={d.metaDescription ?? d.description}
   path={path}
   crumbs={[{ name: "Resources", path: "resources/" }, { name: "Guides", path: "resources/guides/" }, { name: d.h1, path }]}
   jsonLd={jsonLd}

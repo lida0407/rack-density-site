@@ -1,7 +1,7 @@
 ---
 device: mini_pc/lenovo/thinkcentre-m75q-tiny
 title: Lenovo ThinkCentre M75q Tiny Gen 2 Specs and Power
-description: Up to 64 GB DDR4-3200, two SODIMM slots and support for two drives. Typical draw is 38 W, our estimate.
+description: "See Lenovo ThinkCentre M75q Tiny specs for DDR4-3200 memory, two SODIMM slots, support for two drives and an estimated 38 W typical power draw."
 aka:
 - ThinkCentre M75q Gen 2
 - Lenovo M75q Gen 2 Tiny

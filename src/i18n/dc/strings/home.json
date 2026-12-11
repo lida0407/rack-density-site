@@ -130,7 +130,7 @@
   "zh": "{PRODUCT_NAME} — 您的数据中心，仿真呈现"
  },
  "meta.description": {
-  "en": "Turn one Excel file into a 3D twin of your data center. Fail any UPS, feed, switch or cooler and see what goes dark. Built to sit on top of the monitoring you run.",
+  "en": "Build a 3D data center twin from an Excel file. Simulate UPS, feed, switch or cooling failures and see what goes offline alongside your existing monitoring.",
   "de": "Eine Excel-Datei wird zum 3D-Zwilling Ihres Rechenzentrums. USV, Einspeisung, Switch oder Kühlgerät ausfallen lassen: Was wird dunkel? Setzt auf Ihr Monitoring auf.",
   "zh": "以一个 Excel 文件生成数据中心 3D 数字孪生。可对任意 UPS、供电回路、交换机或空调设备模拟故障，查看哪些设备随之停运。叠加于您现有的监控系统之上。"
  },

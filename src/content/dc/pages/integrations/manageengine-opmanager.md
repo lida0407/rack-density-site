@@ -1,5 +1,6 @@
 ---
 title: "ManageEngine OpManager on a 3D twin — DC Sim"
+metaDescription: "Map exported OpManager device inventory and monitoring data to racks in a 3D DC Sim twin using CSV. A read-only REST connector is on the roadmap."
 description: "Put OpManager devices and metrics on a simulatable 3D twin. CSV today, REST connector on the roadmap."
 h1: "OpManager, placed in 3D"
 directAnswer: "Today DC Sim builds a 3D twin from an OpManager export: the Inventory device list (or the REST API listing) becomes the Devices sheet, Rack view placements and custom fields give rack and U, and monitor exports fill the Readings sheet. OpManager keeps monitoring; DC Sim adds the room and the what-if. A read-only REST connector is on the roadmap."

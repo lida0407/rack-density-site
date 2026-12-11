@@ -4,7 +4,7 @@ import type { Deep } from '../config';
 
 export const en = {
   title: `${P} Changelog: What's New`,
-  description: `What's new in ${P}, newest first: features shipped, fixes and what's coming to your 3D homelab rack.`,
+  description: `See the latest changes to ${P} in reverse chronological order, including new features, fixes and upcoming updates for your 3D homelab rack.`,
   crumb: 'Changelog', h1: 'Changelog',
   /** html: {rss} = the feed link */
   lead: `What's new in ${P}, newest first. Subscribe with {rss}.`,

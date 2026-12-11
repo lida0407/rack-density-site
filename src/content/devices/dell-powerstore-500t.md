@@ -1,7 +1,7 @@
 ---
 device: storage/dell/powerstore-500t
 title: 'Dell PowerStore 500T Specs: Drives, Ports and Power'
-description: Dell PowerStore 500T has a 2U chassis, 25 NVMe drive slots and two nodes. Typical power is 580 W, our estimate.
+description: "See Dell PowerStore 500T storage specs for a 2U chassis, 25 NVMe drive slots and two nodes, plus the estimated 580 W typical power draw."
 aka:
 - Dell EMC PowerStore 500T
 - PowerStore 500

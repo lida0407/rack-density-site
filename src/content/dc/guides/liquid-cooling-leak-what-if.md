@@ -1,5 +1,6 @@
 ---
 title: "Liquid cooling CDU manifold leak: data center what-if"
+metaDescription: "Learn how coolant distribution units and manifolds work, where leaks can start, and how to model the impact of a manifold leak before commissioning."
 description: "What a coolant distribution unit and its manifolds do, where leaks start, what a manifold leak takes out, and how to model the loop and leak it before commissioning."
 h1: "Liquid cooling leaks: what a CDU manifold leak takes out, and how to model it"
 directAnswer: "A coolant distribution unit (CDU) separates the facility water from the coolant that runs to the racks, and pumps that coolant through manifolds to cold plates, rear doors or immersion tanks. When a manifold leaks, the loop loses coolant and pressure; leak detection should close that manifold's isolation valves, so only the racks it serves lose cooling and their chips throttle or shut down while the rest of the loop runs on. How much coolant reaches the floor depends on how fast the leak is detected and isolated, and how much the isolated section holds."

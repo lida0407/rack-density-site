@@ -1,5 +1,6 @@
 ---
 title: "Hot aisle cold aisle layout and airflow basics"
+metaDescription: "Plan hot and cold aisles, cooling unit placement, blanking panels and containment. See inlet ranges, airflow per kW and what happens when cooling stops."
 description: "How to face racks, where cooling units go, blanking panels and containment, ASHRAE inlet ranges, airflow per kW, and how fast a room heats when a cooling unit stops."
 h1: "Hot aisle / cold aisle layout: airflow basics for small data centers"
 directAnswer: "In a hot aisle / cold aisle layout, rows of racks face each other front to front so every server draws cool air from a shared cold aisle and exhausts into a hot aisle behind it, back to back with the next row. It works only if the two air streams stay apart: front-to-back equipment, blanking panels in every empty U, no gaps between racks, and cooling units that supply the cold aisles and take their air back from the hot ones. ASHRAE TC 9.9 recommends 18–27 °C at the server inlet."

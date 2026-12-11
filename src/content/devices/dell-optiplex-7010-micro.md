@@ -1,7 +1,7 @@
 ---
 device: mini_pc/dell/optiplex-7010-micro
 title: 'Dell OptiPlex 7010 Micro Specs: Memory, Ports and Power'
-description: Dell OptiPlex 7010 Micro supports 64GB DDR4, six USB ports and Gigabit Ethernet. Typical power is 38 W, our estimate.
+description: "See Dell OptiPlex 7010 Micro specs for memory, USB ports and Gigabit Ethernet, plus the estimated 38 W typical power draw."
 aka:
 - Dell OptiPlex Micro 7010
 - OptiPlex 7010 MFF

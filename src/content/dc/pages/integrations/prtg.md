@@ -1,5 +1,6 @@
 ---
 title: "PRTG sensors on a 3D data center twin — DC Sim"
+metaDescription: "Map PRTG device and sensor CSV exports to the right racks and devices in a 3D DC Sim twin. A read-only PRTG connector is on the roadmap."
 description: "Place PRTG sensor data on the rack it belongs to. CSV today, API connector on the roadmap."
 h1: "PRTG, placed in 3D"
 directAnswer: "Today DC Sim reads what PRTG already exports: device and sensor tables from the HTTP API (`table.xml` with CSV output) or any sensor's historic-data CSV, mapped onto the Devices and Readings sheets. The 3D twin shows each sensor's value on the device it belongs to. PRTG keeps monitoring; a read-only connector in the DC Sim agent is on the roadmap."

@@ -1,5 +1,6 @@
 ---
 title: "Zabbix vs Datadog on-prem: where Zabbix wins, what DC Sim adds"
+metaTitle: "Zabbix vs Datadog on premises: where DC Sim fits"
 description: "Datadog next to Zabbix with DC Sim for an on-premises room, from public facts checked 7 December 2026: per-host and per-device prices and what each lists."
 h1: "Zabbix vs Datadog for on-premises rooms: where Zabbix wins, and what DC Sim adds"
 directAnswer: "Datadog is a SaaS monitoring platform: Infrastructure Monitoring starts at $15 per host per month (Pro) or $23 (Enterprise), billed annually, and Network Device Monitoring at $7 per device per month plus at least one paid host. Its pages list host maps, a network topology map and SNMP profiles for UPSes and PDUs; we found no rack view, 3D room model or power-failure simulation there. For a room you own, Zabbix is free open-source monitoring that can stay inside your network, and DC Sim adds a 3D twin where you fail a UPS, feed or cooler and see what goes dark, for $5 per rack per month."

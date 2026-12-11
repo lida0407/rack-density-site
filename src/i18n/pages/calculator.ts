@@ -5,7 +5,7 @@ import type { Deep } from '../config';
 
 export const en = {
   title: `Rack Density Calculator: kW per Rack | ${BRAND}`,
-  description: 'Free rack density calculator: how many servers fit in your rack by space, power and cooling, the kW per rack and the cost per month. Includes what fits in a 15 kW rack.',
+  description: 'Calculate how many servers fit in your rack based on space, power and cooling. See kilowatts per rack, monthly electricity costs and what fits in a 15 kW rack.',
   crumb: 'Calculator',
   schemaName: 'Rack Density Calculator',
   schemaDescription: 'Calculate how many servers or homelab devices fit in one rack by space, power and cooling, the kW per rack, and the monthly electricity cost. Presets for 10-inch mini racks, 12U wall racks, 22U and 42U racks.',

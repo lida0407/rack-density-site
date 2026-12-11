@@ -1,7 +1,7 @@
 ---
 device: fire_suppression/fike/ecaro-25
 title: 'Fike ECARO-25 Specs: Agent, Storage and Space'
-description: Fike ECARO-25 uses HFC-125 clean agent and nitrogen pressurization at 360 psig.
+description: "See the Fike ECARO-25 fire suppression specs, including its HFC-125 clean agent and nitrogen pressurization at 360 psig, with sources."
 aka:
 - ECARO 25
 - Fike HFC-125

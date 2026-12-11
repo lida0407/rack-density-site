@@ -1,5 +1,6 @@
 ---
 title: "How to size a UPS for a server rack (kW, kVA, runtime, 2N)"
+metaDescription: "Size a UPS for a server rack using peak load, kVA and kW ratings, and the manufacturer's runtime chart. Includes A/B feeds and a 5 kW rack example."
 description: "UPS sizing for a data center rack: peak load in kW, the kVA and kW ratings, the 80 % rule, runtime from the maker's chart, and A/B feeds. Worked example for a 5 kW rack."
 h1: "How to size a UPS for a server rack"
 directAnswer: "Size a rack UPS from the rack's measured peak load in kW: the UPS's kW rating must cover it with the load at or under 80 %, and its kVA rating must cover it too. A 5.1 kW rack needs at least 6.4 kW of UPS (5.1 ÷ 0.8). Then read runtime at that load from the maker's runtime chart, and for an A/B rack give each feed its own UPS that can carry the whole rack alone."

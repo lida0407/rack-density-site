@@ -12,6 +12,7 @@ const tryLive = z.array(z.object({ from: z.string(), to: z.string() })).default(
 const pageSchema = z.object({
   title: z.string().max(70),
   description: z.string().max(170),
+  metaDescription: z.string().min(120).max(160).optional(),
   h1: z.string(),
   directAnswer: z.string(),
   section: z.enum(["product", "integrations", "company", "resources"]),
@@ -33,7 +34,9 @@ const guides = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/dc/guides" }),
   schema: z.object({
     title: z.string().max(70),
+    metaTitle: z.string().min(1).max(60).optional(),
     description: z.string().max(170),
+    metaDescription: z.string().min(120).max(160).optional(),
     h1: z.string(),
     directAnswer: z.string(),
     section: z.literal("guides").default("guides"),
@@ -58,7 +61,9 @@ const compare = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/dc/compare" }),
   schema: z.object({
     title: z.string().max(70),
+    metaTitle: z.string().min(1).max(60).optional(),
     description: z.string().max(170),
+    metaDescription: z.string().min(120).max(160).optional(),
     h1: z.string(),
     directAnswer: z.string(),
     kind: z.enum(["pricing", "alternative", "comparison"]),

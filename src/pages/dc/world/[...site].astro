@@ -45,8 +45,19 @@ const dataset = {
   citation: (s.sources ?? []).map((x) => x.url),
 };
 const title = [`${s.name}: facts, power, PUE — DC Sim world`, `${s.name}: facts and power`, s.name].find((t) => t.length <= 60)!;
+const descriptions: Record<string, string> = {
+  "be/google-st-ghislain": "Explore how Google cools its Saint-Ghislain data center with treated industrial canal water in Belgium. See the location, cooling details and sources.",
+  "ch/cscs-alps-lugano": "See how the Alps supercomputer at CSCS in Lugano uses deep lake water for cooling. Explore the facility location, computing uses and source references.",
+  "de/equinix-fr5-frankfurt": "Explore Equinix FR5 in Frankfurt, its role in the Kleyerstrasse telecom cluster and its connection to DE-CIX. See site, cooling and power details.",
+  "fr/interxion-mrs3-marseille": "See how Digital Realty turned a former submarine bunker in Marseille into the MRS3 data center and uses water from an old mining tunnel for cooling.",
+  "id/nongsa-digital-park-batam": "Explore Nongsa Digital Park on Batam, Indonesia, and its subsea fiber connection to Singapore. See the campus location, cooling details and sources.",
+  "it/cineca-leonardo-bologna": "Explore CINECA’s Leonardo supercomputer in Bologna, from its home in a former tobacco plant to its warm water cooling and role in research.",
+  "us/60-hudson-street-nyc": "Explore 60 Hudson Street in New York City, from its history as Western Union’s headquarters to its role as a carrier hotel and fiber hub.",
+  "us/meta-prineville": "Explore Meta’s Prineville data center in Oregon, its use of outside air for cooling, and how the facility helped start the Open Compute Project.",
+  "us/westin-building-seattle": "Explore Seattle’s Westin Building Exchange, where the Seattle Internet Exchange operates and data center waste heat helps warm Amazon’s campus.",
+};
 ---
-<Base title={title} description={(s.famous_for ?? `${s.name} in ${where}.`).slice(0, 165)} path={path}
+<Base title={title} description={descriptions[s.id] ?? (s.famous_for ?? `${s.name} in ${where}.`).slice(0, 165)} path={path}
   crumbs={[{ name: "World", path: "world/" }, { name: s.name, path }]} jsonLd={[place, dataset, ...faqLd(faq)]}>
   <article class="container page wsite">
     <span class="eyebrow">{TYPE_LABEL[s.tenant_type ?? ""] ?? "Data center"} · {where}</span>
