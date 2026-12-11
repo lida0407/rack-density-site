@@ -31,8 +31,8 @@ sources:
   url: https://download.se.com/files?p_Doc_Ref=SPD_FFAI-AAWK2X_EN
 - title: Uniflair HDCV chilled water brochure, 30 to 200 kW
   url: https://download.se.com/files?p_Doc_Ref=HDCV_30_200kW_brochure
-- title: Uniflair LE Chilled Water technical specifications, 20 to 130 kW
-  url: https://download.se.com/files?p_Doc_Ref=SPD_KKRZ-8LAPNS_EN
+- title: Schneider Electric Uniflair room cooling catalog
+  url: https://www.se.com/ae/en/download/document/Uniflair_Room_Cooling_ecatalog/
 - title: Uniflair IDAV-IUAV direct expansion brochure, 20 to 50 kW
   url: https://download.se.com/files?p_Doc_Ref=IDAV_IUAV_20-50kW_Brochure_EN
 - title: Uniflair IDAV-IUAV-IXAV direct expansion brochure, 50 to 150 kW

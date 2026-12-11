@@ -70,7 +70,7 @@
   - **PUE Target:** Reported PUE 1.18.
 - **Public Sources:**
   1. *SemiAnalysis* (2024-09-02) — "Colossus: Inside Elon Musk's 100k GPU Cluster in 122 Days" (`https://www.semianalysis.com/p/colossus-inside-elon-musks-100k-gpu-cluster`)
-  2. *The Register* (2024-09-03) — "Musk claims xAI's Colossus online with 100,000 liquid-cooled H100s" (`https://www.theregister.com/2024/09/03/xai_colossus_100k_h100/`)
+  2. *NVIDIA*. NVIDIA announcement on the xAI Colossus supercomputer (`https://nvidianews.nvidia.com/news/spectrum-x-ethernet-networking-xai-colossus/`)
   3. *Greater Memphis Chamber Announcement* (2024-06-05) — "xAI Selects Memphis for World's Largest Supercomputer" (`https://www.memphischamber.com/news/xai-selects-memphis/`)
 
 ---
@@ -176,7 +176,7 @@ China's National Development and Reform Commission (NDRC) mega-initiative deploy
 - **Power & Cooling:** Abundant hydro power (Wu River basin) + natural subterranean karst cave air cooling and stable 15°C groundwater; operational PUE 1.10–1.15.
 - **Sources:**
   - *Guizhou Provincial Government Portal* (2023-08-28) — "贵安新区：打造全球集聚度最高的大数据中心基地" (`http://www.guizhou.gov.cn/`)
-  - *BBC News* (2018-06-04) — "Why China is building data centres in caves" (`https://www.bbc.com/news/technology-44319400`)
+  - *Xinhua*. Xinhua coverage of data centers in Guizhou caves (`https://english.news.cn/20230603/204eafb3a11847c8ad503afa034f1f8d/c.html`)
 
 ---
 

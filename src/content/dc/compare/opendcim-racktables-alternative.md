@@ -15,7 +15,7 @@ sources:
   - { label: "openDCIM on GitHub — README history (maintainer note added 28 April 2026)", url: "https://github.com/opendcim/openDCIM/commits/master/README.md" }
   - { label: "openDCIM on GitHub — CHANGELOG (changes in 26.01; Data Center Asset Report in Excel; API routes)", url: "https://github.com/opendcim/openDCIM/blob/master/CHANGELOG" }
   - { label: "RackTables — project home (latest stable release 0.22.0, GPL v2, online demo)", url: "https://www.racktables.org/" }
-  - { label: "RackTables — About (what it documents; PHP and MySQL)", url: "https://www.racktables.org/about.php" }
+  - { label: "RackTables project README and documented features", url: "https://github.com/RackTables/racktables" }
   - { label: "RackTables on GitHub — ChangeLog (0.22.0 dated 2022-02-15)", url: "https://github.com/RackTables/racktables/blob/master/ChangeLog" }
   - { label: "RackTables on GitHub — commit history (commits in June 2026)", url: "https://github.com/RackTables/racktables/commits/master" }
   - { label: "NetBox on GitHub (open source under Apache 2)", url: "https://github.com/netbox-community/netbox" }

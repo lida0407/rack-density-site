@@ -25,7 +25,7 @@
         "coord_source": "osm:way/852189218",
         "coord_precision_m": 50,
         "wikidata": "Q113574560",
-        "website": "https://www.equinix.com/data-centers/middle-east-colocation/united-arab-emirates-colocation/dubai-data-centers/dx1",
+        "website": "https://cdn.baxtel.com/data-center/equinix-dubai-dx1/files/DX1_IBX_Site_Spec_A4-EN.pdf",
         "year_opened": 2012,
         "status": "operating",
         "expansions": [
@@ -1847,7 +1847,7 @@
         "coord_source": "osm:way/1062189218",
         "coord_precision_m": 50,
         "wikidata": "Q113574588",
-        "website": "https://www.equinix.com/data-centers/latin-america-colocation/colombia-colocation/bogota-data-centers/bg1",
+        "website": "https://cdn.baxtel.com/data-center/equinix-bogota-nap-bg1/files/BG1_IBX_Site_Spec.pdf",
         "year_opened": 2014,
         "status": "operating",
         "expansions": [
@@ -2133,7 +2133,7 @@
         "coord_source": "osm:way/104192802",
         "coord_precision_m": 500,
         "wikidata": null,
-        "website": "https://novonordiskfonden.dk/en/news/denmark-to-build-one-of-the-worlds-most-powerful-ai-supercomputers/",
+        "website": "https://novonordiskfonden.dk/en/news/denmark-to-build-one-of-the-worlds-most-powerful-ai-supercomputers-accelerating-solutions-to-societal-challenges",
         "year_opened": 2024,
         "status": "operating",
         "expansions": [
@@ -2483,7 +2483,7 @@
         "coord_source": "osm:way/153189218",
         "coord_precision_m": 100,
         "wikidata": "Q113574512",
-        "website": "https://www.data4group.com/data-centers/paris-marcoussis/",
+        "website": "https://www.data4group.com/en/data-center-in-paris-france/",
         "year_opened": 2007,
         "status": "operating",
         "expansions": [
@@ -2554,7 +2554,7 @@
         "coord_source": "osm:way/788173461",
         "coord_precision_m": 200,
         "wikidata": null,
-        "website": "https://www.digitalrealty.com/data-centers/marseille/mrs3",
+        "website": "https://www.digitalrealty.com/data-centers/emea/marseille/mrs3",
         "year_opened": 2020,
         "status": "operating",
         "expansions": [
@@ -2570,7 +2570,7 @@
         "pue": {
           "value": 1.2,
           "kind": "reported",
-          "source": "https://www.digitalrealty.com/data-centers/marseille/mrs3"
+          "source": "https://www.digitalrealty.com/data-centers/emea/marseille/mrs3"
         },
         "cooling": [
           "River Cooling (cold underground water from former mine galerie)"
@@ -3185,7 +3185,7 @@
         "coord_source": "osm:way/442189218",
         "coord_precision_m": 100,
         "wikidata": "Q113574520",
-        "website": "https://datacenters.atmeta.com/clonee/",
+        "website": "https://datacenters.atmeta.com/wp-content/uploads/2026/09/Meta_s-Clonee-Data-Center.pdf",
         "year_opened": 2018,
         "status": "operating",
         "expansions": [
@@ -3464,7 +3464,7 @@
         "coord_source": "osm:way/208571891",
         "coord_precision_m": 500,
         "wikidata": null,
-        "website": "https://verneglobal.com/locations/iceland/",
+        "website": "https://www.verneglobal.com/hubfs/Downloadable_Content/Datasheets%202025/Iceland_Datasheet%20.pdf",
         "year_opened": 2012,
         "status": "operating",
         "expansions": [
@@ -3738,7 +3738,7 @@
         "coord_source": "osm:way/156976691",
         "coord_precision_m": 200,
         "wikidata": null,
-        "website": "https://www.ntt.com/en/services/data-center/colocation.html",
+        "website": "https://www.nttdata.com/pl-pl/services/global-data-centers",
         "year_opened": 2012,
         "status": "operating",
         "expansions": [
@@ -3754,7 +3754,7 @@
         "pue": {
           "value": 1.28,
           "kind": "reported",
-          "source": "https://www.ntt.com/en/services/data-center/colocation.html"
+          "source": null
         },
         "cooling": [
           "water-cooled chiller",
@@ -4018,7 +4018,7 @@
         "coord_source": "osm:way/592189218",
         "coord_precision_m": 50,
         "wikidata": "Q113574552",
-        "website": "https://www.kionetworks.com/es/data-centers",
+        "website": "https://kiodatacenters.com/en/locations/qro-1",
         "year_opened": 2007,
         "status": "operating",
         "expansions": [
@@ -4511,7 +4511,7 @@
         "coord_source": "osm:way/982189218",
         "coord_precision_m": 100,
         "wikidata": "Q113574530",
-        "website": "https://startcampus.pt/",
+        "website": "https://www.startcampus.pt/sines",
         "year_opened": 2024,
         "status": "operating",
         "expansions": [
@@ -4526,7 +4526,7 @@
         "pue": {
           "value": 1.1,
           "kind": "design",
-          "source": "https://startcampus.pt/"
+          "source": null
         },
         "cooling": [
           "ocean seawater cooling",
@@ -4580,7 +4580,7 @@
         "coord_source": "osm:way/952189218",
         "coord_precision_m": 100,
         "wikidata": "Q113574562",
-        "website": "https://center3.com/data-centers/",
+        "website": "https://center3.com/services/colocation",
         "year_opened": 2022,
         "status": "operating",
         "expansions": [
@@ -4719,7 +4719,7 @@
         "coord_source": "osm:way/682189218",
         "coord_precision_m": 50,
         "wikidata": "Q113574525",
-        "website": "https://ecodatacenter.se/our-sites/falun/",
+        "website": "https://ecodatacenter.tech/data-center/ecodatacenter-1",
         "year_opened": 2019,
         "status": "operating",
         "expansions": [
@@ -5080,7 +5080,7 @@
         "coord_source": "osm:way/362189218",
         "coord_precision_m": 50,
         "wikidata": "Q113574570",
-        "website": "https://raxiogroup.com/facilities/uganda-data-centre/",
+        "website": "https://www.raxiogroup.com/data-centres/uganda/",
         "year_opened": 2021,
         "status": "operating",
         "expansions": [
@@ -5504,7 +5504,7 @@
         "coord_source": "osm:way/32489110",
         "coord_precision_m": 200,
         "wikidata": null,
-        "website": "https://cerebras.ai/condor-galaxy-1",
+        "website": "https://www.cerebras.ai/blog/introducing-condor-galaxy-1-a-4-exaflop-supercomputer-for-generative-ai",
         "year_opened": 2023,
         "status": "operating",
         "expansions": [
@@ -5573,7 +5573,7 @@
         "coord_source": "osm:way/612189218",
         "coord_precision_m": 50,
         "wikidata": "Q113574538",
-        "website": "https://www.compassdatacenters.com/campuses/northern-virginia/",
+        "website": "https://www.compassdatacenters.com/why-northern-virginia/",
         "year_opened": 2020,
         "status": "operating",
         "expansions": [
@@ -5659,7 +5659,7 @@
         "pue": {
           "value": 1.2,
           "kind": "reported",
-          "source": "https://www.coreweave.com/infrastructure"
+          "source": null
         },
         "cooling": [
           "liquid d2c",
@@ -5712,7 +5712,7 @@
         "coord_source": "osm:way/23812239",
         "coord_precision_m": 100,
         "wikidata": "Q6478950",
-        "website": "https://www.digitalrealty.com/data-centers/chicago/350-east-cermak-road",
+        "website": "https://www.digitalrealty.com/data-centers/americas/chicago/ord10",
         "year_opened": 1999,
         "status": "operating",
         "expansions": [
@@ -5729,7 +5729,7 @@
         "pue": {
           "value": 1.25,
           "kind": "reported",
-          "source": "https://www.digitalrealty.com/data-centers/chicago/350-east-cermak-road"
+          "source": "https://www.digitalrealty.com/data-centers/americas/chicago/ord10"
         },
         "cooling": [
           "chilled water (8.5 million gallon thermal storage)"
@@ -5787,7 +5787,7 @@
         "coord_source": "osm:way/55866782",
         "coord_precision_m": 500,
         "wikidata": null,
-        "website": "https://datacenters.google/locations/council-bluffs/",
+        "website": "https://datacenters.google/locations/iowa/",
         "year_opened": 2009,
         "status": "operating",
         "expansions": [
@@ -6012,7 +6012,7 @@
         "coord_source": "osm:way/26915152",
         "coord_precision_m": 200,
         "wikidata": "Q111973656",
-        "website": "https://www.llnl.gov/computing/el-capitan",
+        "website": "https://hpc.llnl.gov/hardware/compute-platforms/el-capitan",
         "year_opened": 2024,
         "status": "operating",
         "expansions": [
@@ -6028,7 +6028,7 @@
         "pue": {
           "value": 1.05,
           "kind": "reported",
-          "source": "https://www.llnl.gov/computing/el-capitan"
+          "source": "https://hpc.llnl.gov/hardware/compute-platforms/el-capitan"
         },
         "cooling": [
           "direct liquid cooling (100% water)"
@@ -6082,7 +6082,7 @@
         "coord_source": "osm:way/93481231",
         "coord_precision_m": 500,
         "wikidata": "Q112282052",
-        "website": "https://datacenters.atmeta.com/prineville/",
+        "website": "https://datacenters.atmeta.com/2021/03/facebooks-prineville-data-center-is-growing-again/",
         "year_opened": 2011,
         "status": "operating",
         "expansions": [
@@ -6156,7 +6156,7 @@
         "coord_source": "osm:way/332189218",
         "coord_precision_m": 100,
         "wikidata": "Q113574545",
-        "website": "https://datacenters.microsoft.com/globe/americas/united-states/",
+        "website": "https://datacenters.microsoft.com/regions/north-america/",
         "year_opened": 2010,
         "status": "operating",
         "expansions": [
@@ -6243,7 +6243,7 @@
         "pue": {
           "value": 1.15,
           "kind": "design",
-          "source": "https://blogs.microsoft.com/blog/2024/05/08/microsoft-invests-3-3-billion-in-wisconsin-to-drive-ai-innovation-and-economic-growth/"
+          "source": "https://news.microsoft.com/source/2024/05/08/microsoft-announces-3-3-billion-investment-in-wisconsin-to-spur-artificial-intelligence-innovation-and-economic-growth/"
         },
         "cooling": [
           "closed-loop liquid d2c",
@@ -6570,7 +6570,7 @@
         "coord_source": "osm:way/152189218",
         "coord_precision_m": 50,
         "wikidata": "Q7608225",
-        "website": "https://www.switch.com/locations/las-vegas-nevada/",
+        "website": "https://www.switch.com/core/",
         "year_opened": 2008,
         "status": "operating",
         "expansions": [
@@ -6708,7 +6708,7 @@
         "coord_source": "osm:way/212189218",
         "coord_precision_m": 50,
         "wikidata": "Q7608226",
-        "website": "https://www.switch.com/locations/grand-rapids-michigan/",
+        "website": "https://www.switch.com/wp-content/uploads/2022/11/SW_The_PYRAMID_Campus_OneSheet.pdf",
         "year_opened": 2017,
         "status": "operating",
         "expansions": [
@@ -6778,7 +6778,7 @@
         "coord_source": "osm:node/357608137",
         "coord_precision_m": 100,
         "wikidata": "Q7988899",
-        "website": "https://www.digitalrealty.com/data-centers/seattle/2001-sixth-avenue",
+        "website": "https://www.digitalrealty.com/data-centers/americas/seattle/sea10",
         "year_opened": 1981,
         "status": "operating",
         "expansions": [
@@ -6869,7 +6869,7 @@
         "pue": {
           "value": 1.18,
           "kind": "reported",
-          "source": "https://www.theregister.com/2024/09/03/xai_colossus_100k_h100/"
+          "source": null
         },
         "cooling": [
           "liquid d2c",
@@ -6919,7 +6919,7 @@
         "coord_source": "osm:way/162189218",
         "coord_precision_m": 50,
         "wikidata": "Q113574565",
-        "website": "https://www.teraco.co.za/facilities/isando-campus/",
+        "website": "https://www.teraco.co.za/data-centre-locations/johannesburg/",
         "year_opened": 2009,
         "status": "operating",
         "expansions": [
@@ -6990,7 +6990,7 @@
         "coord_source": "osm:way/262189218",
         "coord_precision_m": 50,
         "wikidata": "Q113574568",
-        "website": "https://www.teraco.co.za/facilities/jb4-bredell/",
+        "website": "https://www.teraco.co.za/news/teraco-completes-jb4-hyperscale-data-centre-expansion-to-bredell-campus/",
         "year_opened": 2022,
         "status": "operating",
         "expansions": [
