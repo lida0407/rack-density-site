@@ -57,7 +57,7 @@ const title = [`${e.name}: sites, links and map — DC Sim world`, `${e.name}: s
       <p class="small muted">Latency marked ≈ is our estimate from the great-circle distance × 1.5 at 5 µs per km, not the operator's figure.</p>
     </section>
     <section class="west-src"><h2>Sources</h2>
-      <ol>{(e.sources ?? []).map((x) => <li><a href={x.url} rel="noopener">{x.title ?? x.url}</a>{x.publisher && <> · {x.publisher}</>}{x.date && <> · {x.date}</>}</li>)}</ol>
+      <ol>{(e.sources ?? []).map((x) => <li>{x.url ? <a href={x.url} rel="noopener">{x.title ?? x.url}</a> : x.title}{x.publisher && <> · {x.publisher}</>}{x.date && <> · {x.date}</>}</li>)}</ol>
       <p class="small muted">Part of the open <a href={u("world/data/")}>famous data centers dataset</a> (CC BY 4.0). Updated {e.updated}.</p>
     </section>
     <Faq items={faq} />

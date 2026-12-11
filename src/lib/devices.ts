@@ -9,7 +9,7 @@ export interface Device {
   weight_kg: number | null; power_w: { idle: number | null; typical: number | null; max: number | null } | null;
   ports: { kind: string; count: number }[] | null; ports_summary: string | null; airflow: string | null;
   list_price: { usd: number; date: string | null; kind: string | null; config?: string | null; source: string | null } | null;
-  sources: { tier?: number; title?: string; url: string; retrieved?: string }[]; estimated: string[]; updated: string;
+  sources: { tier?: number; title?: string; url: string | null; retrieved?: string }[]; estimated: string[]; updated: string;
 }
 export const CATALOG = data as unknown as { name: string; license: string; license_url: string; attribution: string; notice: string; count: number; devices: Device[] };
 export const DEVICES = CATALOG.devices;

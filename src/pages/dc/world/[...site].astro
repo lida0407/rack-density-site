@@ -42,7 +42,7 @@ const place = {
 const dataset = {
   "@type": "Dataset", name: `${s.name}: public facts`, description: s.famous_for ?? s.name, url: abs(path), license: "https://creativecommons.org/licenses/by/4.0/",
   isPartOf: { "@type": "Dataset", name: "Famous data centers of the world", url: abs("world/data/") }, dateModified: s.updated, creator: { "@id": ORG_ID },
-  citation: (s.sources ?? []).map((x) => x.url),
+  citation: (s.sources ?? []).flatMap((x) => x.url ? [x.url] : []),
 };
 const title = [`${s.name}: facts, power, PUE — DC Sim world`, `${s.name}: facts and power`, s.name].find((t) => t.length <= 60)!;
 const descriptions: Record<string, string> = {
@@ -84,7 +84,7 @@ const descriptions: Record<string, string> = {
         <ul>{related.map((e) => <li><a href={u(estatePath(e))}>{e.name}</a> — {e.famous_for}</li>)}</ul></section>
     )}
     <section class="wsite-src"><h2>Sources</h2>
-      <ol>{(s.sources ?? []).map((x) => <li><a href={x.url} rel="noopener">{x.title ?? x.url}</a>{x.publisher && <> · {x.publisher}</>}{x.date && <> · {x.date}</>}</li>)}</ol>
+      <ol>{(s.sources ?? []).map((x) => <li>{x.url ? <a href={x.url} rel="noopener">{x.title ?? x.url}</a> : x.title}{x.publisher && <> · {x.publisher}</>}{x.date && <> · {x.date}</>}</li>)}</ol>
       <p class="small muted">Part of the open <a href={u("world/data/")}>famous data centers dataset</a> (CC BY 4.0). Updated {s.updated}. A correction? <a href={`mailto:da@mustardseedmt.com?subject=${encodeURIComponent(`Correction: ${s.name}`)}`}>da@mustardseedmt.com</a></p>
     </section>
     <Faq items={faq} />

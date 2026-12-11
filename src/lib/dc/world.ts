@@ -3,7 +3,7 @@ import sitesJson from "../../data/dc/world/sites.json";
 import estatesJson from "../../data/dc/world/estates.json";
 import meta from "../../data/dc/world/meta.json";
 
-export interface Source { url: string; title?: string; publisher?: string; date?: string; kind?: string }
+export interface Source { url: string | null; title?: string; publisher?: string; date?: string; kind?: string }
 export interface Site {
   id: string; name: string; names?: Record<string, string>; operator?: string; owner?: string; tenant_type?: string; kind?: string;
   city?: string; country?: string; region?: string; lat: number; lon: number; year_opened?: number | null; status?: string;

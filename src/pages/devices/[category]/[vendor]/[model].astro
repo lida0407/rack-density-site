@@ -74,7 +74,7 @@ const rows: [string, string | null][] = [
       <h2>Sources</h2>
       <ol class="src">
         {note?.data.sources.filter((s) => !d.sources.some((x) => x.url === s.url)).map((s) => <li><a href={s.url} rel="noopener nofollow">{s.title}</a><span class="muted"> · read {note.data.updated}</span></li>)}
-        {d.sources.map((s) => <li><a href={s.url} rel="noopener nofollow">{s.title || new URL(s.url).hostname}</a>{s.retrieved && <span class="muted"> · read {s.retrieved}</span>}</li>)}
+        {d.sources.map((s) => <li>{s.url ? <a href={s.url} rel="noopener nofollow">{s.title || new URL(s.url).hostname}</a> : s.title}{s.retrieved && <span class="muted"> · read {s.retrieved}</span>}</li>)}
         {d.list_price?.source && !d.sources.some((s) => s.url === d.list_price!.source) && <li><a href={d.list_price.source} rel="noopener nofollow">List price source</a>{d.list_price.date && <span class="muted"> · {d.list_price.date}</span>}</li>}
       </ol>
       <p class="small muted">Updated {d.updated}. Data: {CATALOG.attribution} — <a href={u('/devices/LICENSE.txt')}>license</a> · <a href={u('/devices/rack-density-devices.csv')} download>all devices as CSV</a>.</p>

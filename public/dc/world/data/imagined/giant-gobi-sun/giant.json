@@ -105,7 +105,7 @@
      "qty": 24,
      "unitUsd": 62000,
      "date": "2022-09-15",
-     "source": "https://www.coolitsystems.com/products/cdu/chx750/"
+     "source": "https://www.coolitsystems.com/products-services/"
     },
     {
      "id": "crah/vertiv/liebert-cw",
@@ -121,7 +121,7 @@
      "qty": 16,
      "unitUsd": 315000,
      "date": "2020-01-15",
-     "source": "https://www.cat.com/en_US/products/new/power-systems/electric-power/diesel-generator-sets/1000000858.html"
+     "source": "https://www.cat.com/en_US/products/new/power-systems/electric-power/diesel-generator-sets/15969996.html"
     },
     {
      "id": "fire_detection/xtralis/vesda-vep",
@@ -137,7 +137,7 @@
      "qty": 1,
      "unitUsd": 1650,
      "date": "2020-01-15",
-     "source": "https://www.rletech.com/product/seahawk-ld2100/"
+     "source": "https://rle.parameter-tech.com/wp-content/uploads/2026/03/SeaHawk-LD2100-Datasheet-05.21.pdf"
     }
    ],
    "pricedUsd": 7860650,
