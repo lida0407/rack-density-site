@@ -40,7 +40,7 @@ import RackFit from '../../../components/calc/RackFit.astro';
 | 1 rack unit (U) | 44.45 mm | 44.45 mm |
 | Depth | varies by maker | varies by maker |
 
-Measure your own rack's opening and depth before buying tight-fitting gear. Some 10-inch racks are a millimetre or two narrower.
+The calculator uses a 222 mm opening for the 10 inch preset, as listed for the DeskPi RackMate TL1. Measure the opening and usable depth of your own rack. [DeskPi RackMate TL1 specifications](https://wiki.deskpi.com/rackmate/rackmate-tl1/)
 
 ## Will it fit?
 
@@ -51,11 +51,11 @@ Two tools in one card:
 **1. Fit check.** Pick 10" or 19", enter the rack's usable depth, then the device's width, depth and height. You get:
 - **Width:** does the body fit the opening, and with how much to spare. Under 5 mm spare gets a "measure first" warning.
 - **Depth:** does the device fit with 50 mm left for plugs and cable bends (adjustable).
-- **U:** how many rack units it takes (height ÷ 44.45 mm, rounded up).
+- **U:** how many rack units the device height occupies, rounded up at 44.45 mm per U. Include the shelf and any vertical clearance it needs.
 
 Example: a 200 × 190 × 50 mm mini PC in a 250 mm deep 10" rack fits, with 22 mm of width and 10 mm of depth to spare, and takes 2U on a shelf.
 
-**2. U and power planner.** Set the rack height, then add rows (device, U, watts). The bar shows used, free and over-budget U; underneath you get total watts and cost per month at your price per kWh.
+**2. U and power planner.** Set the rack height, then add rows (device, U, watts). The sketch shows used, free and excess U. It draws up to 120 U and lists the remainder. Monthly cost assumes the entered watts are the average draw over 730 hours.
 
 ## What usually goes in a 10-inch rack
 

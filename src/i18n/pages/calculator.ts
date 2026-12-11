@@ -18,7 +18,7 @@ export const en = {
   },
   how: {
     h2: 'How rack density is calculated', single: '(single-phase)', three: '(three-phase)',
-    p: 'Real rack density is the floor of three independent ceilings. Whichever is lowest is the bottleneck: usually power or heat in a homelab, cooling in a modern data center, space only in very small racks.',
+    p: 'The lowest whole device count is the limit. The calculation uses balanced three phase loads and treats each watt drawn by a device as one watt of heat. Use the actual cooling capacity allocated to the rack.',
   },
   /** Links in src/views/Calculator.astro (MORE), in this order. */
   more: {
@@ -35,7 +35,7 @@ export const en = {
   /** EN-only section for the query "rack 15 kw" (GSC 2026-10-29: position 12.9). Rendered by src/views/Calculator.astro when locale is en. */
   kw15: {
     h2: 'What fits in a 15 kW rack?',
-    p: '15 kW is the usual line between a standard rack and a high-density one. Below it, a single three-phase feed and room air cooling are enough. Above it, plan in-row cooling, rear-door heat exchangers or liquid cooling. With the 80 % rule, a 15 kW rack gives you 12 kW to plan against, so that either feed can fail and the other still carries the load.',
+    p: 'This example assumes two feeds, each with a nominal capacity of 15 kW at the load’s power factor. Planning at 80 % gives a 12 kW budget per feed. For failover, the surviving path must carry the full load. The final column assumes at least 12 kW of usable cooling.',
     th: ['Device', 'Draw each', 'By power at 15 kW', 'By power at 12 kW (80 %)', 'By space (42U)', 'Fits (12 kW plan)'],
     rows: [
       ['1U server', '250 W', '60', '48', '42', '42, space limits first'],
@@ -46,9 +46,9 @@ export const en = {
       ['8U 8-GPU server', '10,200 W', '1', '1', '5', '1'],
     ],
     notes: [
-      'Feed: 15 kW needs about 23 A per phase at 400 V three-phase, so a 32 A three-phase feed per side (A and B). A 230 V 16 A single-phase circuit tops out near 3.7 kW.',
-      'Cooling: 15 kW is about 51,000 BTU/h. At a 20 °F (11 K) air rise that is roughly 2,400 CFM through the rack, which is why racks past this point move to in-row or rear-door cooling.',
-      'Enter your own numbers in the calculator above: set cooling to 15 kW and the circuit to 400 V three-phase 32 A to reproduce this table.',
+      'At 400 V with balanced phases and a power factor of 0.95, a 15 kW load draws about 22.8 A per phase. A 32 A feed at these settings has about 21.1 kW of nominal real capacity.',
+      'A 15 kW rack releases about 51,200 BTU/h, or 4.27 tons of refrigeration. At a 20 °F air temperature rise and standard air density, that takes roughly 2,400 CFM through the rack.',
+      'To reproduce the last column above, select the 400 V, 32 A three phase circuit and set cooling to 12 kW to impose the same 12 kW cap.',
     ],
   },
   faq: calculatorFaq,
@@ -69,7 +69,7 @@ export const de: Deep<typeof en> = {
   },
   how: {
     h2: 'So wird die Rack-Dichte (Leistungsdichte) berechnet', single: '(einphasig)', three: '(Drehstrom)',
-    p: 'Die tatsächliche Rack-Dichte ist die kleinste von drei unabhängigen Obergrenzen, jeweils abgerundet. Die niedrigste ist der Engpass: im Homelab meist Strom oder Wärme, im modernen Rechenzentrum die Kühlung, der Platz nur bei sehr kleinen Racks.',
+    p: 'Die kleinste der drei abgerundeten Gerätezahlen gibt den Engpass an. Die Rechnung geht von symmetrischer Drehstromlast aus und setzt die IT Leistung mit der abzuführenden Wärmeleistung gleich.',
   },
   more: {
     h2: 'Weitere Rechner',
@@ -89,8 +89,8 @@ export const de: Deep<typeof en> = {
     { q: 'Wie berechne ich Drehstromleistung in kW?', a: 'Wirkleistung bei Drehstrom = √3 × Außenleiterspannung × Leiterstrom × Leistungsfaktor ÷ 1000. Bei einer Angabe als Scheinleistung in kVA gilt: kW = kVA × Leistungsfaktor.' },
     { q: 'Warum geht die Kühlung vor dem Platz aus?', a: 'Moderne 1-HE-Server ziehen jeweils 400–800 W. Ein 42-HE-Rack voller 1-HE-Server bräuchte 17–34 kW Kühlleistung, mehr als die meisten Kühlkreisläufe pro Rack liefern.' },
     { q: 'Einphasig oder Drehstrom fürs Rack?', a: 'Einphasig reicht bis etwa 5 kW pro Rack. Darüber liefert Drehstrom über dieselben Leiter mehr Leistung und verteilt die Last; die meisten Racks über 7 kW nutzen Drehstrom-PDUs.' },
-    { q: 'Wie viel Reserve sollte ich einplanen?', a: 'Planen Sie 20–30 % Reserve bei Strom und Kühlung ein, damit der Ausfall einer PDU oder eines Kühlgeräts verkraftet wird (N+1). Dieser Rechner zeigt OK nur bei mindestens 20 % Reserve bei Strom und Kühlung.' },
-    { q: 'Wie viele Server passen in ein Rack zu Hause?', a: 'Meist gehen Strom oder Wärme aus, bevor der Platz knapp wird. Ein Abstellraum ohne zusätzliche Kühlung verkraftet einige hundert Watt. Ein europäischer 16-A-Stromkreis reicht für etwa 2,9 kW Dauerlast (80-%-Regel), ein US-Stromkreis mit 15 A für etwa 1,4 kW. Geben Sie Rackhöhe, Gerätegröße und Leistung ein, um zu sehen, was Sie begrenzt.' },
+    { q: 'Wie viel Reserve sollte ich einplanen?', a: 'Dieser Rechner zeigt OK bei mindestens 20 % Reserve für Strom und Kühlung. Für die Ausfallplanung muss die verbleibende Versorgung die gesamte Last tragen können.' },
+    { q: 'Wie viele Server passen in ein Rack zu Hause?', a: 'Meist gehen Strom oder Wärme aus, bevor der Platz knapp wird. Ein Abstellraum ohne zusätzliche Kühlung verkraftet einige hundert Watt. Bei 230 V, 16 A und einem Leistungsfaktor von 1 beträgt die Nennleistung 3,68 kW. Bei 120 V und 15 A ergeben 80 % des Nennstroms und ein Leistungsfaktor von 1 etwa 1,44 kW. Geben Sie Rackhöhe, Gerätegröße und Leistung ein, um zu sehen, was Sie begrenzt.' },
     { q: 'Was kostet der Betrieb eines Homelab-Racks im Monat?', a: 'Monatliche Kosten = durchschnittliche Leistung in kW × 730 Stunden × Ihr Preis pro kWh. Bei 200 W und 0,35 €/kWh sind das etwa 51 € im Monat, bei 0,30 €/kWh etwa 44 €.' },
     { q: 'Welche Rackgröße brauche ich fürs Homelab?', a: 'Zählen Sie die HE, die Ihre Geräte brauchen, und rechnen Sie etwa 30 % für Patchpanels, Kabelführung, eine USV und Zuwachs hinzu. Ein 10-Zoll-Minirack (6–12 HE) fasst Mini-PCs und einen kleinen Switch, ein 12-HE-Wandschrank einen Switch, ein Patchpanel und ein paar Server; ab 22 HE passen Rackserver.' },
     { q: 'Braucht ein Homelab-Rack Kühlung?', a: 'Jedes Watt, das Ihre Geräte aufnehmen, landet als Wärme im Raum: 1 W ≈ 3,4 BTU/h. Bis zu einigen hundert Watt reicht meist ein belüfteter Abstellraum oder ein offener Raum; darüber planen Sie einen Abluftventilator oder eine Klimaanlage ein und behalten die Zulufttemperatur im Blick.' },
@@ -112,7 +112,7 @@ export const zh: Deep<typeof en> = {
   },
   how: {
     h2: '单机柜功率密度的计算方法', single: '（单相）', three: '（三相）',
-    p: '实际可部署数量取三项独立上限中的最小值（均向下取整）。最小的一项即为瓶颈：Homelab 中通常为供电或散热，现代数据中心中通常为制冷，仅在很小的机柜中才会受限于空间。',
+    p: '三项设备数量上限分别向下取整，再取最小值。三相计算假设负载平衡，并将设备的用电功率视为需要移除的热量。',
   },
   more: {
     h2: '更多计算器',
@@ -132,8 +132,8 @@ export const zh: Deep<typeof en> = {
     { q: '三相电功率如何换算为 kW？', a: '三相有功功率 = √3 × 线电压 × 线电流 × 功率因数 ÷ 1000。若额定值为视在功率（kVA）：kW = kVA × 功率因数。' },
     { q: '为什么制冷会先于空间达到上限？', a: '现代 1U 服务器单台功耗可达 400–800 W。一个满配 1U 服务器的 42U 机柜需要 17–34 kW 制冷量，超过多数机房可为单机柜提供的冷量。' },
     { q: '机柜应采用单相还是三相供电？', a: '单机柜 5 kW 左右以内，单相供电即可满足。超过该功率时，三相供电可在相同导线截面下输送更大功率并平衡负载；7 kW 以上的机柜大多采用三相 PDU。' },
-    { q: '应预留多少余量？', a: '供电和制冷建议预留 20–30% 的余量，以便在单台 PDU 或单台空调故障时维持运行（N+1）。本计算器仅在供电和制冷余量均不低于 20% 时显示“正常”。' },
-    { q: '家用机柜能放多少台服务器？', a: '通常供电或散热会先于空间达到上限。无额外制冷的储物间仅能承受数百瓦。国内常见的 220 V / 16 A 回路按 80% 规则计算，持续负载约 2.8 kW；10 A 回路约 1.76 kW。输入机柜高度、设备尺寸和功耗，即可确定瓶颈所在。' },
+    { q: '应预留多少余量？', a: '供电和制冷余量均不低于 20% 时，计算器显示正常。规划冗余时，请确认故障后仍在运行的供电和制冷系统能承担全部负载。' },
+    { q: '家用机柜能放多少台服务器？', a: '通常供电或散热会先于空间达到上限。无额外制冷的储物间仅能承受数百瓦。在功率因数为 1 时，220 V、16 A 回路的额定功率为 3.52 kW，10 A 回路为 2.2 kW。持续运行时，请核实允许电流。输入机柜高度、设备尺寸和功耗，即可确定瓶颈所在。' },
     { q: 'Homelab 机柜每月电费是多少？', a: '每月电费 = 平均负载功率（kW）× 730 小时 × 电价（元/kWh）。以 200 W、0.6 元/kWh 计算，每月用电约 146 kWh，电费约 88 元。' },
     { q: 'Homelab 需要多大的机柜？', a: '先统计设备所需的 U 数，再预留约 30% 用于配线架、理线器、UPS 及后续扩容。10 英寸迷你机柜（6–12U）适合迷你主机和小型交换机；12U 壁挂机柜可容纳交换机、配线架和数台服务器；22U 及以上适合机架式服务器。' },
     { q: 'Homelab 机柜是否需要制冷？', a: '设备消耗的电能最终全部转化为热量：1 W ≈ 3.4 BTU/h。数百瓦以内，通风良好的储物间或开放空间通常即可满足；功耗更高时，应配置排风扇或空调，并关注进风温度。' },

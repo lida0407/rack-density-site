@@ -41,10 +41,15 @@ import PriceField from './PriceField.astro';
           out('all', r.daily.tokensPerKwhAllIn === null ? '–' : fmt(r.daily.tokensPerKwhAllIn));
           out('all1m', r.daily.costPer1MAllIn === null ? '–' : money(p.currency, r.daily.costPer1MAllIn));
           out('day', `${fmt(r.daily.kwh, 2)} kWh · ${fmt(r.daily.tokens)} tokens · ${money(p.currency, r.daily.cost)}`);
-          out('ratio', r.daily.costPer1MAllIn ? `Idle time makes each million tokens cost ${fmt(r.daily.costPer1MAllIn / r.costPer1M, 1)}× more than the "while generating" figure.` : '');
+          const ratio = r.daily.costPer1MAllIn === null ? 0 : r.daily.costPer1MAllIn / r.costPer1M;
+          out('ratio', Number.isFinite(ratio) && ratio > 1 ? `Including idle time multiplies the cost per million tokens by ${fmt(ratio, 2)}.` : '');
         } else out('ratio', '');
         root.style.opacity = '1';
-      } catch { root.style.opacity = '.75'; }
+      } catch {
+        ['tkwh', 'c1m', 'tpj', 'jpt', 'all', 'all1m', 'day'].forEach((key) => out(key, '–'));
+        out('ratio', '');
+        root.style.opacity = '.75';
+      }
     };
     price = bindPrice(root, run);
     root.addEventListener('input', run);

@@ -1,4 +1,5 @@
-// Homelab power cost — pure math for /learn/homelab-power-calculator.
+// Homelab power cost.
+import { finite, nonnegative } from './numbers.ts';
 export interface DeviceRow { name: string; qty: number; idleW: number; loadW: number; loadHoursPerDay: number }
 export interface DeviceCost { name: string; avgW: number; kwhMonth: number; costMonth: number; share: number }
 export interface LabCost {
@@ -9,19 +10,30 @@ export const HOURS_PER_MONTH = 730;     // 8,760 h / 12
 export const BTU_PER_W = 3.412;
 
 export const avgWatts = (d: DeviceRow): number => {
-  const h = Math.min(24, Math.max(0, d.loadHoursPerDay));
-  return Math.max(0, d.qty) * (d.idleW * (24 - h) + d.loadW * h) / 24;
+  const h = Math.min(24, nonnegative(d.loadHoursPerDay));
+  const idle = nonnegative(d.idleW);
+  const load = nonnegative(d.loadW);
+  return finite(nonnegative(d.qty) * (idle * ((24 - h) / 24) + load * (h / 24)));
 };
 
+export const peakWatts = (d: DeviceRow & { maxW: number }): number =>
+  finite(nonnegative(d.qty) * Math.max(nonnegative(d.idleW), nonnegative(d.loadW), nonnegative(d.maxW)));
+
 export function labCost(rows: DeviceRow[], pricePerKwh: number, upsLossPct = 0): LabCost {
-  const factor = 1 + Math.max(0, upsLossPct) / 100;
-  const per = rows.map((d) => ({ name: d.name, avgW: avgWatts(d) * factor }));
-  const avgW = per.reduce((s, d) => s + d.avgW, 0);
+  const price = nonnegative(pricePerKwh);
+  const factor = 1 + nonnegative(upsLossPct) / 100;
+  const per = rows.map((d) => ({ name: d.name, avgW: finite(avgWatts(d) * factor) }));
+  const avgW = finite(per.reduce((s, d) => s + d.avgW, 0));
   const devices = per
-    .map((d) => ({ name: d.name, avgW: d.avgW, kwhMonth: (d.avgW * HOURS_PER_MONTH) / 1000, costMonth: (d.avgW * HOURS_PER_MONTH / 1000) * pricePerKwh, share: avgW > 0 ? d.avgW / avgW : 0 }))
+    .map((d) => {
+      const kwhMonth = d.avgW * (HOURS_PER_MONTH / 1000);
+      return { ...d, kwhMonth, costMonth: finite(kwhMonth * price), share: avgW > 0 ? d.avgW / avgW : 0 };
+    })
     .sort((a, b) => b.avgW - a.avgW);
-  const kwhMonth = (avgW * HOURS_PER_MONTH) / 1000;
-  return { avgW, kwhDay: (avgW * 24) / 1000, kwhMonth, kwhYear: (avgW * 8760) / 1000, costMonth: kwhMonth * pricePerKwh, costYear: (avgW * 8760 / 1000) * pricePerKwh, btuPerHour: avgW * BTU_PER_W, devices };
+  const kwhMonth = avgW * (HOURS_PER_MONTH / 1000);
+  const kwhYear = finite(avgW * (8760 / 1000));
+  return { avgW, kwhDay: avgW * (24 / 1000), kwhMonth, kwhYear, costMonth: finite(kwhMonth * price),
+    costYear: finite(kwhYear * price), btuPerHour: finite(avgW * BTU_PER_W), devices };
 }
 
 /** Typical starting values (W at the wall). Replace with measurements; real devices vary a lot. */

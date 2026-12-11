@@ -6,9 +6,9 @@ import TemplateCTA from "../../../../components/dc/TemplateCTA.astro";
 import { faqLd, webAppLd } from "../../../../lib/dc/schema";
 import { u } from "../../../../lib/dc/url";
 const faq = [
-  { q: "Why does the surviving PDU carry the whole rack?", a: "In a 2N rack every device has one cord on feed A and one on feed B. When feed A fails, the B cords carry the full load, so the B PDU and its breaker must handle the whole rack under the 80 % rule." },
-  { q: "Why 80 %?", a: "A breaker, PDU or UPS should not carry more than 80 % of its rating continuously; the rest is margin for inrush, imbalance and measurement error. A 32 A breaker at 230 V is 7.36 kW, so about 5.9 kW is usable." },
-  { q: "Which watts should I enter?", a: "Measured draw if you have a week of readings; otherwise a per-model estimate. Nameplate ratings overstate most servers, but a flat percentage of nameplate hides the racks that really run hot." },
+  { q: "Why does the surviving PDU carry the whole rack?", a: "When each device can operate on either feed independently, the surviving feed carries the full load after a failure. Verify the PDU, breaker and upstream power path for each feed." },
+  { q: "Why 80 %?", a: "This calculator budgets 80 % of rated current for continuous load. Check the actual breaker, PDU and local requirements. At 230 V and 32 A, 80 % is 25.6 A. At a power factor of 0.95 that is about 5.59 kW." },
+  { q: "Which watts should I enter?", a: "For capacity planning, use measurements that capture coincident peak load or suitable design estimates for the installed equipment." },
 ];
 ---
 <Base

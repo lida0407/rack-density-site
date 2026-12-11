@@ -15,7 +15,7 @@ const circuits = ['single-230-16', 'single-230-10', 'single-120-15', 'single-120
 const uN = (n: number) => fill(t.uN, { n });
 // Client strings for the result tiles and messages.
 const T = { perMonth: t.perMonth, ok: t.ok, tight: t.tight, critical: t.critical, space: t.space, power: t.power, cooling: t.coolingW,
-  msgCritical: t.msgCritical, msgWarn: t.msgWarn, msgOk: t.msgOk, unitU: t.unitU };
+  msgCritical: t.msgCritical, msgWarn: t.msgWarn, msgOk: t.msgOk, msgNoFit: t.msgNoFit, unitU: t.unitU };
 ---
 <div class="calc dens" data-calc="density" data-t={JSON.stringify(T)}>
  <div class="dens-main">
@@ -25,12 +25,12 @@ const T = { perMonth: t.perMonth, ok: t.ok, tight: t.tight, critical: t.critical
   </div>
   <p class="small muted" style="margin-top:-6px">{t.presetsNote}</p>
   <div class="calc-grid">
-    <label class="field">{t.rackU} <input data-ru type="number" inputmode="decimal" min="1" value="42" /><span class="hint">{t.rackUHint}</span></label>
+    <label class="field">{t.rackU} <input data-ru type="number" inputmode="numeric" min="1" step="1" value="42" /><span class="hint">{t.rackUHint}</span></label>
     <label class="field">{t.devU} <select data-su>{[1, 2, 3, 4].map((n) => <option value={n} selected={n === 2}>{uN(n)}</option>)}<option value="8">{t.devU8}</option></select></label>
     <label class="field">{t.watts} <input data-w type="number" inputmode="decimal" min="1" value="250" /><span class="hint">{t.wattsHint}</span></label>
-    <label class="field">{t.cooling} <input data-cool type="number" inputmode="decimal" min="0.1" step="0.1" value="5" /><span class="hint">{t.coolingHint}</span></label>
+    <label class="field">{t.cooling} <input data-cool type="number" inputmode="decimal" min="0" step="any" value="5" /><span class="hint">{t.coolingHint}</span></label>
     <label class="field">{t.circuit} <select data-circ>{circuits.map((c) => <option value={c.v} selected={c.v === def}>{c.label}</option>)}</select></label>
-    <label class="field">{t.pf} <input data-pf type="number" inputmode="decimal" min="0.5" max="1" step="0.01" value="0.95" /></label>
+    <label class="field">{t.pf} <input data-pf type="number" inputmode="decimal" min="0" max="1" step="any" value="0.95" /></label>
     <PriceField locale={locale} />
   </div>
   <div class="results" aria-live="polite">
@@ -63,6 +63,7 @@ const T = { perMonth: t.perMonth, ok: t.ok, tight: t.tight, critical: t.critical
   import { rackDensity, type Phase } from '../../lib/calc/rackDensity';
   import { drawRack } from '../../lib/calc/rackDiagram';
   import { DENSITY_PRESETS } from '../../lib/calc/presets';
+  import { HOURS_PER_MONTH } from '../../lib/calc/powerCost';
   import { bindPrice, num, fmt, money } from '../../lib/prefs';
   const KEY = 'rd.density';
   document.querySelectorAll<HTMLElement>('[data-calc="density"]').forEach((root) => {
@@ -71,14 +72,16 @@ const T = { perMonth: t.perMonth, ok: t.ok, tight: t.tight, critical: t.critical
     const out = (k: string, v: string) => { (root.querySelector(`[data-o="${k}"]`) as HTMLElement).textContent = v; };
     let price: () => { currency: string; price: number };
     const fields = ['[data-ru]', '[data-su]', '[data-w]', '[data-cool]', '[data-circ]', '[data-pf]'];
+    const diagram = root.querySelector<HTMLElement>('[data-diagram]')!;
     const run = () => {
       const [phase, volts, amps] = q('[data-circ]').value.split('-');
       try {
-        const input = { rackU: num(q('[data-ru]')), serverU: num(q('[data-su]')), wattsPerServer: num(q('[data-w]')), coolingKw: num(q('[data-cool]')),
+        const input = { rackU: num(q('[data-ru]')), serverU: num(q('[data-su]')), wattsPerServer: num(q('[data-w]')), coolingKw: num(q('[data-cool]'), NaN),
           supply: { phase: phase as Phase, volts: +volts, amps: +amps, pf: num(q('[data-pf]'), 0.95) } };
         const r = rackDensity(input);
         const p = price();
-        const cost = money(p.currency, r.drawKw * 730 * p.price, 0);
+        const monthlyCost = r.drawKw * HOURS_PER_MONTH * p.price;
+        const cost = Number.isFinite(monthlyCost) ? money(p.currency, monthlyCost, 0) : '–';
         out('n', String(r.servers)); out('kw', `${fmt(r.drawKw, 2)} kW`);
         out('cost', `${cost} ${T.perMonth}`);
         out('st', r.status === 'ok' ? T.ok : r.status === 'warn' ? T.tight : T.critical);
@@ -89,10 +92,16 @@ const T = { perMonth: t.perMonth, ok: t.ok, tight: t.tight, critical: t.critical
           `${T.cooling} ${fmt(r.drawKw, 2)} / ${fmt(input.coolingKw, 2)} kW · ${pct(r.util.cooling)}`,
         ].map((t) => Object.assign(document.createElement('li'), { textContent: t })));
         const word = T[r.bottleneck];
-        out('msg', fill(r.status === 'critical' ? T.msgCritical : r.status === 'warn' ? T.msgWarn : T.msgOk, { word }));
-        drawRack(root.querySelector('[data-diagram]')!, r, input, cost);
+        out('msg', fill(r.servers === 0 ? T.msgNoFit : r.status === 'critical' ? T.msgCritical : r.status === 'warn' ? T.msgWarn : T.msgOk, { word }));
+        drawRack(diagram, r, input, cost);
+        diagram.hidden = false;
         try { localStorage.setItem(KEY, JSON.stringify(fields.map((f) => q(f).value))); } catch { /* storage unavailable */ }
-      } catch { out('n', '–'); }
+      } catch {
+        ['n', 'kw', 'cost', 'st'].forEach((key) => out(key, '–'));
+        out('msg', '');
+        root.querySelector('[data-o="util"]')!.replaceChildren(Object.assign(document.createElement('li'), { textContent: '–' }));
+        diagram.hidden = true;
+      }
     };
     const btns = [...root.querySelectorAll<HTMLButtonElement>('[data-preset]')];
     const apply = (p: (typeof DENSITY_PRESETS)[number]) => {

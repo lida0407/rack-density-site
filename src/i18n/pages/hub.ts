@@ -32,10 +32,10 @@ export const en = {
     imgAlt: `${D}: a data hall in 3D with racks, the power chain and one feed failed`,
   },
   /** Split-flap boards and the Departures timetable (src/components/hub/FlapHome.astro). Board numbers come from the calculator and the
-   *  device data; {u} {w} {rack} {a} {v} {space} {cool}: the 42U preset and the circuit; {n} {priced}: devices; {learn}: guides. */
+   *  device data; {u} {w} {rack} {a} {v} {pf} {space} {cool}: the 42U preset and the circuit; {n} {priced}: devices; {learn}: guides. */
   flap: {
     b2: {
-      caption: '{u}U servers at {w} W fit in a {rack}U rack on one {a} A, {v} V circuit. Power runs out first: space alone would take {space}, cooling {cool}.',
+      caption: '{u}U servers at {w} W fit at the nominal limit of a {a} A, {v} V circuit with a power factor of {pf}. In this {rack}U example, space allows {space} and cooling allows {cool}.',
       link: 'Run the Rack Density Calculator',
     },
     b3: {
@@ -92,7 +92,7 @@ export const de: Deep<typeof en> = {
   },
   flap: {
     b2: {
-      caption: '{u}-HE-Server mit je {w} W passen in ein {rack}-HE-Rack an einem Stromkreis mit {a} A und {v} V. Zuerst geht der Strom aus: Nach Platz wären es {space}, nach Kühlung {cool}.',
+      caption: 'Server mit je {u} HE und {w} W passen bis zur Nenngrenze eines Stromkreises mit {a} A, {v} V und einem Leistungsfaktor von {pf}. Im Rack mit {rack} HE reicht der Platz für {space} Geräte und die Kühlung für {cool}.',
       link: 'Zum Rack-Rechner',
     },
     b3: {
@@ -149,7 +149,7 @@ export const zh: Deep<typeof en> = {
   },
   flap: {
     b2: {
-      caption: '台 {u}U、每台 {w} W 的服务器可装入一个 {rack}U 机柜，使用一路 {a} A / {v} V 供电回路。最先达到上限的是供电：仅按空间可装 {space} 台，按制冷可装 {cool} 台。',
+      caption: '台 {u}U、每台 {w} W 的服务器可在额定供电上限内运行，回路为 {a} A、{v} V，功率因数为 {pf}。此 {rack}U 机柜按空间可装 {space} 台，按制冷可装 {cool} 台。',
       link: '打开单机柜功率密度计算器',
     },
     b3: {

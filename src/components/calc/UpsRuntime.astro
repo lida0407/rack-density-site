@@ -7,9 +7,9 @@ const { heading = true } = Astro.props;
   {heading && <h3>UPS runtime calculator</h3>}
   <div class="calc-grid">
     <label class="field">Load at the UPS output (W) <input data-l type="number" inputmode="decimal" min="0" value="150" /><span class="hint">Read it on the UPS display or with NUT (ups.realpower)</span></label>
-    <label class="field">UPS watt rating (W, not VA) <input data-r type="number" inputmode="decimal" min="0" value="900" /><span class="hint">On the label next to the VA figure: a 1500 VA unit is often 900 W</span></label>
+    <label class="field">UPS watt rating (W) <input data-r type="number" inputmode="decimal" min="0" value="900" /><span class="hint">Use the label’s watt rating. Check the separate VA limit for your load.</span></label>
     <label class="field">Battery energy (Wh) <input data-wh type="number" inputmode="decimal" min="0" value="216" /><span class="hint">Or fill in the three fields below</span></label>
-    <label class="field">Battery health (%) <input data-hp type="number" inputmode="decimal" min="10" max="100" value="80" /><span class="hint">New battery 100 %, a few years old about 80 %</span></label>
+    <label class="field">Battery health (%) <input data-hp type="number" inputmode="decimal" min="0" max="100" value="80" /><span class="hint">An assumed share of original battery capacity. Default 80 %.</span></label>
     <div class="field bat"><span>Battery: volts × Ah × count</span>
       <div class="bat-row"><input data-bv type="number" inputmode="decimal" min="0" value="12" aria-label="Battery volts" /><span>V ×</span><input data-ba type="number" inputmode="decimal" min="0" value="9" aria-label="Battery amp-hours" /><span>Ah ×</span><input data-bc type="number" inputmode="decimal" min="1" value="2" aria-label="Number of batteries" /></div></div>
   </div>
@@ -27,7 +27,7 @@ const { heading = true } = Astro.props;
   .bat-row span { text-transform: none; letter-spacing: 0; color: var(--ink-muted); font-size: 13px; }
 </style>
 <script>
-  import { upsRuntime, minRatedW } from '../../lib/calc/upsRuntime';
+  import { batteryEnergyWh, upsRuntime, minRatedW } from '../../lib/calc/upsRuntime';
   import { num, fmt } from '../../lib/prefs';
   document.querySelectorAll<HTMLElement>('[data-calc="ups"]').forEach((root) => {
     const q = (s: string) => root.querySelector(s) as HTMLInputElement;
@@ -35,15 +35,22 @@ const { heading = true } = Astro.props;
     const run = () => {
       try {
         const r = upsRuntime({ loadW: num(q('[data-l]')), upsRatedW: num(q('[data-r]')), batteryWh: num(q('[data-wh]')), batteryHealth: num(q('[data-hp]'), 80) / 100 });
+        const min = minRatedW(num(q('[data-l]')));
         const m = Math.round(r.runtimeMin);
-        out('rt', m >= 60 ? `≈ ${Math.floor(m / 60)} h ${m % 60} min` : `≈ ${m} min`);
-        out('lp', `${fmt(r.loadPct)} %`); out('v', r.verdict === 'ok' ? 'OK' : r.verdict === 'tight' ? 'Tight' : 'Overloaded');
-        out('min', `${fmt(minRatedW(num(q('[data-l]'))))} W`);
+        out('rt', r.verdict === 'overloaded' ? '–' : m >= 60 ? `≈ ${fmt(Math.floor(m / 60))} h ${m % 60} min` : `≈ ${m} min`);
+        out('lp', `${fmt(r.loadPct, 1)} %`); out('v', r.verdict === 'ok' ? 'OK' : r.verdict === 'tight' ? 'Tight' : 'Overloaded');
+        out('min', `${fmt(min)} W`);
         root.querySelector<HTMLElement>('[data-o="notes"]')!.replaceChildren(...r.notes.map((n) => Object.assign(document.createElement('li'), { textContent: n })));
-      } catch { out('rt', '–'); out('min', '–'); }
+      } catch {
+        ['rt', 'lp', 'v', 'min'].forEach((key) => out(key, '–'));
+        root.querySelector('[data-o="notes"]')!.replaceChildren();
+      }
     };
     // Volts × Ah × count fills the Wh field.
-    const fromParts = () => { const wh = num(q('[data-bv]')) * num(q('[data-ba]')) * Math.max(1, num(q('[data-bc]'), 1)); if (wh > 0) q('[data-wh]').value = String(Math.round(wh)); };
+    const fromParts = () => {
+      try { q('[data-wh]').value = String(batteryEnergyWh(num(q('[data-bv]')), num(q('[data-ba]')), num(q('[data-bc]')))); }
+      catch { q('[data-wh]').value = ''; }
+    };
     root.querySelectorAll('[data-bv],[data-ba],[data-bc]').forEach((el) => el.addEventListener('input', fromParts));
     root.addEventListener('input', run);
     run();

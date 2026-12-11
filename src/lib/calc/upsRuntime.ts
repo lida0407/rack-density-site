@@ -1,6 +1,5 @@
-// UPS runtime and sizing estimate — pure math for /learn/ups-runtime-calculator.
-// Linear energy estimate with stated assumptions. Real runtime at high load is shorter (battery chemistry), so the
-// verdict leans conservative and the article tells readers to check the vendor's runtime chart or NUT's battery.runtime.
+import { aboveLimit, finite } from './numbers.ts';
+
 export interface UpsInput {
   loadW: number;              // measured load at the UPS output (W)
   upsRatedW: number;          // the UPS's watt rating (not VA)
@@ -16,23 +15,42 @@ export interface UpsResult {
   verdict: 'overloaded' | 'tight' | 'ok';
   notes: string[];
 }
+export function batteryEnergyWh(volts: number, ampHours: number, count = 1): number {
+  if (finite(volts) <= 0 || finite(ampHours) <= 0 || !Number.isSafeInteger(count) || count <= 0) {
+    throw new RangeError('Invalid battery components');
+  }
+  return finite(volts * ampHours * count);
+}
+
 export function upsRuntime(i: UpsInput): UpsResult {
-  if (!(i.loadW > 0) || !(i.upsRatedW > 0)) throw new RangeError('load and rating must be > 0');
-  const wh = i.batteryWh ?? (i.batteryV ?? 0) * (i.batteryAh ?? 0) * (i.batteryCount ?? 1);
-  if (!(wh > 0)) throw new RangeError('battery energy must be > 0');
+  if (finite(i.loadW) <= 0 || finite(i.upsRatedW) <= 0) throw new RangeError('Load and rating must be positive');
+  const wh = i.batteryWh ?? batteryEnergyWh(i.batteryV ?? 0, i.batteryAh ?? 0, i.batteryCount);
+  if (finite(wh) <= 0) throw new RangeError('Battery energy must be positive');
   const eff = i.inverterEff ?? 0.85;
   const health = i.batteryHealth ?? 0.8;
-  const runtimeMin = (wh * eff * health / i.loadW) * 60;
-  const loadPct = (i.loadW / i.upsRatedW) * 100;
+  if (finite(eff) <= 0 || eff > 1 || finite(health) < 0 || health > 1) throw new RangeError('Invalid efficiency or battery health');
+  const runtimeMin = finite((wh * eff * health / i.loadW) * 60);
+  const loadRatio = i.loadW / i.upsRatedW;
+  const loadPct = finite(loadRatio * 100);
   const notes: string[] = [];
   let verdict: UpsResult['verdict'] = 'ok';
-  if (loadPct > 100) { verdict = 'overloaded'; notes.push('The load is above the UPS watt rating: it will shut off or refuse to switch to battery.'); }
-  else if (loadPct > 80 || runtimeMin < 10) { verdict = 'tight'; }
-  if (loadPct > 50 && loadPct <= 100) notes.push('Above about half load, real runtime falls below this estimate. Check the runtime chart for your model.');
-  if (runtimeMin < 5) notes.push('Under 5 minutes: barely enough for a clean shutdown. Automate it with NUT.');
-  else if (runtimeMin < 10) notes.push('Under 10 minutes: fine for a clean shutdown, not for riding out an outage.');
+  if (i.loadW > i.upsRatedW) {
+    verdict = 'overloaded';
+    notes.push('The load exceeds the UPS watt rating. Check the manufacturer’s overload limits.');
+  } else {
+    const short = aboveLimit(10, runtimeMin);
+    if (aboveLimit(loadRatio, 0.8) || short) verdict = 'tight';
+    if (aboveLimit(loadRatio, 0.5)) notes.push('Above half the watt rating, check the manufacturer’s runtime chart for your load.');
+    if (aboveLimit(5, runtimeMin)) notes.push('Under 5 minutes. Check whether your equipment can shut down in time.');
+    else if (short) notes.push('Under 10 minutes. Allow enough time for an orderly shutdown.');
+  }
   return { loadPct, batteryWh: wh, runtimeMin, verdict, notes };
 }
 
 /** Smallest UPS watt rating that keeps the load at or below targetLoadPct (default 60 %). */
-export const minRatedW = (loadW: number, targetLoadPct = 60): number => Math.ceil(loadW / (targetLoadPct / 100));
+export function minRatedW(loadW: number, targetLoadPct = 60): number {
+  if (finite(loadW) < 0 || finite(targetLoadPct) <= 0 || targetLoadPct > 100) throw new RangeError('Invalid load or target');
+  const rating = Math.ceil((loadW * 100) / targetLoadPct);
+  if (!Number.isSafeInteger(rating)) throw new RangeError('UPS rating is outside the safe integer range');
+  return rating;
+}

@@ -8,7 +8,7 @@ import { u } from "../../../../lib/dc/url";
 const faq = [
   { q: "How do I convert joules per token to tokens per kWh?", a: "One kWh is 3.6 million joules, so tokens per kWh = 3,600,000 ÷ joules per token. At 0.5 J per token that is 7.2 million tokens per kWh." },
   { q: "Which power should I use?", a: "Say which boundary you measured: the GPU alone, the whole server, or the server plus its share of the facility. The same server can differ several times over between the GPU-only and the facility boundary, so compare like with like." },
-  { q: "What is the overhead factor?", a: "The facility's power usage effectiveness (PUE): total facility energy divided by IT energy. 1.0 means the server alone; 1.4 adds 40 % for cooling, UPS losses and the rest of the building." },
+  { q: "What is the overhead factor?", a: "PUE is total facility energy divided by IT energy. Applying a PUE of 1.4 allocates an extra 40 % of the server’s IT energy to facility overhead. Use 1.0 for the IT measurement alone." },
 ];
 ---
 <Base

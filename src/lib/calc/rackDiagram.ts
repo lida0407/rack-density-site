@@ -1,11 +1,15 @@
 // Live rack diagram for the Rack Density Calculator (CALCULATOR-PAGE.md §3). The SVG markup is static
 // (components/calc/RackDiagram.astro); drawRack() only moves devices and toggles classes/attributes.
-import type { DensityResult, DensityInput } from './rackDensity';
-import { rackSlots } from './rackSlots';
-import { fmt } from '../prefs';
+import { headroomStatus, type DensityResult, type DensityInput } from './rackDensity.ts';
+import { rackSlots } from './rackSlots.ts';
+import { fmt } from '../prefs.ts';
 
 export const G = { x: 46, w: 148, top: 78, h: 288, gaugeTop: 96, gaugeH: 220 } as const;
-export const level = (u: number, axis: 'space' | 'power' | 'cooling') => (axis === 'space' ? 'data' : u > 0.95 ? 'crit' : u > 0.8 ? 'warn' : 'ok');
+export function level(u: number, axis: 'space' | 'power' | 'cooling') {
+  if (axis === 'space') return 'data';
+  const status = headroomStatus(u);
+  return status === 'critical' ? 'crit' : status;
+}
 /** y and height of device i (0 = bottom) for a layout. */
 export const devBox = (i: number, slots: number, perDevice: number) => {
   const sh = G.h / slots;
@@ -24,7 +28,7 @@ export function drawRack(root: Element, r: DensityResult, i: DensityInput, cost:
   const L = rackSlots(i.rackU, i.serverU, r.servers);
   const set = (sel: string, k: string, v: string) => svg.querySelectorAll(sel).forEach((e) => e.setAttribute(k, v));
   svg.querySelector('[data-d="head"]')!.textContent = `${fill(r.servers === 1 ? T.one : T.devices, { n: r.servers })} · ${f2(r.drawKw)} kW · ${cost}${T.perMonth}`;
-  svg.querySelector('[data-d="more"]')!.textContent = L.more ? `… ×${r.servers}` : '';
+  svg.querySelector('[data-d="more"]')!.textContent = L.more ? `+ ${fmt(L.more)}` : '';
   svg.querySelector('[data-d="circ"]')!.textContent = `${i.supply.volts} V · ${i.supply.amps} A${i.supply.phase === 'three' ? ' · 3φ' : ''}`;
   // Empty slots (dashed) and device positions.
   svg.querySelectorAll<SVGRectElement>('.slot').forEach((s, k) => {
@@ -33,7 +37,7 @@ export function drawRack(root: Element, r: DensityResult, i: DensityInput, cost:
   });
   const devs = [...svg.querySelectorAll<SVGGElement>('.dev')];
   devs.forEach((d, k) => {
-    const b = devBox(k, L.slots, L.perDevice);
+    const b = devBox(k, L.slots, Math.min(L.perDevice, L.slots));
     d.parentElement!.setAttribute('transform', `translate(${G.x} ${b.y})`);
     d.querySelector('rect')!.setAttribute('height', String(b.h));
     d.querySelectorAll('circle').forEach((c) => { c.setAttribute('cy', String(b.h / 2)); c.setAttribute('r', String(Math.min(2.4, b.h / 3))); });
@@ -61,9 +65,9 @@ export function drawRack(root: Element, r: DensityResult, i: DensityInput, cost:
   });
   // Power flow speed follows load; heat chevrons follow cooling.
   const flow = svg.querySelector<SVGElement>('.flow')!;
-  flow.setAttribute('class', `flow g-${level(r.util.power, 'power')}`);
+  flow.setAttribute('class', `flow g-${level(r.util.power, 'power')}${r.drawKw === 0 ? ' off' : ''}`);
   flow.style.animationDuration = `${(2.4 - 2 * Math.min(1, Math.max(0, (r.util.power - 0.2) / 0.75))).toFixed(2)}s`;
-  const heat = Math.min(1, r.util.cooling), n = 3 + Math.round(3 * heat);
+  const heat = Math.min(1, r.util.cooling), n = r.drawKw > 0 ? 3 + Math.round(3 * heat) : 0;
   svg.querySelectorAll<SVGElement>('.chev').forEach((c, k) => {
     c.classList.toggle('off', k >= n);
     c.style.animationDuration = `${(2.8 - 1.4 * heat).toFixed(2)}s`;

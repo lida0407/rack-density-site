@@ -3,7 +3,7 @@
 ---
 <section class="calc" id="tokens-calc" aria-labelledby="tc-h">
   <h2 id="tc-h" style="margin-top:0">Tokens per kWh calculator</h2>
-  <p class="small muted">Use the server's measured power if you have it. The overhead factor adds the facility's share (cooling, UPS losses); 1.0 means the server alone.</p>
+  <p class="small muted">Start with measured IT power. Multiplying by PUE estimates the facility energy attributable to that load. The daily result assumes 24 hours of generation.</p>
   <div class="grid grid-2">
     <div><label for="tc-tps">Tokens per second (server)</label><input id="tc-tps" type="number" min="0" value="20000" inputmode="numeric" /></div>
     <div><label for="tc-w">Server power (W)</label><input id="tc-w" type="number" min="1" value="6000" inputmode="numeric" /></div>
@@ -21,18 +21,19 @@
   <p class="small muted" style="margin-top:10px">Formula: tokens per kWh = tokens/s × 3,600 ÷ (power in kW × overhead factor). Example: 20,000 tokens/s at 6 kW and factor 1.0 = 12,000,000 tokens per kWh.</p>
 </section>
 <script>
-  const n = (id: string) => Number((document.getElementById(id) as HTMLInputElement).value) || 0;
+  import { tokensPerWatt } from '../../lib/calc/tokensPerWatt';
+  const n = (id: string) => (document.getElementById(id) as HTMLInputElement).valueAsNumber;
   const out = (id: string, v: string) => ((document.getElementById(id) as HTMLOutputElement).value = v);
   const big = (x: number) => (x >= 1e6 ? `${(x / 1e6).toFixed(2)} million` : Math.round(x).toLocaleString("en-US"));
   function calc() {
-    const tps = n("tc-tps"), kw = n("tc-w") / 1000, pue = Math.max(1, n("tc-pue")), tariff = n("tc-tariff");
-    if (!tps || !kw) { out("tc-out", "–"); return; }
-    const perKwh = (tps * 3600) / (kw * pue);
-    const kwhPerM = 1e6 / perKwh;
-    out("tc-out", big(perKwh));
-    out("tc-e", `${kwhPerM.toFixed(3)} kWh`);
-    out("tc-cost", tariff ? `${(kwhPerM * tariff).toFixed(4)} per 1M tokens (your currency)` : "–");
-    out("tc-day", `${big(tps * 86400)} tokens · ${(kw * pue * 24).toFixed(1)} kWh`);
+    try {
+      const r = tokensPerWatt({ tokPerSec: n("tc-tps"), wattsWall: n("tc-w"), pricePerKwh: n("tc-tariff"),
+        facilityPue: n("tc-pue"), hoursGenPerDay: 24, idleWatts: 0 });
+      out("tc-out", big(r.tokensPerKwh));
+      out("tc-e", `${(1e6 / r.tokensPerKwh).toFixed(3)} kWh`);
+      out("tc-cost", `${r.costPer1M.toFixed(4)} per 1M tokens (your currency)`);
+      out("tc-day", `${big(r.daily!.tokens)} tokens · ${r.daily!.kwh.toFixed(1)} kWh`);
+    } catch { ["tc-out", "tc-e", "tc-cost", "tc-day"].forEach((key) => out(key, "–")); }
   }
   document.querySelectorAll("#tokens-calc input").forEach((el) => el.addEventListener("input", calc));
   calc();

@@ -38,10 +38,14 @@ import PriceField from './PriceField.astro';
     let price: () => { currency: string; price: number };
     const run = () => {
       const p = price();
-      const s = idleSavings(num(q('[data-b]')), num(q('[data-a]')), p.price);
-      out('w', `${fmt(s.savedW)} W`); out('m', money(p.currency, s.savedPerMonth)); out('y', money(p.currency, s.savedPerYear));
-      const m = paybackMonths({ oldAvgW: num(q('[data-ow]')), newAvgW: num(q('[data-nw]')), pricePerKwh: p.price, newHardwareCost: num(q('[data-cost]')), oldResaleValue: num(q('[data-resale]')) });
-      out('pb', m === null ? 'Never: the new box doesn’t draw less' : `${fmt(m, 1)} months`);
+      try {
+        const s = idleSavings(num(q('[data-b]')), num(q('[data-a]')), p.price);
+        out('w', `${fmt(s.savedW)} W`); out('m', money(p.currency, s.savedPerMonth)); out('y', money(p.currency, s.savedPerYear));
+      } catch { ['w', 'm', 'y'].forEach((key) => out(key, '–')); }
+      try {
+        const m = paybackMonths({ oldAvgW: num(q('[data-ow]')), newAvgW: num(q('[data-nw]')), pricePerKwh: p.price, newHardwareCost: num(q('[data-cost]')), oldResaleValue: num(q('[data-resale]')) });
+        out('pb', m === null ? 'No electricity cost savings' : `${fmt(m, 1)} months`);
+      } catch { out('pb', '–'); }
     };
     price = bindPrice(root, run);
     root.addEventListener('input', run);

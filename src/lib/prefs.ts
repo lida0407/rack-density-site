@@ -1,6 +1,6 @@
 // Electricity price shared by every calculator; remembered in this browser only (localStorage, guarded).
 // Locale pages (/de/, /zh/) start from their own currency and tariff (src/i18n/calc.ts) and format numbers their way.
-import { pageCalc } from '../i18n/calc';
+import { pageCalc } from '../i18n/calc.ts';
 export interface PricePref { currency: string; price: number }
 const KEY = 'rd.price';
 const DEFAULTS: Record<string, number> = { '€': 0.30, '$': 0.17, '£': 0.25, '¥': 0.6 };

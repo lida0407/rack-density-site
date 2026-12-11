@@ -19,9 +19,10 @@ const f = c.flap;
 
 // Board 2: the calculator's own output for its default inputs (the 42U preset and the locale's default circuit, as /calculator/).
 const [, V, A] = (LOCALE_CALC[LOCALE_META[locale].html]?.circuit ?? 'single-230-16').split('-');
-const r = rackDensity({ rackU: P.rackU, serverU: P.serverU, wattsPerServer: P.w, coolingKw: P.cool, supply: { phase: 'single', volts: +V, amps: +A, pf: 0.95 } });
+const pf = 0.95;
+const r = rackDensity({ rackU: P.rackU, serverU: P.serverU, wattsPerServer: P.w, coolingKw: P.cool, supply: { phase: 'single', volts: +V, amps: +A, pf } });
 if (r.bottleneck !== 'power') throw new Error('FlapHome: board 2 says power runs out first; the 42U preset changed, so update flap.b2 in hub.ts');
-const calcVars = { n: r.servers, u: P.serverU, w: P.w, rack: P.rackU, a: A, v: V, space: r.bySpace, cool: r.byCooling };
+const calcVars = { n: r.servers, u: P.serverU, w: P.w, rack: P.rackU, a: A, v: V, pf: nf(locale, pf, 2), space: r.bySpace, cool: r.byCooling };
 // Board 3: the device database (src/data/devices/public.json).
 const devVars = { n: nf(locale, DEVICES.length, 0), priced: nf(locale, DEVICES.filter((d) => d.list_price?.usd).length, 0) };
 

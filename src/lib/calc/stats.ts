@@ -4,5 +4,7 @@ export const median = (xs: (number | null | undefined)[]): number | null => {
   const v = xs.filter((x): x is number => typeof x === 'number' && Number.isFinite(x)).sort((a, b) => a - b);
   if (!v.length) return null;
   const m = Math.floor(v.length / 2);
-  return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+  if (v.length % 2) return v[m];
+  const sum = v[m - 1] + v[m];
+  return Number.isFinite(sum) ? sum / 2 : v[m - 1] / 2 + v[m] / 2;
 };

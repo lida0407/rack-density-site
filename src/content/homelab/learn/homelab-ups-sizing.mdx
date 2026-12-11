@@ -23,7 +23,7 @@ howto:
     - name: "Work out the battery energy"
       text: "Battery Wh = volts × amp-hours × number of batteries, for example 12 V × 9 Ah × 2 = 216 Wh."
     - name: "Estimate the runtime"
-      text: "Runtime in minutes ≈ battery Wh × 0.85 × battery health ÷ load W × 60. Treat it as an upper bound above half load."
+      text: "Runtime in minutes ≈ battery Wh × 0.85 × battery health ÷ load W × 60. Verify the result against the manufacturer’s runtime chart for your load."
     - name: "Check the size and automate the shutdown"
       text: "Keep the load under about 60 % of the watt rating and aim for at least 10 minutes, then let NUT shut the hosts down in order."
 cta:
@@ -35,7 +35,7 @@ faq:
   - q: "How long should a homelab UPS last?"
     a: "Long enough to shut everything down cleanly, plus a margin: 10 minutes at your real load is a common target. Riding out longer outages takes a much bigger battery, or a generator or power station."
   - q: "What's the difference between VA and watts on a UPS?"
-    a: "VA is apparent power, watts is real power. Your devices' watts must stay under the UPS's watt rating, which is usually 60–90 % of the VA figure. Size by watts."
+    a: "VA measures apparent power and watts measure real power. Check both against the UPS ratings. The runtime estimate and verdict use the watt rating."
   - q: "Why is my real runtime shorter than the calculator says?"
     a: "Batteries deliver less energy when drained fast, they lose capacity with age and heat, and the inverter has losses. The calculator assumes 85 % inverter efficiency and 80 % battery health; above about half load, use your UPS maker's runtime chart instead."
   - q: "How do I see the UPS's own runtime estimate?"
@@ -49,9 +49,9 @@ import UpsRuntime from '../../../components/calc/UpsRuntime.astro';
 
 > **runtime (minutes) ≈ battery Wh × 0.85 × battery health ÷ load W × 60**
 
-0.85 is a typical inverter efficiency. Battery health is about 1.0 for a new battery and lower with age (the calculator defaults to 0.8). Battery Wh = volts × amp-hours × number of batteries: two 12 V 9 Ah batteries are 216 Wh.
+The model uses 0.85 for inverter efficiency and defaults to 0.8 for battery health. Use rated watt hours for the whole pack, or enter the specs of one battery and the number of identical batteries. Two 12 V, 9 Ah batteries give 216 Wh.
 
-At 150 W, that's about **59 minutes on paper**. Treat it as an upper bound: real runtime falls off faster than this at high load.
+At 150 W, the model estimates **59 minutes**. Actual runtime depends on the battery, discharge rate, inverter and UPS cutoff.
 
 ## The calculator
 
@@ -63,11 +63,11 @@ At 150 W, that's about **59 minutes on paper**. Treat it as an upper bound: real
 | UPS watt rating (W, not VA) | 900 |
 | Battery: Wh, or volts × Ah × count | 12 V × 9 Ah × 2 |
 | Battery health | 80 % (new: 100 %) |
-| Inverter efficiency *(advanced)* | 85 % |
+| Inverter efficiency used by the model | 85 % |
 
 | Output | With the defaults |
 |---|---|
-| Load | 17 % of the watt rating |
+| Load | 16.7 % of the watt rating |
 | Battery energy | 216 Wh |
 | **Estimated runtime** | **≈ 59 minutes** |
 | Verdict | OK |
@@ -79,13 +79,13 @@ The verdict is **Overloaded** above 100 % of the watt rating, **Tight** above 80
 
 ## Get the inputs right
 
-- **Load:** measure it at the UPS output: most UPSes show watts or load % on the display or through NUT (`ups.realpower`, or `ups.load` × `ups.realpower.nominal` ÷ 100). Count everything on the battery outlets; surge-only outlets don't count.
+- **Load.** Measure watts at the UPS output or read `ups.realpower` with NUT. Use a load percentage to infer watts only if the manufacturer defines it as a share of the watt rating. Count equipment on battery backed outlets.
 - **Watt rating:** on the label or the data sheet, next to the VA figure. A "1500 VA" unit is often 900 W.
 - **Battery:** the replacement-battery spec (for example "2 × 12 V 9 Ah"), or the battery Wh on the data sheet.
 
 ## Sizing rules that hold up
 
-1. **Size by watts, not VA.** Keep the load under about 60 % of the watt rating for runtime and headroom.
+1. **Check both watts and VA.** Use 60 % of the watt rating as a planning target for runtime and headroom.
 2. **Target 10 minutes, then automate the shutdown.** A UPS without automatic shutdown only delays the crash. Use NUT (or the UPS maker's software) to shut down hosts, then the NAS, in order.
 3. **Pure sine wave for modern power supplies.** Active-PFC supplies can misbehave on stepped ("simulated sine") output when the UPS is on battery.
 4. **Replace batteries every few years.** Runtime drops as they age. Run a self-test now and then and watch `battery.runtime`.

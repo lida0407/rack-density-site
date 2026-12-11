@@ -37,7 +37,7 @@ Proxmox doesn't measure watts, and a VM can't see real power at all. Measure the
 | Method | What it measures | How |
 |---|---|---|
 | Plug-in meter / smart plug | Whole host at the wall (what you pay for) | Read it at idle and under typical load; a smart plug can log it over days |
-| UPS through NUT | Everything on that UPS | `upsc <ups>@<host>`: use `ups.realpower` if present, otherwise `ups.load` (%) × `ups.realpower.nominal` ÷ 100 |
+| UPS through NUT | Everything on that UPS | `upsc <ups>@<host>`: read `ups.realpower` in watts when available. Convert a load percentage to watts only if the manufacturer says it is a share of the watt rating |
 | IPMI / BMC (rack servers) | Whole server, from its own sensors | `ipmitool dcmi power reading` |
 | RAPL (Intel and recent AMD) | CPU package (and DRAM) only | `turbostat --Summary --show PkgWatt --interval 5` on the host, not in a VM |
 
@@ -77,7 +77,7 @@ Two small tools:
 
 **Savings from a change.** Enter idle watts before and after, plus your price per kWh, to get watts saved and money saved per month and per year. Example: 150 W → 30 W at €0.30/kWh saves 120 W, **≈ €26 a month, ≈ €315 a year**.
 
-**Payback of a replacement.** Enter the old and new average watts, the new hardware's price and what you'd get for the old box. The output is months to pay back (or "never" if the new box doesn't draw less). Example: 150 W → 30 W, €400 new, €100 resale → **≈ 11 months**.
+**Payback of a replacement.** Enter the old and new average watts, the new hardware's price and what you'd get for the old box. Payback divides the purchase price after resale by the monthly electricity savings. Savings use 730 hours per month at a constant tariff. Zero net purchase cost gives immediate payback. A positive net cost needs positive electricity savings. Example: 150 W → 30 W, €400 new, €100 resale → **≈ 11 months**.
 
 ## See it on your rack
 

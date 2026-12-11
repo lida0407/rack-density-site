@@ -31,7 +31,7 @@ const gauges = [
     <rect class="frame" x="30" y="72" width="180" height="300" />
     <line class="rail" x1="40" y1="74" x2="40" y2="370" /><line class="rail" x1="200" y1="74" x2="200" y2="370" />
     {idx.map((k) => { const b = devBox(k, L.slots, 1); return <rect class:list={['slot', { off: k >= L.slots }]} x={G.x} y={b.y} width={G.w} height={b.h} />; })}
-    {idx.map((k) => { const b = devBox(k, L.slots, L.perDevice); return (
+    {idx.map((k) => { const b = devBox(k, L.slots, Math.min(L.perDevice, L.slots)); return (
       <g transform={`translate(${G.x} ${b.y})`}><g class:list={['dev', { on: k < L.drawn }]}>
         <rect width={G.w} height={b.h} rx="1.5" />
         <circle class="led" cx={G.w - 12} cy={b.h / 2} r={Math.min(2.4, b.h / 3)} style={`animation-delay:${((k * 0.53) % 2).toFixed(2)}s`} />

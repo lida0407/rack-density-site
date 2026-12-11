@@ -57,7 +57,7 @@ Keep the connector types alongside the speeds when comparing listings. Ask the s
 
 ## How much power does it draw and cost to run?
 
-The catalog gives 190 W idle and 340 W typical, both our estimate. For continuous operation, 340 W × 730 hours / 1000 equals 248.2 kWh per month. At €0.30/kWh, allow about €74 monthly.
+The catalog estimates 190 W idle and 340 W typical. Dell lists a 647 W maximum in its [S5200 series specification sheet](https://i.dell.com/sites/csdocuments/Product_Docs/en/Dell-EMC-Networking-s5200-series-specsheet.pdf). For continuous operation, 340 W × 730 hours / 1000 equals 248.2 kWh per month. At €0.30/kWh, allow about €74 monthly.
 
 Use that figure for an initial budget. Measure the installed switch to replace the estimate with a reading for your configuration.
 

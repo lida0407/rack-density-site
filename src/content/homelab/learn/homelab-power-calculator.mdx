@@ -49,13 +49,13 @@ One row per device type, with:
 | Load W | Watts at the wall when busy |
 | Busy h/day | Hours per day at load (0–24) |
 
-Below the rows: price per kWh with a currency picker, and an optional "add UPS losses" percentage (default 0; a line-interactive UPS typically adds a few percent).
+Below the rows, enter your price per kWh and optional UPS overhead. For 100 W of device draw, 5 % overhead adds 5 W. Leave the field at zero when the meter already includes the UPS. Heat assumes the equipment and any included UPS are in the room. One watt is approximately 3.412 BTU/h.
 
-**Outputs:** average watts, kWh per day / month / year, cost per month and year, heat in BTU/h, and a ranked bar of **which device costs the most** (share of the total). One button: **Copy as template rows**, which copies the list in the Devices sheet format (model and name columns) for importing into {PRODUCT_NAME}.
+**Outputs:** average watts, monthly and yearly kWh, cost per month and year, heat in BTU/h, and a ranked bar of **which device costs the most** (share of the total). One button: **Copy as template rows**, which copies the list in the Devices sheet format (model and name columns) for importing into {PRODUCT_NAME}.
 
 ## Typical starting values
 
-Use these only until you've measured. Real draw varies a lot with CPU, BIOS settings, disks and load.
+These are illustrative estimates for device categories. Measure the installed equipment to account for CPU, BIOS settings, disks and load.
 
 | Device | Idle W | Load W |
 |---|---|---|
@@ -76,7 +76,7 @@ Example lab: one 2U server busy 4 h a day, plus an idle 4-bay NAS, two low-power
 
 ## Measure, don't guess
 
-- **Whole lab:** a plug-in meter or smart plug at the strip that feeds the rack, or your UPS's output watts (if the UPS reports only a load percentage, multiply it by the rated watts).
+- **Whole lab.** Use a meter at the feed for grid energy or read UPS output watts for the equipment load. A UPS load percentage can be converted to watts only when the manufacturer defines it relative to the watt rating.
 - **Per device:** a smart plug per device for a week, or the server's management controller (`ipmitool dcmi power reading` on most rack servers).
 - **Over time:** log readings to see idle versus busy hours. That's what turns the "Busy h/day" column from a guess into a number.
 

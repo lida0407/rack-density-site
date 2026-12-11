@@ -11671,7 +11671,7 @@
    "power_w": {
     "idle": 190.0,
     "typical": 340.0,
-    "max": 550.0
+    "max": 647.0
    },
    "ports": [
     {
@@ -11694,7 +11694,7 @@
     {
      "tier": 1,
      "title": "Dell PowerSwitch S5200F-ON Series Spec Sheet",
-     "url": "https://www.delltechnologies.com/asset/en-us/products/networking/technical-support/dell-emc-powerswitch-s5200f-series-spec-sheet.pdf",
+     "url": "https://i.dell.com/sites/csdocuments/Product_Docs/en/Dell-EMC-Networking-s5200-series-specsheet.pdf",
      "retrieved": "2026-10-14"
     },
     {

@@ -71,7 +71,7 @@ The last three rows are the point of the optional inputs. A box that generates f
 
 **Watts at the wall.**
 - A smart plug or a plug-in meter on the AI box, read while it generates. This is the number your bill sees.
-- Your UPS, if the box is the only thing on it: many UPSes report output watts, or a load percentage you can multiply by the rated watts.
+- Read UPS output watts if the box is the only load. Measure upstream of the UPS to include its losses. Convert a load percentage to watts only if the manufacturer defines it relative to the watt rating.
 - The GPU's own reading (`nvidia-smi --query-gpu=power.draw --format=csv -l 1`, or `powermetrics` on a Mac) leaves out the CPU, RAM, fans and power-supply losses. It's useful for comparing settings, not for cost.
 
 ## What moves the number

@@ -25,11 +25,12 @@ import PriceField from './PriceField.astro';
   </div>
   <div data-panel="plan" hidden>
     <div class="calc-grid">
-      <label class="field">Rack height (U) <input data-ru type="number" inputmode="decimal" min="1" value="10" /></label>
+      <label class="field">Rack height (U) <input data-ru type="number" inputmode="numeric" min="1" step="1" value="10" /></label>
       <PriceField />
     </div>
     <div class="rowlist" data-rows style="margin-top:12px"></div>
     <button type="button" class="btn btn-ghost" data-add style="margin-top:10px">+ Add item</button>
+    <p class="small muted">Enter average watts for monthly cost at 730 hours. Item heights are rounded up to whole U.</p>
     <div class="results" aria-live="polite">
       <div class="result big"><div class="k">U used</div><div class="v" data-o="used">–</div></div>
       <div class="result"><div class="k">Total draw</div><div class="v" data-o="tw">–</div></div>
@@ -59,12 +60,19 @@ import PriceField from './PriceField.astro';
       root.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== b.dataset.tab));
     }));
     const fit = () => {
-      const r = fitDevice({ rack: (q('[data-rack]').value as RackWidth), rackDepthMm: num(q('[data-rd]')), deviceWidthMm: num(q('[data-dw]')),
-        deviceDepthMm: num(q('[data-dd]')), deviceHeightMm: num(q('[data-dh]')), cableClearanceMm: num(q('[data-cc]'), 50) });
+      const notes = root.querySelector<HTMLElement>('[data-o="notes"]')!;
+      let r: ReturnType<typeof fitDevice>;
+      try {
+        r = fitDevice({ rack: (q('[data-rack]').value as RackWidth), rackDepthMm: num(q('[data-rd]')), deviceWidthMm: num(q('[data-dw]')),
+          deviceDepthMm: num(q('[data-dd]')), deviceHeightMm: num(q('[data-dh]')), cableClearanceMm: num(q('[data-cc]'), 50) });
+      } catch {
+        ['w', 'd', 'u'].forEach((key) => out(key, '–'));
+        notes.replaceChildren();
+        return;
+      }
       out('w', r.fitsWidth ? `✓ ${fmt(r.widthSpareMm, 1)} mm spare` : '✗ too wide');
       out('d', r.fitsDepth ? `✓ ${fmt(r.depthSpareMm, 1)} mm spare` : '✗ too deep');
       out('u', `${r.u}U`);
-      const notes = root.querySelector<HTMLElement>('[data-o="notes"]')!;
       notes.replaceChildren(...r.notes.map((n) => { const li = document.createElement('li'); li.textContent = n; return li; }));
     };
     const rows = root.querySelector<HTMLElement>('[data-rows]')!;
@@ -79,21 +87,38 @@ import PriceField from './PriceField.astro';
     };
     let price: () => { currency: string; price: number };
     const plan = () => {
-      const rackU = Math.max(1, Math.round(num(q('[data-ru]'), 10)));
+      const rackU = num(q('[data-ru]'), NaN);
       const items = [...rows.querySelectorAll<HTMLElement>('.row')].map((el) => ({
         name: (el.querySelector('[data-f="name"]') as HTMLInputElement).value || 'Item',
-        u: Math.max(0, Math.round(num(el.querySelector('[data-f="u"]') as HTMLInputElement))),
+        u: Math.max(0, Math.ceil(num(el.querySelector('[data-f="u"]') as HTMLInputElement))),
         watts: num(el.querySelector('[data-f="watts"]') as HTMLInputElement) }));
-      const r = planRack(rackU, items);
+      const elev = root.querySelector<HTMLElement>('[data-elev]')!;
+      let r: ReturnType<typeof planRack>;
+      try {
+        if (rackU < 1) throw new RangeError();
+        r = planRack(rackU, items);
+      }
+      catch {
+        ['used', 'tw', 'cost'].forEach((key) => out(key, '–'));
+        elev.replaceChildren();
+        return;
+      }
       const p = price();
       out('used', `${r.usedU} of ${rackU}U (${r.pctUsed} %)${r.overflowU ? ` · ${r.overflowU}U over` : ''}`);
       out('tw', `${fmt(r.totalW)} W`);
-      out('cost', money(p.currency, (r.totalW * HOURS_PER_MONTH / 1000) * p.price));
-      const elev = root.querySelector<HTMLElement>('[data-elev]')!;
+      const cost = r.totalW * (HOURS_PER_MONTH / 1000) * p.price;
+      out('cost', Number.isFinite(cost) ? money(p.currency, cost) : '–');
       const cells: HTMLElement[] = [];
-      items.forEach((it, i) => { for (let k = 0; k < it.u; k++) { const d = document.createElement('div'); d.style.background = COLORS[i % COLORS.length]; d.textContent = k === 0 ? it.name : ''; cells.push(d); } });
-      for (let k = cells.length; k < rackU; k++) { const d = document.createElement('div'); d.style.background = 'var(--bg-300)'; cells.push(d); }
+      const maxCells = 120;
+      items.forEach((it, i) => { for (let k = 0; k < it.u && cells.length < maxCells; k++) { const d = document.createElement('div'); d.style.background = COLORS[i % COLORS.length]; d.textContent = k === 0 ? it.name : ''; cells.push(d); } });
+      for (let k = cells.length; k < Math.min(rackU, maxCells); k++) { const d = document.createElement('div'); d.style.background = 'var(--bg-300)'; cells.push(d); }
+      const remaining = Math.max(rackU, r.usedU) - cells.length;
       cells.forEach((c, k) => { if (k >= rackU) c.style.background = 'var(--crit)'; });
+      if (remaining > 0) {
+        const more = document.createElement('div');
+        more.textContent = `+ ${fmt(remaining)}U`;
+        cells.push(more);
+      }
       elev.replaceChildren(...cells);
     };
     [['Patch panel', 1, 0], ['Switch', 1, 10], ['Mini PC shelf', 2, 25], ['Mini PC shelf', 2, 25], ['UPS', 2, 10]].forEach(([n, u, w]) => add(n as string, u as number, w as number));

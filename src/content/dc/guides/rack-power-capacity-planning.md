@@ -14,7 +14,7 @@ related:
   - { href: "product/facility/", label: "Floor, air, water, fire and power layers", kind: "Product" }
   - { href: "resources/guides/ups-failure-impact-analysis/", label: "UPS failure impact analysis in 20 minutes", kind: "Guide" }
   - { href: "resources/guides/document-data-center-in-excel/", label: "How to document your data center in Excel", kind: "Guide" }
-faq: [{"q": "What is the 80 % rule?", "a": "Continuous load on a breaker, PDU or UPS should not exceed 80 % of its rating; the remaining 20 % is for inrush, imbalance and measurement error."}, {"q": "Should I plan with nameplate or measured watts?", "a": "Measured, when you have a week of readings. Until then, a per-model catalog estimate, labelled as such — never a flat percentage of nameplate."}, {"q": "How do I check A/B redundancy across the whole room?", "a": "Fail feed A in a model that knows every cord and every PDU rating, and read the surviving side's load per node. A rack-by-rack spreadsheet cannot see the upstream sums."}, {"q": "Does this apply to a 5-rack server room?", "a": "Especially. Small rooms are where both PDUs end up on the same feed and nobody notices until the electrician's maintenance window."}, {"q": "Can DC Sim do this from my existing spreadsheet?", "a": "If it has rack, U and model per device, yes; rename the headers or keep them — common synonyms are recognised. Add the Power sheet for the chain and the checks run at import."}]
+faq: [{"q": "What is the 80 % rule?", "a": "This example budgets 80 % of rated current for continuous load. Verify the applicable breaker and PDU ratings. For UPS sizing, check both watts and VA."}, {"q": "Should I plan with nameplate or measured watts?", "a": "Measured, when you have a week of readings. Until then, a per-model catalog estimate, labelled as such — never a flat percentage of nameplate."}, {"q": "How do I check A/B redundancy across the whole room?", "a": "Fail feed A in a model that knows every cord and every PDU rating, and read the surviving side's load per node. A rack-by-rack spreadsheet cannot see the upstream sums."}, {"q": "Does this apply to a 5-rack server room?", "a": "Especially. Small rooms are where both PDUs end up on the same feed and nobody notices until the electrician's maintenance window."}, {"q": "Can DC Sim do this from my existing spreadsheet?", "a": "If it has rack, U and model per device, yes; rename the headers or keep them — common synonyms are recognised. Add the Power sheet for the chain and the checks run at import."}]
 ---
 
 ## What is power capacity planning for racks?
@@ -25,19 +25,19 @@ Power capacity planning for racks is working out, before you add a device, wheth
 
 | Step | Arithmetic | Result |
 |---|---|---|
-| Capacity of one feed | 32 A × 230 V, single-phase | 7.36 kW |
-| Usable under the 80 % rule | 7.36 × 0.8 | 5.9 kW |
-| Rack budget with A/B redundancy | each feed must carry the whole rack | **5.9 kW**, not 11.8 |
+| Capacity of one feed | 32 A × 230 V × 0.95 power factor | 6.992 kW |
+| Usable at 80 % of rated current | 6.992 × 0.8 | 5.5936 kW |
+| Rack budget with A/B redundancy | each feed carries the whole rack after failover | **5.5936 kW** |
 | Planned load | 12 servers × 350 W + 2 switches × 150 W + storage 600 W | 5.1 kW |
-| Headroom | 5.9 − 5.1 | 0.8 kW, about two more 350 W servers |
+| Headroom | 5.5936 − 5.1 | 0.4936 kW, enough for one more 350 W server |
 
-The common mistake is the third row: adding both feeds together. With two PDUs at 4 kW each the rack looks half full, but if feed A fails, PDU B has to carry 8 kW on a 7.36 kW feed, and its breaker trips. The same arithmetic for a 16 A three-phase feed at 400 V gives 11.1 kW per feed and 8.9 kW at 80 %. To try your own numbers, use the [rack power calculator](https://rack-density.com/calculator/).
+Two PDUs carrying 4 kW apiece in normal operation leave 8 kW on the surviving feed after failover. That exceeds the capacity of one feed in the example. With a balanced 400 V, 16 A three phase feed at the same power factor, the nominal capacity is 10.53 kW and the budget at 80 % is 8.42 kW. Try your own numbers in the [rack power calculator](/dc/resources/calculators/rack-power/).
 
 ## 1. Start with the three numbers that matter per rack
 
 - **Peak draw (kW):** the sum of what the devices in the rack actually pull at their busiest, not the sum of nameplate ratings. Nameplate is what the power supply *can* deliver; most servers run at 40–70 % of it. If you have measured values (PDU outlet readings, Redfish power, a Zabbix item in watts), use them. If not, use a catalog estimate per model and label it **estimated**.
 - **Feed and breaker:** which PDU, which panel breaker, which UPS module and which feed (A or B) each cord goes to. A rack with two PDUs on the same feed is a single point of failure dressed as redundancy.
-- **Headroom under the 80 % rule:** a breaker is continuously loaded to 80 % of its rating at most (a 32 A breaker at 230 V single-phase carries 7.36 kW; 80 % of that is 5.9 kW). The same rule applies to PDU input ratings and to the UPS.
+- **Continuous load budget.** Check the allowable current of the breaker and PDU, then apply the load power factor to get the corresponding watts. Check both the watt and VA ratings of the UPS.
 
 ## 2. Why "nameplate ÷ 2" is not a plan
 
