@@ -5,3 +5,4 @@ dist/
 .env
 redirect/
 .wrangler/
+node_modules
