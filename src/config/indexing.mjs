@@ -10,7 +10,7 @@
 // (/devices/, /dc/world/) are always open. Used by both layouts, src/i18n (hreflang), scripts/sitemap-single.mjs and
 // scripts/check-dist.mjs.
 // Reopened 2026-12-01 (Dali, SEO/GEO job tp9rokfabf334t8j3yvp): models with hand-written, vendor-checked notes (src/content/devices/).
-export const INDEX_DEVICES = ['/devices/sbc/radxa/rock-5b/', '/devices/server/dell/poweredge-r730/', '/devices/server/dell/poweredge-r740/',
+export const INDEX_DEVICES = ['/devices/sbc/radxa/rock-5b/', '/devices/server/dell/poweredge-r730/', '/devices/server/dell/poweredge-r730xd/', '/devices/server/dell/poweredge-r740/',
   '/devices/mini-pc/dell/optiplex-7060-micro/',
   // Batch 2 (2026-12-01, Dali): the next 20 models by Google impressions, each with vendor-checked notes.
   '/devices/drive/samsung/pm9a3-384tb-u2/',

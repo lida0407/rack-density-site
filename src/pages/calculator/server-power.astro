@@ -4,8 +4,20 @@ import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
 import ServerPower from '../../components/calc/ServerPower.astro';
 import { u, abs } from '../../lib/url';
+import { CATEGORIES, DEVICES, devicePath, isEstimated } from '../../lib/devices';
 import { BRAND, DC_PRODUCT_NAME } from '../../config/brand';
+const powerExamples = [
+  'server/dell/poweredge-r630',
+  'server/dell/poweredge-r730',
+  'server/dell/poweredge-r730xd',
+  'server/lenovo/thinksystem-sr675-v3',
+  'storage/dell/powervault-me5024',
+  'switch/cisco/nexus-93180yc-fx3',
+  'mini_pc/beelink/eq12',
+].map((id) => DEVICES.find((d) => d.id === id)!);
+const powerFields = ['idle', 'typical', 'max'] as const;
 const faq = [
+  { q: 'How much power does a server use?', a: 'Our device database estimates that a Dell PowerEdge R730 draws 80 W at idle, 240 W under typical load and 750 W at maximum load.' },
   { q: 'How do I calculate server power consumption?', a: 'Average watts = idle watts × idle hours + typical watts × busy hours, divided by 24. Energy per month = average watts × 730 hours ÷ 1,000 in kWh; cost = kWh × your price. Peak watts, the figure for breakers, PDUs and UPS sizing, is the sum of each device’s maximum draw.' },
   { q: 'Why not use the power supply rating?', a: 'The power supply rating is what the supply can deliver, not what the server draws. A server with two 750 W supplies usually draws a fraction of that. Use measured values, or per-model idle, typical and maximum figures.' },
   { q: 'What is the difference between typical and maximum power?', a: 'Typical is the draw under a normal workload; maximum is the most the configured server draws at full load. Plan energy cost with idle and typical, and plan breakers, PDUs and UPS capacity with maximum.' },
@@ -38,6 +50,25 @@ peak_W      = Σ qty × max(idle_W, typical_W, max_W)
 amps        = peak_W ÷ (volts × power_factor)
 heat_BTU_h  = peak_W × 3.412</code></pre>
       <p>Model values come from the <a href={u('/devices')}>device database</a>. When a figure is missing, the calculator uses another available figure and flags the model. In particular, a peak based on typical draw can understate actual peak draw. Heat assumes the entire peak draw becomes heat in the room.</p>
+      <h2>Typical server power draw by type</h2>
+      <p>Our device database estimates typical draw at 195 W for the 1U Dell PowerEdge R630, 240 W for the 2U R730 and 280 W for the 2U R730xd.</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Model</th><th scope="col">Idle W</th><th scope="col">Typical W</th><th scope="col">Max W</th></tr>
+        </thead>
+        <tbody>
+          {powerExamples.map((d) => (
+            <tr>
+              <th scope="row">
+                <a href={u(devicePath(d))}>{d.vendor} {d.model}</a>
+                <span class="muted"> ({d.category === 'server' ? `${d.rack_units}U server` : CATEGORIES[d.category].one})</span>
+              </th>
+              {powerFields.map((field) => <td>{d.power_w?.[field]}{isEstimated(d, field) && '*'}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="small muted">* Values marked as estimated in the <a href={u('/devices')}>device database</a> are our estimates.</p>
       <h2>Three rules for planning with these numbers</h2>
       <ol>
         <li><strong>Cost from the average, capacity from the peak.</strong> Use expected peak draw to size circuits, PDUs and UPS units.</li>

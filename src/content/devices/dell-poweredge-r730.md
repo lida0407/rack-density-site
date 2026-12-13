@@ -3,7 +3,7 @@ device: "server/dell/poweredge-r730"
 title: "Dell PowerEdge R730 Specs: CPU, RAM, Drives and Power"
 description: "Dell PowerEdge R730 is a 13th-generation 2U server with two Xeon E5-2600 v3/v4 sockets, 24 DIMM slots and typical draw of 240 W (our estimate)."
 aka: ["Dell R730", "PowerEdge R730"]
-updated: "2026-12-01"
+updated: "2026-12-13"
 faq:
   - q: "Which generation is the Dell R730?"
     a: "The PowerEdge R730 is a Dell 13th-generation, two-socket 2U rack server."
@@ -20,6 +20,8 @@ faq:
 sources:
   - title: "Dell PowerEdge R730 Spec Sheet"
     url: "https://i.dell.com/sites/doccontent/shared-content/data-sheets/en/Documents/Dell-PowerEdge-R730-Spec-Sheet.pdf"
+  - title: "Dell PowerEdge R730 and R730xd Technical Guide"
+    url: "https://i.dell.com/sites/doccontent/shared-content/data-sheets/en/Documents/Dell-PowerEdge-R730-and-R730xd-Technical-Guide-v1-7.pdf"
   - title: "Dell PowerEdge R730 Owner's Manual"
     url: "https://dl.dell.com/topicspdf/poweredge-r730_owners-manual_en-us.pdf"
   - title: "Dell PowerEdge R740 Spec Sheet"
@@ -47,6 +49,17 @@ Memory options include RDIMM and LRDIMM, with DIMM capacities from 4 GB to 128 G
 The drive configurations support SAS or SATA HDDs and SSDs in hot-plug bays. Dell lists a maximum of 64 TB for the eight-bay 3.5-inch configuration using 8 TB NL-SAS drives.
 
 Internal controller options are PERC S130 software RAID, H330, H730 and H730P. The H830 handles external storage. The R730xd is the storage-dense sibling and has a separate device page.
+
+## R730 vs R730xd: which drive layout?
+
+According to Dell's PowerEdge R730 and R730xd Technical Guide, the R730xd is the storage-dense sibling of the R730 in the same 2U chassis: it raises the front bays from 8 to 12 for 3.5-inch drives, or from 16 to 24 for 2.5-inch drives. Full specs are on the [Dell PowerEdge R730xd](/devices/server/dell/poweredge-r730xd/) page.
+
+| Drive layout | R730 | R730xd |
+| --- | --- | --- |
+| Front 3.5-inch bays | Up to 8 | Up to 12 |
+| Front 2.5-inch bays | Up to 16 | Up to 24 |
+| Rear flex bays | None | 2 optional 2.5-inch bays |
+| Maximum internal storage in Dell's spec sheets | 64 TB | 131.6 TB |
 
 ## What PCIe and network options does it have?
 
