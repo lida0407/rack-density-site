@@ -26,6 +26,8 @@ export interface Slide {
   alt: string;
   primary: Action;
   secondary?: Action;
+  /** Live three.js zoom (hall to exploded server) instead of the still. */
+  zoom?: boolean;
 }
 
 const dc: Slide = {
@@ -49,7 +51,7 @@ const homelab: Slide = {
 };
 
 export const products: Slide[] = [
-  dc,
+  { ...dc, zoom: true, alt: 'Two rows of server racks in a data hall; the camera follows the aisle and one server separates into its parts.' },
   homelab,
   {
     id: 'calculator', product: 'calculator', name: 'Rack Density Calculator', label: 'Calculator', image: 'calculator',

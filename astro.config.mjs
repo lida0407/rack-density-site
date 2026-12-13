@@ -67,6 +67,6 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'always' },
   markdown: { rehypePlugins: [rehypeBaseLinks], shikiConfig: { themes: { dark: 'github-dark-default', light: 'github-light-default' }, defaultColor: 'dark' } },
-  integrations: [mdx(), sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', de: 'de', zh: 'zh-CN' } }, filter: (page) => !/\/(404|impressum)\/?$/.test(page) && (TRIAL_LIVE || !/\/try\/$/.test(page) || /\/homelab\/try\/$/.test(page)) && !Object.entries(LOCALE_LIVE).some(([l, live]) => !live && page.includes(`/${l}/`)) && !page.includes('/dc/preview/'), serialize: (item) => { const d = lastmod(item.url); return d ? { ...item, lastmod: d } : item; } })],
+  integrations: [mdx(), sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', de: 'de', zh: 'zh-CN' } }, filter: (page) => !page.endsWith('/lab/hero-zoom/') && !/\/(404|impressum)\/?$/.test(page) && (TRIAL_LIVE || !/\/try\/$/.test(page) || /\/homelab\/try\/$/.test(page)) && !Object.entries(LOCALE_LIVE).some(([l, live]) => !live && page.includes(`/${l}/`)) && !page.includes('/dc/preview/'), serialize: (item) => { const d = lastmod(item.url); return d ? { ...item, lastmod: d } : item; } })],
   devToolbar: { enabled: false },
 });

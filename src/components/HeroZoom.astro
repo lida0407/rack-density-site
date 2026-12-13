@@ -1,0 +1,127 @@
+---
+import { u } from '../lib/url';
+---
+<figure class="zoom" data-zoom data-model={u('/hero/dc-zoom.glb')}>
+  <div class="viewport">
+    <img src={u('/hero/dc-zoom-still.webp')} width="1500" height="1200"
+      alt="Two rows of server racks with overhead power feeds and cooling units in a data hall." />
+    <canvas aria-hidden="true"></canvas>
+    <div class="labels" aria-hidden="true">
+      <svg viewBox="0 0 750 600" fill="none"></svg>
+    </div>
+  </div>
+  <figcaption>
+    <span>illustrative 3D</span>
+    <span class="sr-only">The camera follows the aisle to a rack. One server slides out and separates into its lid, board, CPUs, GPUs, memory, fans, power supplies and drives.</span>
+    <button hidden type="button" aria-label="Pause animation">
+      <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path class="pause" d="M5 4h3v12H5zM12 4h3v12h-3z" />
+        <path class="play" d="M6 3l11 7-11 7z" />
+      </svg>
+    </button>
+  </figcaption>
+</figure>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-zoom]')) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const canvas = root.querySelector('canvas')!;
+    const button = root.querySelector('button')!;
+    let visible = false, loading = false, paused = false, failed = false;
+    let player: Awaited<ReturnType<typeof import('./hero-zoom/player.js').createPlayer>> | undefined;
+
+    function fallback() {
+      failed = true;
+      player?.stop();
+      root.classList.remove('live');
+      button.hidden = true;
+    }
+    async function sync() {
+      if (failed) return;
+      const active = visible && !document.hidden && !reduce.matches;
+      if (!active || paused) player?.stop();
+      if (reduce.matches) root.classList.remove('live');
+      button.hidden = !player || reduce.matches;
+      if (!active || loading) return;
+      if (!player) {
+        loading = true;
+        try {
+          const context = canvas.getContext('webgl2', { alpha: true, antialias: true });
+          if (!context) return fallback();
+          const { createPlayer } = await import('./hero-zoom/player.js');
+          if (!visible || document.hidden || reduce.matches || failed) return;
+          player = await createPlayer(root, context);
+        } catch {
+          fallback();
+        } finally {
+          loading = false;
+        }
+        return void sync();
+      }
+      root.classList.add('live');
+      if (!paused) player.start();
+    }
+    button.addEventListener('click', () => {
+      paused = !paused;
+      button.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+      button.classList.toggle('paused', paused);
+      sync();
+    });
+    canvas.addEventListener('webglcontextlost', fallback);
+    reduce.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(canvas.parentElement!);
+  }
+</script>
+
+<style>
+  .zoom { margin: 0; position: relative; container-type: inline-size; }
+  .viewport { position: relative; aspect-ratio: 5/4; }
+  img, canvas, .labels, .labels svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  canvas, .labels, .live img { visibility: hidden; }
+  .live canvas, .live .labels { visibility: visible; }
+  /* Feather the edges of the aisle close-up into the page. */
+  canvas {
+    mask-image: linear-gradient(to right, transparent, black 8% 92%, transparent),
+      linear-gradient(transparent, black 8% 92%, transparent);
+    mask-composite: intersect;
+  }
+  .labels { pointer-events: none; opacity: 0; }
+  .labels :global(span) {
+    position: absolute;
+    transform: translateY(-50%);
+    font: 600 clamp(10px, 1.94cqw, 15px)/1 var(--font-mono);
+    color: var(--hz-ink, var(--ink));
+    text-shadow: 0 1px 3px var(--hz-halo, var(--bg-000));
+  }
+  .labels svg { color: var(--hz-line, var(--accent-strong)); filter: drop-shadow(0 1px 1px var(--hz-halo, #000)); }
+  figcaption {
+    position: absolute;
+    bottom: 0;
+    right: 3%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--hz-ink, var(--ink-muted));
+    text-shadow: none;
+    font: 400 clamp(10px, 1.65cqw, 13px)/1.4 var(--font-mono);
+  }
+  button {
+    display: grid;
+    place-items: center;
+    background: transparent;
+    color: var(--hz-ink, var(--ink));
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    cursor: pointer;
+    width: 38px;
+    height: 38px;
+  }
+  button:hover, button:focus-visible { color: var(--accent-strong); border-color: currentColor; }
+  button svg { width: 18px; height: 18px; }
+  button[hidden], button:not(.paused) .play, button.paused .pause { display: none; }
+  @media (max-width: 480px) { figcaption { right: 0; bottom: -10px; } }
+</style>
