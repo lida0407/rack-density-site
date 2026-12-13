@@ -1,5 +1,10 @@
 ---
 // Homelab Twin home. The page lives in src/views/Homelab.astro (shared with /de/homelab/ and /zh/homelab/).
 import Homelab from '../../views/Homelab.astro';
+import { PRODUCT_NAME } from '../../config/brand';
+import Showcase from '../../components/Showcase.astro';
+import { homelabSlides } from '../../data/showcase';
 ---
-<Homelab locale="en" />
+<Homelab locale="en">
+  <Showcase slot="hero" slides={homelabSlides} label={`${PRODUCT_NAME} features`} />
+</Homelab>

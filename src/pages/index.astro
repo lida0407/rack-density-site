@@ -1,5 +1,9 @@
 ---
 // Hub home. The page lives in src/views/Hub.astro (shared with /de/ and /zh/); copy in src/i18n/pages/hub.ts.
 import Hub from '../views/Hub.astro';
+import Showcase from '../components/Showcase.astro';
+import { products } from '../data/showcase';
 ---
-<Hub locale="en" />
+<Hub locale="en">
+  <Showcase slot="hero" slides={products} label="Products" />
+</Hub>

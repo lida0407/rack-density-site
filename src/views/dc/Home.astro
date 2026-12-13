@@ -74,6 +74,7 @@ const html = (s: string) => s; // marker: keys rendered with set:html carry inli
   fallback={fellBack()}
 >
   <div class="dch">
+    <slot name="hero">
     <section class="dch-hero">
       <div class="dch-wrap dch-hero-grid">
       <div class="dch-hero-copy">
@@ -105,6 +106,7 @@ const html = (s: string) => s; // marker: keys rendered with set:html carry inli
       </div>
       </div>
     </section>
+    </slot>
 
     <section class="dch-band">
       <div class="dch-wrap dch-proof">

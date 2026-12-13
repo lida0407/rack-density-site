@@ -1,0 +1,327 @@
+---
+import type { Slide } from '../data/showcase';
+import { u } from '../lib/url';
+
+interface Props {
+  slides: Slide[];
+  label: string;
+}
+
+const { slides, label } = Astro.props;
+const items = slides.map((slide, index) => {
+  const src = u(`/hero/${slide.image}-1x.webp`);
+  return {
+    ...slide,
+    edition: slide.product === 'dc' ? 'dc' : 'homelab',
+    number: String(index + 1).padStart(2, '0'),
+    thumb: u(`/hero/${slide.image}-thumb.webp`),
+    src,
+    srcset: `${src} 1x, ${u(`/hero/${slide.image}-2x.webp`)} 2x`,
+  };
+});
+const count = String(items.length).padStart(2, '0');
+const first = items[0];
+---
+<link rel="preload" as="image" type="image/webp" href={first.src} imagesrcset={first.srcset} fetchpriority="high" />
+<section class="showcase" data-product={first.product} data-edition={first.edition} aria-roledescription="carousel" aria-label={label}>
+  <div class="frame">
+    <div class="stage">
+      <div class="title">
+        <p class="kicker">
+          <span class="bars" aria-hidden="true"></span>
+          {items.map((p, i) => <span data-item={i} hidden={i !== 0}>{p.name} — {p.number} / {count}</span>)}
+        </p>
+        <h1>
+          {items.map((p, i) => (
+            <span data-item={i} hidden={i !== 0}>{p.headline[0]}{" "}<br />{p.headline[1]}</span>
+          ))}
+        </h1>
+      </div>
+      <div class="art">
+        {items.map((p, i) => (
+          <div class="shot-wrap" data-item={i} hidden={i !== 0}>
+            <img class="hardware" src={i === 0 ? p.src : p.thumb}
+              srcset={i === 0 ? p.srcset : undefined} data-srcset={i === 0 ? undefined : p.srcset}
+              fetchpriority={i === 0 ? 'high' : undefined} width="750" height="600" alt={p.alt} />
+            <div class="seal" aria-hidden="true">
+              <div><b class:list={{ compact: p.badge[0].length > 2 }}>{p.badge[0]}</b>{p.badge[1]}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="details">
+        {items.map((p, i) => (
+          <div data-item={i} hidden={i !== 0}>
+            <p>{p.copy}</p>
+            <div class="actions">
+              <a class="open" href={p.primary.href} download={p.primary.download}>{p.primary.label}<span aria-hidden="true">↗</span></a>
+              {p.secondary && <a class="secondary" href={p.secondary.href} download={p.secondary.download}>{p.secondary.label}</a>}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="switcher" role="group" aria-label="Select a slide">
+      {items.map((p, i) => (
+        <button type="button" class="pick" data-id={p.id} data-product={p.product} data-slide-edition={p.edition} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={p.name}>
+          <span class="thumb"><img src={p.thumb} width="160" height="128" alt="" /></span>
+          <span class="label">{p.label ?? p.name}</span>
+        </button>
+      ))}
+      <div class="steps">
+        <span class="position" aria-live="polite" aria-atomic="true">
+          <span class="sr-only">{first.name} </span><b>{first.number}</b> / {count}
+        </span>
+        <button type="button" class="back" aria-label="Previous slide">←</button>
+        <button type="button" class="forward" aria-label="Next slide">→</button>
+      </div>
+    </div>
+    <noscript><style is:inline>.showcase .switcher { display: none; }</style></noscript>
+  </div>
+</section>
+
+<script>
+  for (const show of document.querySelectorAll<HTMLElement>('.showcase')) {
+    const picks = [...show.querySelectorAll<HTMLButtonElement>('.pick')];
+    const items = show.querySelectorAll<HTMLElement>('[data-item]');
+    const position = show.querySelector('.position')!;
+    let current = 0;
+    function select(index: number) {
+      current = (index + picks.length) % picks.length;
+      const pick = picks[current];
+      show.dataset.product = pick.dataset.product;
+      show.dataset.edition = pick.dataset.slideEdition;
+      for (const item of items) {
+        item.hidden = Number(item.dataset.item) !== current;
+        if (item.hidden) continue;
+        const image = item.querySelector<HTMLImageElement>('img[data-srcset]');
+        if (image) {
+          image.srcset = image.dataset.srcset!;
+          delete image.dataset.srcset;
+        }
+      }
+      picks.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
+      position.querySelector('.sr-only')!.textContent = pick.getAttribute('aria-label') + ' ';
+      position.querySelector('b')!.textContent = String(current + 1).padStart(2, '0');
+    }
+    picks.forEach((button, i) => button.addEventListener('click', () => select(i)));
+    show.querySelector('.back')!.addEventListener('click', () => select(current - 1));
+    show.querySelector('.forward')!.addEventListener('click', () => select(current + 1));
+    show.querySelector('.switcher')!.addEventListener('keydown', (event) => {
+      if (!(event instanceof KeyboardEvent) || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'ArrowLeft') select(current - 1);
+      else if (event.key === 'ArrowRight') select(current + 1);
+      else if (event.key === 'Home') select(0);
+      else if (event.key === 'End') select(picks.length - 1);
+      else return;
+      event.preventDefault();
+      if (picks.includes(event.target as HTMLButtonElement)) picks[current].focus({ preventScroll: true });
+    });
+
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const art = show.querySelector<HTMLElement>('.art')!;
+    show.addEventListener('pointermove', (event) => {
+      if (still.matches || event.pointerType !== 'mouse') return;
+      const rect = show.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      art.style.setProperty('--shift', `translate(${x * 18}px, ${y * 14}px)`);
+    });
+    show.addEventListener('pointerleave', () => art.style.removeProperty('--shift'));
+  }
+</script>
+
+<style>
+  /* Keep the dark edition inks on saturated stock in both site themes. */
+  .showcase {
+    --stock: var(--accent);
+    --paper: var(--ink);
+    --press: var(--on-accent);
+    --wash: 0%;
+    background: radial-gradient(ellipse at 77% 40%, color-mix(in srgb, var(--stock), var(--paper) 22%), transparent 58%),
+      color-mix(in srgb, var(--stock), var(--paper) var(--wash));
+    color: var(--press);
+    font-size: 17px;
+    line-height: 1.6;
+    overflow: clip;
+  }
+  .showcase[data-product="homelab"] { --stock: var(--accent-strong); }
+  .showcase[data-product="calculator"] { --stock: var(--warn); }
+  :global(html[data-theme="light"]) .showcase { --wash: 12%; }
+  .frame { width: min(91%, 1260px); margin-inline: auto; }
+  .stage {
+    display: grid;
+    grid-template-columns: 45% 55%;
+    grid-template-rows: 1fr 1fr;
+    padding-block: clamp(24px, 3.25vw, 56px);
+    min-height: clamp(530px, 75svh, 800px);
+    align-content: center;
+  }
+  .title { align-self: end; position: relative; z-index: 1; }
+  .kicker, .position {
+    font: 600 clamp(12px, 1vw, 15px)/1.3 var(--font-mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .kicker { display: flex; align-items: center; gap: 12px; margin-bottom: clamp(20px, 2vw, 32px); }
+  .bars {
+    width: 23px;
+    height: 1.12em;
+    background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 7px);
+    transform: skewX(-17deg);
+  }
+  h1 {
+    color: inherit;
+    font-size: min(8.65vw, 120px);
+    line-height: .855;
+    font-weight: 920;
+    text-transform: uppercase;
+    letter-spacing: -.071em;
+    margin: 0 0 0 -.046em;
+    white-space: nowrap;
+    transform: scaleX(.79);
+    transform-origin: left center;
+  }
+  .details { align-self: start; z-index: 1; padding-top: clamp(22px, 2.2vw, 36px); }
+  .details p {
+    max-width: min(95%, 42ch);
+    margin-bottom: 1.4em;
+    font-weight: 510;
+    line-height: 1.43;
+    letter-spacing: -.023em;
+    font-size: clamp(16px, 1.37vw, 20px);
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .actions a, button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font: inherit;
+    color: inherit;
+    border: 1.5px solid var(--press);
+    background: none;
+    cursor: pointer;
+    border-radius: var(--radius-pill);
+    padding: 0;
+  }
+  .actions a {
+    padding: 0 clamp(20px, 2vw, 32px);
+    gap: .8em;
+    min-height: clamp(48px, 4vw, 58px);
+    font-size: clamp(15px, 1.18vw, 18px);
+    font-weight: 680;
+    letter-spacing: -.024em;
+    text-decoration: none;
+  }
+  .open span { font-size: 1.42em; line-height: 1; }
+  .actions .open, .secondary:hover, .steps button:hover { color: var(--paper); background: var(--press); }
+  .actions .open:hover { color: var(--press); background: var(--paper); border-color: var(--paper); }
+  .showcase :focus-visible { outline: 3px solid var(--press); outline-offset: 4px; }
+
+  .art { grid-column: 2; grid-row: 1 / 3; align-self: center; pointer-events: none; }
+  .shot-wrap { position: relative; width: 109%; margin-left: -5%; }
+  .hardware { width: 100%; }
+  .seal {
+    position: absolute;
+    bottom: 10%;
+    right: 7%;
+    width: 16%;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    font-size: min(1.05vw, 15px);
+    filter: drop-shadow(2px 4px 0 var(--press));
+    transform: rotate(12deg);
+  }
+  .seal::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--paper);
+    mask: radial-gradient(circle, black 62%, transparent 63%),
+      repeating-conic-gradient(black 0deg 7deg, transparent 7deg 12deg);
+    border-radius: 50%;
+  }
+  .seal div {
+    position: relative;
+    width: 84%;
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid;
+    border-radius: 50%;
+    font: 600 1em/1.35 var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: .045em;
+  }
+  .showcase b { color: inherit; }
+  .seal b { font: 900 2.67em/.99 'Inter Variable', var(--font-sans); letter-spacing: -.07em; }
+  .seal b.compact { font-size: 1.83em; }
+
+  .switcher, .steps { display: flex; align-items: center; }
+  .switcher {
+    gap: clamp(16px, 3.15vw, 52px);
+    border-top: 1px solid color-mix(in srgb, var(--press) 45%, transparent);
+    padding: clamp(20px, 2.35vw, 36px) 0;
+  }
+  .pick {
+    gap: 13px;
+    border: 0;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: clamp(14px, 1.14vw, 17px);
+    letter-spacing: -.03em;
+  }
+  .thumb {
+    display: block;
+    width: clamp(68px, 6.4vw, 94px);
+    padding: 4px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--paper) 23%, transparent);
+  }
+  .pick:hover .thumb { background: color-mix(in srgb, var(--paper) 46%, transparent); }
+  .pick[aria-pressed="true"] .thumb { border-color: var(--press); background: var(--paper); box-shadow: 2px 3px var(--press); }
+  .steps { margin-left: auto; gap: 10px; }
+  .position { margin-right: 14px; white-space: nowrap; }
+  .steps button { width: clamp(44px, 4vw, 58px); aspect-ratio: 1; font-size: 1.6rem; line-height: 1; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hardware { transform: var(--shift, translate(0, 0)); transition: transform .42s ease-out; }
+    .shot-wrap { animation: lift .38s ease-out; }
+    @keyframes lift { from { transform: translateY(10px); } }
+    .steps button, .thumb, .actions a { transition: background-color .16s, color .16s; }
+  }
+  @media (max-width: 965px) {
+    .pick { gap: 8px; }
+    .switcher { gap: 16px; }
+    .position { margin-right: 2px; }
+    .actions a { padding-inline: 16px; }
+  }
+  @media (max-width: 830px) {
+    .stage { display: flex; flex-direction: column; min-height: 0; padding-block: 32px; }
+    .frame { width: min(90%, 570px); }
+    .title { align-self: stretch; }
+    .kicker { margin-bottom: 16px; font-size: clamp(10px, 2.94vw, 13px); }
+    h1 { font-size: min(18.25vw, 116px); }
+    .art { width: 100%; margin-top: 8px; }
+    .shot-wrap { width: 106%; margin-left: -3%; }
+    .seal { font-size: min(1.94vw, 12px); right: 6%; bottom: 9%; width: 17%; }
+    .seal div { border-width: 1px; }
+    .details { padding-top: 5px; width: 100%; }
+    .details p { max-width: 100%; margin-bottom: 18px; }
+    .switcher { gap: 10px; padding-block: 20px; }
+    .label { display: none; }
+    .thumb { width: clamp(52px, 16.4vw, 78px); padding: 2px; }
+    .position { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    .steps { gap: 6px; }
+  }
+  @media (max-width: 380px) {
+    .actions { gap: 8px; }
+    .actions a { font-size: 14px; padding-inline: 12px; gap: 6px; }
+    .switcher { gap: 7px; }
+  }
+</style>

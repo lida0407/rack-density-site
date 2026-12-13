@@ -1,6 +1,6 @@
 # RACKDENSITY offline hero renderer
 
-The C++20 program builds three scenes from dimensions in `scenes.h` and traces them on the CPU. The only website assets are the nine finished transparent WebPs in `public/hero/`. Astro never builds or runs the renderer.
+The C++20 program builds seven scenes from dimensions in `scenes.h` and traces them on the CPU. The only website assets are the 21 finished transparent WebPs in `public/hero/`. Astro never builds or runs the renderer.
 
 ## Rebuild
 
@@ -9,12 +9,12 @@ Run from the repository root with Clang and the WebP command-line encoder on PAT
 ```sh
 cd tools/hero-render
 ./build.sh
-./export.sh dc
-./export.sh homelab
+./export.sh dc dc-row dc-services
+./export.sh homelab homelab-patch homelab-tower
 ./export.sh calculator
 ```
 
-`./build.sh` uses `clang++ -O3 -std=c++20 -pthread`. Running `./export.sh` without arguments rebuilds all nine images sequentially after compilation. The export script renders a 1500 × 1200 RGBA8 PNG at 225 samples per pixel for each scene. It feeds that same master to `cwebp -q 85 -alpha_q 90` at three sizes. Downsampling the master keeps the thumbnails aligned with the large views. The executable, build directory, logs and intermediate PNGs are ignored locally.
+`./build.sh` uses `clang++ -O3 -std=c++20 -pthread`. Running `./export.sh` without arguments rebuilds all 21 images sequentially after compilation. The export script renders a 1500 × 1200 RGBA8 PNG at 225 samples per pixel for each scene. It feeds that same master to `cwebp -q 85 -alpha_q 90` at three sizes. Downsampling the master keeps the thumbnails aligned with the large views. The executable, build directory, logs and intermediate PNGs are ignored locally.
 
 ## Art direction
 
@@ -48,12 +48,16 @@ The offsets are composed for the hero view. Inspect framing and intersections wh
 
 ## Export measurements
 
-Measured on a MacBook Air with Apple M5, 10 worker threads and Apple Clang 21. Times include geometry acceleration, tracing, filtering and PNG output. Encoding is separate. CPU load and temperature affect elapsed time.
+Measured with 10 worker threads and Apple Clang 21. Times include geometry acceleration, tracing, filtering and PNG output. Encoding is separate. CPU load and temperature affect elapsed time.
 
 | Scene | Solids | Seconds | 750 × 600 bytes | 1500 × 1200 bytes | 160 × 128 bytes |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | dc | 2,519 | 42.6 | 74,634 | 217,274 | 8,248 |
 | homelab | 925 | 52.7 | 61,602 | 162,962 | 7,362 |
 | calculator | 1,616 | 41.6 | 59,796 | 176,098 | 5,548 |
+| dc-row | 888 | 14.4 | 69,664 | 203,314 | 6,184 |
+| dc-services | 582 | 19.7 | 53,644 | 155,668 | 5,988 |
+| homelab-patch | 1,064 | 16.3 | 55,064 | 159,274 | 5,646 |
+| homelab-tower | 778 | 13.8 | 36,700 | 102,788 | 4,482 |
 
-The page preloads the DC image at the selected pixel density. The other two scenes use their thumbnails until selected. At 2×, the initial hero and all three thumbnails total 238,432 bytes. After changing assets, check the byte counts printed by the export script and run `npm run build` from the repository root.
+Each showcase preloads its first image at the selected pixel density. The other two scenes use their thumbnails until selected. At 2×, the initial image and all three thumbnails total 238,432 bytes on the homepage, 237,694 on DC Sim and 180,452 on Homelab Twin. After changing assets, check the byte counts printed by the export script and run `npm run build` from the repository root.

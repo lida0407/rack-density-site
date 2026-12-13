@@ -1,4 +1,9 @@
 ---
 import Home from "../../views/dc/Home.astro";
+import { DC_PRODUCT_NAME } from "../../config/brand";
+import Showcase from "../../components/Showcase.astro";
+import { dcSlides } from "../../data/showcase";
 ---
-<Home locale="en" />
+<Home locale="en">
+  <Showcase slot="hero" slides={dcSlides} label={`${DC_PRODUCT_NAME} features`} />
+</Home>

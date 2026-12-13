@@ -41,6 +41,7 @@ const calcSrc = { en: [calcEnDark, calcEnLight], de: [calcDeDark, calcDeLight], 
 const calcShots = await Promise.all(calcSrc.map((src) => getImage({ src, format: 'webp', quality: 80 })));
 ---
 <Base title={c.title} description={c.description} path="/" ogImage="/og/hub.png" section="hub" locale={locale} fallback={fellBack}>
+  <slot name="hero">
   <section class="hm-hero">
     <div class="container">
       <h1><span class="sr-only">{BRAND}: </span><span class="hm-h1a">{h1a}</span>{gap}{h1b && <span class="hm-h1b">{h1b}</span>}</h1>
@@ -56,6 +57,7 @@ const calcShots = await Promise.all(calcSrc.map((src) => getImage({ src, format:
       </div>
     </div>
   </section>
+  </slot>
 
   <section class="hm-dc" id="dc-sim">
     <div class="container">

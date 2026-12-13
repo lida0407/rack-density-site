@@ -86,13 +86,17 @@ void render(Studio& studio,int width,int grid,const char* file) {
 
 int main(int argc,char** argv) try {
     if(argc<3 || argc>10) throw std::invalid_argument(
-        "render dc|homelab|calculator out.png [width [sampleGrid [explode [yawDegrees [pitchDegrees [exposure [roughness]]]]]]]");
+        "render dc|homelab|calculator|dc-row|dc-services|homelab-patch|homelab-tower out.png [width [sampleGrid [explode [yawDegrees [pitchDegrees [exposure [roughness]]]]]]]");
     Studio studio;
     Hardware parts{studio,argc>5 ? std::stof(argv[5]) : 1.f};
     std::string scene=argv[1];
     if(scene=="dc") parts.dc();
     else if(scene=="homelab") parts.homelab();
     else if(scene=="calculator") parts.calculator();
+    else if(scene=="dc-row") parts.row();
+    else if(scene=="dc-services") parts.services();
+    else if(scene=="homelab-patch") parts.patch();
+    else if(scene=="homelab-tower") parts.tower();
     else throw std::invalid_argument("Unknown scene");
     if(argc>6) studio.yaw=std::stof(argv[6])*pi/180;
     if(argc>7) studio.pitch=std::stof(argv[7])*pi/180;

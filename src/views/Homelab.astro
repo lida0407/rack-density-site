@@ -44,6 +44,7 @@ const heroImg = { widths: [480, 800, 1280], sizes: '(min-width: 1000px) 640px, 1
 <Base title={c.title} description={c.description}
   path="/homelab" ogImage="/homelab/og/home.png" schema={[app, videoLd(heroVideo, page)]} section="homelab" locale={locale} fallback={fellBack}>
 
+  <slot name="hero">
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -61,6 +62,7 @@ const heroImg = { widths: [480, 800, 1280], sizes: '(min-width: 1000px) 640px, 1
       </HeroStage>
     </div>
   </section>
+  </slot>
 
   <section class="proof">
     <div class="wrap tiles tiles-3">
