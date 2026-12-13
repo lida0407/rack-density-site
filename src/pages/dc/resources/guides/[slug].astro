@@ -6,6 +6,7 @@ import Shot from "../../../../components/dc/Shot.astro";
 import TemplateCTA from "../../../../components/dc/TemplateCTA.astro";
 import RackPowerCalc from "../../../../components/dc/RackPowerCalc.astro";
 import PueCalc from "../../../../components/dc/PueCalc.astro";
+import CapacityCalc from "../../../../components/dc/CapacityCalc.astro";
 import TokensCalc from "../../../../components/dc/TokensCalc.astro";
 import DcimCostCalc from "../../../../components/dc/DcimCostCalc.astro";
 import Clip from "../../../../components/dc/Clip.astro";
@@ -28,13 +29,18 @@ const tr = withTry(`guide/${guide.id}`, guide.data, guide.rendered?.html ?? "");
 const d = { ...guide.data, directAnswer: tr.directAnswer, faq: tr.faq };
 const { Content } = await render(guide);
 const path = `resources/guides/${guide.id}/`;
-const isPue = d.calculator === "pue";
+// Guides that embed a full-width calculator which also has its own page.
+const TOOLS = {
+  pue: { name: "PUE calculator", about: "Calculate PUE, DCiE and estimated annual savings.", page: "resources/calculators/pue/" },
+  "capacity-planning": { name: "Data center capacity planning calculator", about: "Months of runway for rack space, power and cooling, and which runs out first.", page: "resources/calculators/capacity-planning/" },
+} as const;
+const tool = d.calculator && d.calculator in TOOLS ? TOOLS[d.calculator as keyof typeof TOOLS] : null;
 // A guide's own social card, when one was made (public/dc/og/<slug>.png).
 const ogImage = existsSync(`public/dc/og/${guide.id}.png`) ? `/dc/og/${guide.id}.png` : undefined;
 const jsonLd = [
   { ...articleLd(d.h1, d.description, path), ...(d.updated ? { dateModified: d.updated } : {}) },
   ...howToLd(d.h1, d.description, d.steps, d.totalTime),
-  ...(isPue ? [webAppLd("PUE calculator", "Calculate PUE, DCiE and estimated annual savings.", "resources/calculators/pue/")] : []),
+  ...(tool ? [webAppLd(tool.name, tool.about, tool.page)] : []),
   ...(d.dataset ? [datasetLd(d.dataset.name, d.dataset.description, path, d.dataset.variables)] : []),
   ...faqLd(d.faq),
 ];
@@ -49,16 +55,17 @@ const jsonLd = [
 >
   <article class="container page guide">
     <div class="guide-head">
-      {isPue && <span class="eyebrow">Free tool · runs in your browser, no data leaves it</span>}
+      {tool && <span class="eyebrow">Free tool · runs in your browser, no data leaves it</span>}
       <h1>{d.h1}</h1>
       <span class="guide-meta">Guide{d.calculator ? " + calculator" : ""}{d.dataset ? " + data" : ""} · {d.faq.length} questions answered{d.updated ? ` · updated ${d.updated}` : ""}</span>
     </div>
     {d.calculator ? (
-      <div class:list={["guide-top", { "guide-wide": isPue }]}>
+      <div class:list={["guide-top", { "guide-wide": tool }]}>
         <p class="direct-answer">{d.directAnswer}</p>
         <div class="guide-calc">
           {d.calculator === "rack-power" && <RackPowerCalc />}
-          {isPue && <PueCalc />}
+          {d.calculator === "pue" && <PueCalc />}
+          {d.calculator === "capacity-planning" && <CapacityCalc />}
           {d.calculator === "tokens-per-kwh" && <TokensCalc />}
           {d.calculator === "dcim-cost" && <DcimCostCalc />}
         </div>
@@ -79,9 +86,11 @@ const jsonLd = [
         <div class:list={["grid", { "grid-2": d.clips.length > 1 }]}>{d.clips.map((c) => <Clip name={c.name} title={c.title} caption={c.caption} />)}</div>
       </section>
     )}
-    {isPue ? (
+    {tool ? (
       <aside class="prose">
-        <p>For a rack-level check, use <a href={u("product/facility/")}>DC Sim’s Power layer</a> to see load per rack, PDU and UPS in 3D. <a href={tryHref("en")}>Try DC Sim</a> and fail a feed to see what goes dark.</p>
+        {d.calculator === "pue"
+          ? <p>For a rack-level check, use <a href={u("product/facility/")}>DC Sim’s Power layer</a> to see load per rack, PDU and UPS in 3D. <a href={tryHref("en")}>Try DC Sim</a> and fail a feed to see what goes dark.</p>
+          : <p>In <a href={u("product/design/")}>DC Sim’s design mode</a> every rack you place is checked for U, weight, breaker and cooling, with an N−1 audit. <a href={tryHref("en")}>Try DC Sim</a> with your own spreadsheet.</p>}
       </aside>
     ) : <aside class="guide-seeit">
       <Image class="only-dark" src={seeIt} alt="A data hall in DC Sim with the lights off: racks glow green from their LEDs." widths={[480, 960]} sizes="(max-width: 900px) 100vw, 560px" format="webp" quality={72} loading="lazy" />
@@ -94,7 +103,7 @@ const jsonLd = [
       </div>
     </aside>}
     <Faq items={d.faq} />
-    {!isPue && <TemplateCTA />}
+    <TemplateCTA />
     {d.related.length > 0 && (
       <nav class="section guide-related" aria-label="Related">
         <span class="eyebrow">Related</span>
