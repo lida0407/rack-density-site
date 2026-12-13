@@ -4,27 +4,36 @@ import RackPowerCalc from "../../../../components/dc/RackPowerCalc.astro";
 import Faq from "../../../../components/dc/Faq.astro";
 import TemplateCTA from "../../../../components/dc/TemplateCTA.astro";
 import { faqLd, webAppLd } from "../../../../lib/dc/schema";
+import { tryHref } from "../../../../lib/dc/try";
 import { u } from "../../../../lib/dc/url";
 const faq = [
+  { q: "How do I calculate data center power?", a: "Sum the watts drawn by all devices at the same time and divide by 1,000 for IT kW. For estimated facility kW, add cooling, power losses, lighting and other loads for that same interval." },
   { q: "Why does the surviving PDU carry the whole rack?", a: "When each device can operate on either feed independently, the surviving feed carries the full load after a failure. Verify the PDU, breaker and upstream power path for each feed." },
   { q: "Why 80 %?", a: "This calculator budgets 80 % of rated current for continuous load. Check the actual breaker, PDU and local requirements. At 230 V and 32 A, 80 % is 25.6 A. At a power factor of 0.95 that is about 5.59 kW." },
   { q: "Which watts should I enter?", a: "For capacity planning, use measurements that capture coincident peak load or suitable design estimates for the installed equipment." },
 ];
 ---
 <Base
-  title="Rack power calculator: A/B feeds and the 80 % rule — DC Sim"
-  description="Add up a rack's load, then check whether either PDU can carry the whole rack when one feed fails, against the 80 % breaker rule. Runs in your browser."
+  title="Data center power calculator for A/B feeds and the 80 % rule"
+  description="Data center power calculator for one rack. Add device watts, then check each PDU against the 80 % current budget in normal operation and after a feed fails."
   path="resources/calculators/rack-power/"
-  crumbs={[{ name: "Resources", path: "resources/" }, { name: "Calculators", path: "resources/calculators/" }, { name: "Rack power", path: "resources/calculators/rack-power/" }]}
-  jsonLd={[webAppLd("Rack power calculator", "Load per PDU in normal operation and when one feed fails, checked against the 80 % rule.", "resources/calculators/rack-power/"), ...faqLd(faq)]}
+  crumbs={[{ name: "Resources", path: "resources/" }, { name: "Calculators", path: "resources/calculators/" }, { name: "Data center power", path: "resources/calculators/rack-power/" }]}
+  jsonLd={[webAppLd("Data center power calculator", "Load per PDU in normal operation and when one feed fails, checked against the 80 % rule.", "resources/calculators/rack-power/"), ...faqLd(faq)]}
 >
   <article class="container page">
     <header class="page-head">
-      <h1>Rack power calculator</h1>
-      <p class="direct-answer">Enter the devices in one rack, the voltage, the breaker size and whether the rack is dual-fed. The calculator gives the rack load, the load on each PDU in normal operation, and the load on the surviving PDU when one feed fails, checked against the 80 % rule.</p>
+      <span class="eyebrow">Free tool · runs in your browser, no data leaves it</span>
+      <h1>Data center power calculator</h1>
+      <p class="direct-answer">Data center power calculator results start with one rack. Multiply each device’s watts by its quantity, add the results and divide by 1,000 for rack kW. Enter voltage, breaker size, power factor and feeds to check each PDU against the 80 % rule in normal operation and after an A/B feed failure. The calculator stores nothing.</p>
     </header>
     <RackPowerCalc />
-    <p>For the method behind it, read <a href={u("resources/guides/rack-power-capacity-planning/")}>rack power capacity planning with a spreadsheet and the 80 % rule</a>. In DC Sim the same check runs for every rack, PDU, panel and UPS at once when you import the Power sheet, and Fail shows the result in 3D.</p>
+    <section class="prose">
+      <h2>How it is calculated</h2>
+      <p>For each single-phase feed, the calculator budgets volts × rated amps × 0.8 × power factor ÷ 1,000 in kW. The 80 % budget is a planning assumption. See the <a href="https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL3.pdf#page=70">US Department of Energy electrical handbook</a> for the relationship between real power, apparent power and power factor.</p>
+      <p>For example, 12 servers at 450 W each draw 5.4 kW. Two identical feeds sharing equally carry 2.7 kW each. If either fails and every server stays on, the surviving feed carries 5.4 kW. At 230 V, 32 A and a power factor of 0.95, its 80 % budget is about 5.59 kW.</p>
+      <p>Read <a href={u("resources/guides/rack-power-capacity-planning/")}>rack power capacity planning with a spreadsheet and the 80 % rule</a>. For estimated facility energy including cooling and power losses, use the <a href={u("resources/calculators/pue/")}>PUE calculator</a>.</p>
+    </section>
+    <p>Import the Power sheet into <a href={u("product/facility/")}>DC Sim’s Power layer</a> to check every rack, PDU, panel and UPS at once. <a href={tryHref("en")}>Try DC Sim</a> and fail a feed in 3D.</p>
     <Faq items={faq} />
     <TemplateCTA compact />
   </article>

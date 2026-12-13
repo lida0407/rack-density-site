@@ -1,21 +1,39 @@
 ---
 import Base from "../../../../layouts/dc/Base.astro";
 import { u } from "../../../../lib/dc/url";
+
+const tools = [
+  { path: "rack-power", name: "Data center power", detail: "Check each PDU against the 80 % current budget with both feeds running and after one fails." },
+  { path: "capacity-planning", name: "Capacity planning", detail: "Estimate how much room you have for more IT equipment before you reach a capacity limit." },
+  { path: "pue", name: "PUE", detail: "Split facility energy into IT and overhead. Estimate annual savings at a target PUE." },
+  { path: "tokens-per-kwh", name: "Tokens per kWh", detail: "Use tokens per second, server watts and facility overhead to estimate energy cost per million tokens." },
+];
 ---
 <Base
-  title="Calculators: rack power and tokens per kWh — DC Sim"
-  description="Free browser calculators: rack power per feed with the 80 % breaker rule and A/B failover, and tokens per kWh with energy cost per million tokens."
+  title="Data center calculators for power, capacity, PUE and tokens per kWh"
+  description="Four free data center calculators for rack power and A/B failover, capacity planning, PUE and tokens per kWh. All run in your browser and store nothing."
   path="resources/calculators/"
   crumbs={[{ name: "Resources", path: "resources/" }, { name: "Calculators", path: "resources/calculators/" }]}
 >
   <article class="container page">
     <header class="page-head">
-      <h1>Calculators</h1>
-      <p class="direct-answer">Two calculators that run in your browser and store nothing. The rack power calculator checks whether either PDU can carry the whole rack when a feed fails. The tokens per kWh calculator turns tokens per second and watts into tokens per kWh and energy cost per million tokens.</p>
+      <h1>Data center calculators</h1>
+      <p class="direct-answer">Check rack power after a feed failure, plan capacity for new equipment, calculate PUE or estimate tokens per kWh. All four calculators run in your browser and store nothing.</p>
     </header>
-    <div class="grid grid-2" style="margin-top:20px">
-      <a class="card" href={u("resources/calculators/rack-power/")}><h2 style="margin:0 0 8px;font-size:21px">Rack power</h2><p class="muted">Devices per rack, voltage, breaker size and feeds → load per PDU in normal and failover, against the 80 % rule.</p></a>
-      <a class="card" href={u("resources/calculators/tokens-per-kwh/")}><h2 style="margin:0 0 8px;font-size:21px">Tokens per kWh</h2><p class="muted">Tokens per second, server watts, facility overhead and tariff → tokens per kWh and cost per 1M tokens.</p></a>
+    <div class="grid grid-2 tools">
+      {tools.map(tool => (
+        <a class="card" href={u(`resources/calculators/${tool.path}/`)}>
+          <h2>{tool.name}</h2>
+          <p class="muted">{tool.detail}</p>
+        </a>
+      ))}
     </div>
   </article>
 </Base>
+<style>
+  .tools { margin-top: 20px; }
+  .tools h2 { margin: 0 0 8px; font-size: 21px; }
+  @media (min-width: 760px) {
+    .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
