@@ -1,0 +1,310 @@
+---
+import { MAX_DRIVES, RAID_LEVELS } from '../../lib/calc/raid';
+---
+<div class="calc raid" data-calc="raid">
+  <div class="setup">
+    <div class="calc-grid">
+      <label class="field full">RAID level
+        <select data-level>
+          {Object.entries(RAID_LEVELS).map(([id, spec]) => <option value={id} selected={id === 'raid6'}>{spec.label}</option>)}
+        </select>
+      </label>
+      <label class="field">Total drives
+        <input data-count type="number" inputmode="numeric" min="2" max={MAX_DRIVES} step="1" value="8" />
+      </label>
+      <label class="field">Hot spares
+        <input data-spares type="number" inputmode="numeric" min="0" step="1" value="0" />
+      </label>
+      <div class="hint full">Include spares in the total drive count.</div>
+      <label class="field" data-single>Drive size
+        <input data-size type="number" inputmode="decimal" min="0" step="any" value="8" />
+      </label>
+      <label class="field">Size unit
+        <select data-unit><option>TB</option><option>GB</option></select>
+      </label>
+      <label class="toggle cs-row"><input data-mixed type="checkbox" />Mixed sizes</label>
+      <label class="field full" data-list hidden>Drive sizes in bay order
+        <textarea data-sizes class="cs-input" rows="2" spellcheck="false" maxlength="4096"></textarea>
+        <span class="hint">Use commas and list spares last. For example, 4, 4, 6, 8.</span>
+      </label>
+      <label class="field full" data-rate-field>Rebuild rate (MB/s)
+        <input data-rate type="number" inputmode="decimal" min="0" step="any" value="150" />
+        <span class="hint">Assumption for one drive. Rebuilds can take longer under load.</span>
+      </label>
+    </div>
+    <p class="error small" role="alert" data-error></p>
+  </div>
+  <div class="console" data-panel hidden>
+    <div class="cs-row mast">
+      <h2 class="cs-label">Drive bay</h2>
+      <button class="cs-btn cs-btn--secondary" type="button" data-reset>Reset drives</button>
+    </div>
+    <div class="readout" aria-live="polite" aria-atomic="true">
+      <strong class="cs-readout" data-status></strong>
+      <span data-detail></span>
+    </div>
+    <p class="small muted">Click a drive or press Enter to pull it. All pulls happen before a rebuild finishes.</p>
+    <div class="slots" role="group" aria-label="Drive bay simulation" data-bays></div>
+    <template>
+      <button type="button" class="sled">
+        <span class="tag"><b data-id></b><span data-cap></span></span>
+        <svg viewBox="0 0 120 26" aria-hidden="true" focusable="false">
+          <path class="vents" d="M1 4h85 M1 9h85 M1 14h85 M1 19h85 M1 24h85" />
+          <g transform="translate(1 2)">
+            <rect class="data" height="22" />
+            <rect class="parity" height="22" />
+            <rect class="mirror" height="22" />
+            <rect class="idle" height="22" />
+            <rect class="waste" height="22" />
+          </g>
+          <path class="grille" d="M1 7h85 M1 13h85 M1 19h85" />
+          <rect x="94" y="1" width="25" height="24" rx="3" class="latch" />
+          <circle class="led" cx="106.5" cy="9" r="3.5" />
+          <path class="groove" d="M100 17h13 M100 20h13" />
+        </svg>
+        <span data-role></span>
+      </button>
+    </template>
+    <div class="cs-legend__keys" aria-hidden="true">
+      <span><i class="data"></i>Data</span>
+      <span data-key="parity"><i class="parity"></i>Parity</span>
+      <span data-key="mirror"><i class="mirror"></i>Mirror</span>
+      <span data-key="idle"><i class="idle"></i>Spare</span>
+      <span data-key="waste"><i class="waste"></i>Wasted</span>
+    </div>
+    <div class="bar-label cs-row">
+      <span class="cs-label">Usable now</span><strong class="cs-readout" data-now></strong>
+    </div>
+    <div class="cs-bar__track" aria-hidden="true"><div class="cs-bar__fill"></div></div>
+    <p class="hint" data-plan></p>
+  </div>
+  <div class="summary" aria-live="polite">
+    <div class="results" hidden>
+      <div class="result big"><div class="k" data-usable-label>Usable capacity</div><div class="v" data-o="tb"></div><div class="cs-readout" data-o="tib"></div></div>
+      <div class="result"><div class="k">Raw capacity</div><div class="v" data-o="raw"></div><div class="k">Storage efficiency</div><div class="v" data-o="eff"></div></div>
+      <div class="result"><div class="k">Drive failures tolerated</div><div class="v" data-o="tolerance"></div></div>
+      <div class="result"><div class="k">Estimated rebuild per drive</div><div class="v" data-o="time"></div></div>
+      <div class="result full" data-waste hidden><div class="k">Wasted space on larger drives</div><div class="v" data-o="waste"></div></div>
+    </div>
+  </div>
+  <noscript>Enable JavaScript to calculate capacity and try drive failures.</noscript>
+  <p class="small muted foot">Capacity figures describe the original array before filesystem overhead. ZFS reserves space and adds allocation overhead, so RAIDZ usable capacity is an upper estimate. <strong>RAID is not a backup.</strong></p>
+</div>
+
+<style>
+  .raid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 0; padding-top: 16px; }
+  .raid [hidden] { display: none; }
+  .setup, .console, .result, .field { min-width: 0; }
+  .setup .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .full, .summary, .foot { grid-column: 1 / -1; }
+  .field input, .field select, .field textarea { min-width: 0; font-size: 16px; }
+  .field textarea { height: auto; line-height: 1.5; padding: 8px; resize: vertical; }
+  .field :is(input, select, textarea):focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .hint { margin: 0; color: var(--ink-muted); font: 400 12px/1.45 var(--font-mono); }
+  .toggle { min-height: 44px; align-self: end; font-size: 14px; cursor: pointer; }
+  .toggle input { accent-color: var(--accent); margin: 0; width: 18px; height: 18px; }
+  .error { margin: 12px 0 0; color: var(--crit); }
+  .error:empty { margin: 0; }
+  .console { --signal: var(--ok); background: var(--bg-000); padding: 14px; border: 1px solid var(--line); }
+  .console[data-state="Degraded"] { --signal: var(--warn); }
+  .console[data-state="Failed"] { --signal: var(--crit); }
+  .mast, .bar-label, .tag { justify-content: space-between; }
+  .mast h2, .foot { margin-block: 0; }
+  .mast .cs-btn { min-height: 40px; }
+  .readout { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 10px 0 6px; font-size: 14px; }
+  .readout strong { color: var(--signal); font-weight: 600; }
+  .readout strong::before { content: ''; display: inline-block; border-radius: 50%; width: 8px; height: 8px; margin-right: 8px; background: currentColor; box-shadow: 0 0 8px currentColor; }
+  .console p.small { margin-bottom: 12px; font-size: 14px; }
+  .slots {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    max-height: 410px; overflow-y: auto; margin: -5px; padding: 5px;
+  }
+  .sled {
+    min-height: 82px; min-width: 0; padding: 6px 8px; cursor: pointer; color: var(--ink);
+    background: var(--bg-200); border: 1px solid var(--line-strong); border-radius: var(--radius-2);
+    font: 500 12px/1.4 var(--font-mono); overflow-wrap: anywhere;
+    transition: background var(--duration-view), border-color var(--duration-fast);
+  }
+  .sled:hover, .sled:focus-visible { border-color: var(--accent); background: var(--bg-300); }
+  .tag { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tag b { color: var(--ink-muted); }
+  .sled svg { width: 100%; max-height: 30px; display: block; margin: 6px auto; transition: opacity var(--duration-view); }
+  .vents, .groove { stroke: var(--line-strong); }
+  .grille { stroke: var(--bg-200); stroke-width: 1.5; }
+  .latch { fill: var(--bg-000); stroke: var(--line-strong); }
+  .data { fill: var(--accent); background: var(--accent); }
+  .parity { fill: var(--data); background: var(--data); }
+  .mirror { fill: var(--layer-ai); background: var(--layer-ai); }
+  .idle { fill: var(--bg-300); background: var(--bg-300); stroke: var(--ink-muted); stroke-dasharray: 4 3; }
+  i.idle { outline: 1px dashed var(--ink-muted); }
+  .waste { fill: var(--line-strong); background: var(--line-strong); }
+  .led { fill: var(--ok); animation: activity 2.8s infinite; animation-delay: var(--delay); }
+  @keyframes activity { 0%, 74%, 84%, 100% { opacity: 1; } 79%, 89% { opacity: .35; } }
+  .sled[data-mode="idle"] .led { fill: var(--ink-dim); animation: none; }
+  .sled[data-mode="rebuild"] { border-color: var(--warn); color: var(--warn); }
+  .sled[data-mode="rebuild"] .led { fill: var(--warn); animation-duration: 1.4s; }
+  .sled[data-mode="out"] { background: var(--bg-000); border-style: dashed; color: var(--ink-muted); cursor: default; }
+  .sled[data-mode="out"] svg { opacity: .18; }
+  .sled[data-mode="out"] .led { animation: none; fill: var(--bg-000); }
+  .sled[data-mode="out"] [data-role] { color: var(--crit); }
+  .cs-legend__keys { margin-block: 10px 18px; color: var(--ink-muted); }
+  .cs-legend__keys i { width: 10px; height: 10px; }
+  .cs-bar__track { height: 9px; margin: 6px 0 8px; }
+  .cs-bar__fill { transform-origin: left; transition: transform var(--duration-view); }
+  .results { margin: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .result .v, .result .cs-readout, .bar-label { overflow-wrap: anywhere; }
+  .result.big { grid-column: 1 / -1; }
+  .result.big .v { margin: 6px 0; font-size: clamp(32px, 4vw, 46px); }
+  .result .v { font-size: 1rem; line-height: 1.4; }
+  .result .v + .k { margin-top: 6px; }
+  @media (min-width: 560px) {
+    .slots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .result.big { grid-column: auto; }
+  }
+  @media (min-width: 900px) {
+    .raid { grid-template-columns: minmax(320px, 36%) minmax(0, 1fr); align-items: start; }
+    .raid .console { margin-left: 0; }
+    .results { grid-template-columns: 1.25fr 1fr 1.25fr 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .raid * { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<script>
+  import { MAX_DRIVES, parseSizes, raid, raidState, type RaidLayout, type RaidLevel, type RaidInput } from '../../lib/calc/raid';
+
+  const fmt = (n: number) => n > 0 && n < 0.01 ? n.toPrecision(2) : n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  const tb = (n: number) => `${fmt(n)} TB`;
+  const duration = (s: number | null) => {
+    if (s === null) return 'No rebuild';
+    if (s < 60) return `${fmt(s)} s`;
+    const minutes = Math.round(s / 60);
+    return minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-calc="raid"]').forEach((root) => {
+    const get = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const input = (key: string) => get<HTMLInputElement>(`[data-${key}]`);
+    const out = (key: string, value: string) => { get(`[data-o="${key}"]`).textContent = value; };
+    const mixed = input('mixed'), count = input('count'), rate = input('rate');
+    const unit = get<HTMLSelectElement>('[data-unit]'), levelSelect = get<HTMLSelectElement>('[data-level]');
+    const list = get<HTMLTextAreaElement>('[data-sizes]');
+    const panel = get('[data-panel]'), bays = get('[data-bays]'), results = get('.results');
+    const template = get<HTMLTemplateElement>('template');
+    const pulled: number[] = [];
+    let layout: RaidLayout | undefined;
+
+    function display(r: RaidLayout) {
+      const state = raidState(r, pulled);
+      panel.dataset.state = state.status;
+      get('[data-status]').textContent = state.status === 'Failed' ? 'Failed, data lost' : state.status;
+      const detail = [`${r.active - state.lost} of ${r.active} members online`];
+      if (state.failedPair) detail.push(`both drives in pair ${state.failedPair} are out`);
+      if (state.rebuilding.length) {
+        const targets = state.rebuilding.map(i => i + 1).join(', ');
+        detail.push(`rebuilding onto ${state.rebuilding.length === 1 ? 'spare' : 'spares'} ${targets}`);
+      }
+      const missingSpares = pulled.length - state.lost;
+      if (missingSpares) detail.push(`${missingSpares} ${missingSpares === 1 ? 'spare' : 'spares'} out`);
+      get('[data-detail]').textContent = detail.join(' · ');
+      get('[data-now]').textContent = `${tb(state.availableTB)} of ${tb(r.rawTB)} raw`;
+      get('.cs-bar__fill').style.transform = `scaleX(${state.availableTB / r.rawTB})`;
+
+      // Update existing controls in place so a pulled drive keeps keyboard focus.
+      while (bays.childElementCount > r.bays.length) bays.lastElementChild!.remove();
+      r.bays.forEach((b, i) => {
+        if (!bays.children[i]) {
+          const button = template.content.querySelector('button')!.cloneNode(true) as HTMLButtonElement;
+          button.style.setProperty('--delay', `${-i * 0.37}s`);
+          button.addEventListener('click', () => {
+            if (!layout || pulled.includes(i)) return;
+            pulled.push(i);
+            display(layout);
+          });
+          bays.append(button);
+        }
+        const sled = bays.children[i] as HTMLButtonElement;
+        const off = pulled.includes(i), rebuilding = state.rebuilding.includes(i);
+        const mode = off ? 'out' : rebuilding ? 'rebuild' : b.spareTB ? 'idle' : 'active';
+        const role = b.spareTB ? 'Spare' : b.mirrorTB ? 'Mirror' : b.parityTB ? 'Data + parity' : 'Data';
+        const name = b.pair ? `P${b.pair} · ${role}` : role;
+        const parts = [b.dataTB, b.parityTB, b.mirrorTB, b.spareTB, b.wastedTB];
+        const description: string[] = [];
+        let x = 0;
+        sled.querySelectorAll('g rect').forEach((rect, j) => {
+          const width = 85 * (parts[j] / b.tb);
+          rect.setAttribute('x', String(x));
+          rect.setAttribute('width', String(width));
+          x += width;
+          if (parts[j]) description.push(`${tb(parts[j])} ${['data', 'parity', 'mirror', 'spare', 'wasted'][j]}`);
+        });
+        const size = unit.value === 'GB' ? `${fmt(b.tb * 1000)} GB` : tb(b.tb);
+        sled.dataset.mode = mode;
+        sled.querySelector('[data-id]')!.textContent = String(i + 1).padStart(2, '0');
+        sled.querySelector('[data-cap]')!.textContent = size;
+        sled.querySelector('[data-role]')!.textContent = off ? 'Pulled' : rebuilding ? 'Rebuilding' : name;
+        const action = off ? 'Pulled' : rebuilding ? 'Pull rebuilding spare' : 'Pull';
+        const label = `${action} drive ${i + 1}, ${size}${b.pair ? ', mirror pair ' + b.pair : ''}, ${description.join(', ')}`;
+        sled.setAttribute('aria-label', label);
+        sled.setAttribute('aria-disabled', String(off));
+        sled.title = label;
+      });
+    }
+
+    function run(event?: Event) {
+      get('[data-single]').hidden = mixed.checked;
+      get('[data-list]').hidden = !mixed.checked;
+      if (event?.target !== rate) pulled.length = 0;
+      const n = count.valueAsNumber;
+      if (mixed.checked && !list.value && event?.target === mixed && Number.isInteger(n) && n > 0 && n <= MAX_DRIVES) {
+        list.value = Array(n).fill(input('size').value).join(', ');
+      }
+      const level = levelSelect.value as RaidLevel;
+      get('[data-rate-field]').hidden = level === 'raid0';
+      try {
+        const r = raid({
+          level, drives: n, spares: input('spares').valueAsNumber, unit: unit.value as RaidInput['unit'],
+          size: mixed.checked ? parseSizes(list.value) : input('size').valueAsNumber,
+          rateMBps: level === 'raid0' ? Number(rate.defaultValue) : rate.valueAsNumber,
+        });
+        layout = r;
+        get('[data-error]').textContent = '';
+        get('[data-usable-label]').textContent = level.startsWith('raidz') ? 'Usable capacity (upper estimate)' : 'Usable capacity';
+        out('tb', tb(r.usableTB));
+        out('tib', `${fmt(r.usableTiB)} TiB`);
+        out('raw', tb(r.rawTB));
+        out('eff', `${fmt(r.efficiencyPct)} %`);
+        out('time', duration(r.rebuildSeconds));
+        out('tolerance', r.paired && r.maxFailures > 1
+          ? `1 guaranteed, up to ${r.maxFailures} if each failure is in a different mirror pair`
+          : r.guaranteed ? `Any ${r.guaranteed}` : 'None');
+        get('[data-waste]').hidden = !mixed.checked;
+        out('waste', tb(r.wastedTB));
+        get('[data-plan]').textContent = [
+          `${r.active} active × ${tb(r.memberTB)} each`,
+          r.paired ? 'P = mirror pair' : '',
+          r.rebuildSeconds === null ? 'No redundancy' : `Estimated rebuild ${duration(r.rebuildSeconds)} per drive`,
+        ].filter(Boolean).join(' · ');
+        get('[data-key="mirror"]').hidden = !r.bays.some(b => b.mirrorTB);
+        get('[data-key="parity"]').hidden = !r.bays.some(b => b.parityTB);
+        get('[data-key="idle"]').hidden = !r.bays.some(b => b.spareTB);
+        get('[data-key="waste"]').hidden = !r.wastedTB;
+        display(r);
+        panel.hidden = results.hidden = false;
+      } catch (error) {
+        if (!(error instanceof RangeError)) throw error;
+        layout = undefined;
+        panel.hidden = results.hidden = true;
+        results.querySelectorAll('[data-o]').forEach(el => { el.textContent = ''; });
+        get('[data-error]').textContent = error.message;
+      }
+    }
+    get('[data-reset]').addEventListener('click', () => {
+      pulled.length = 0;
+      if (layout) display(layout);
+    });
+    root.addEventListener('input', run);
+    run();
+  });
+</script>

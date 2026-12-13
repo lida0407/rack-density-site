@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import RaidCalc from '../../components/calc/RaidCalc.astro';
+import { BRAND, PRODUCT_NAME } from '../../config/brand';
+import { TRIAL } from '../../config/trial.mjs';
+import { abs, u } from '../../lib/url';
+
+const path = '/calculator/raid';
+const description = 'Compare RAID 0, 1, 5, 6, 10 and ZFS layouts. Calculate usable TB and TiB, estimate rebuild time and pull virtual drives to test which failures your NAS can survive.';
+const app = {
+  '@context': 'https://schema.org', '@type': 'WebApplication', name: 'RAID calculator', url: abs(path), description,
+  applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': `${abs('/')}#org` },
+};
+const faq = [
+  { q: 'How much storage do I get with RAID 5 vs RAID 6?', a: 'With eight 8 TB drives and no spares, RAID 5 gives you 56 TB and can lose any one drive. RAID 6 gives you 48 TB and can lose any two.' },
+  { q: 'Can RAID 10 survive two drive failures?', a: 'Yes, if they are in different mirror pairs. Try pulling drives 1 and 3, then reset and pull 1 and 2. Losing both copies in one pair takes the array down.' },
+  { q: 'Can I mix different drive sizes in RAID?', a: 'For planning, this calculator limits every drive to the smallest active member. In a 4 TB, 6 TB and 8 TB RAID 5 array, that leaves 8 TB for data, 4 TB for parity and 6 TB unused.' },
+  { q: 'Does a hot spare let me lose another drive?', a: 'A spare gives the array a place to rebuild. Until that rebuild finishes, a second active drive failure can still take down RAID 5.' },
+  { q: 'How long does it take to rebuild an 8 TB drive?', a: 'At an assumed 150 MB/s, the estimated time is 14 hours 49 minutes. Change the rate to the sustained speed you see on your NAS under load.' },
+  { q: 'Why does 48 TB show up as 43.66 TiB?', a: 'A tebibyte contains more bytes than a terabyte. The same 48 trillion bytes measure 43.66 TiB, before any filesystem overhead.' },
+];
+---
+<Base title={`RAID calculator for capacity and rebuild time | ${BRAND}`}
+  description={description} path={path} schema={[app]} section="hub"
+  crumbs={[{ name: 'Calculator', path: '/calculator' }, { name: 'RAID' }]}>
+  <section class="section-tight">
+    <div class="wrap tool">
+      <p class="eyebrow">Free tool · runs in your browser, no data leaves it</p>
+      <h1>RAID calculator</h1>
+      <p class="answer">For RAID 6, subtract hot spares and two drives’ worth of parity from the drive count, then multiply by the smallest active drive size. Eight 8 TB drives with no spares give you <strong>48 TB usable</strong>. Change the level below, then pull a drive to see what stays online.</p>
+      <RaidCalc />
+      <p class="small muted">The calculator runs entirely in your browser and stores nothing.</p>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="wrap narrow prose">
+      <h2>How it is calculated</h2>
+      <p>Raw capacity adds up all installed drives, including spares. Let <strong>N</strong> be the drive count minus hot spares and <strong>S</strong> the smallest active drive size in TB. Storage efficiency equals usable capacity divided by raw capacity, multiplied by 100.</p>
+      <ul>
+        <li><strong>RAID 0</strong> uses N × S. One drive failure loses the array.</li>
+        <li><strong>RAID 1</strong> uses S. All N drives hold the same data, so any one surviving copy is enough.</li>
+        <li><strong>RAID 5 and RAIDZ1</strong> use (N − 1) × S and tolerate one failure.</li>
+        <li><strong>RAID 6 and RAIDZ2</strong> use (N − 2) × S and tolerate two failures.</li>
+        <li><strong>RAIDZ3</strong> uses (N − 3) × S and tolerates three failures.</li>
+        <li><strong>RAID 10 and a two-way mirror pool</strong> use (N ÷ 2) × S. Each pair can lose one drive. The bay pairs consecutive drives, starting with 1 and 2.</li>
+      </ul>
+      <p>The bay shows capacity shares. Each mirror has one copy marked as data. For mixed sizes, the calculator uses the same S across all pairs and counts any excess on larger drives, including spares, as wasted space. Each spare must hold at least S.</p>
+      <p>The RAIDZ estimate assumes one group. This tool starts at three active drives for RAIDZ1, four for RAIDZ2 and five for RAIDZ3. ZFS reserves some pool space, and the space used for parity and padding depends on block size.</p>
+
+      <h3>Worked example for RAID 6</h3>
+      <p>Eight 8 TB drives give 8 × 8 = <strong>64 TB raw</strong>. With no spares, (8 − 2) × 8 = <strong>48 TB usable</strong>. Efficiency is 48 ÷ 64 × 100 = <strong>75 %</strong>. Pull any two drives and the array stays online. Pull a third before a rebuild finishes and the array fails.</p>
+      <p>Drive labels use decimal units. One TB is 1,000 GB or 10<sup>12</sup> bytes. An operating system reporting binary units divides the same byte count by 2<sup>40</sup> bytes per TiB. That gives 48 × 10<sup>12</sup> ÷ 2<sup>40</sup> ≈ <strong>43.66 TiB</strong>.</p>
+
+      <h3>Estimated rebuild time</h3>
+      <p>For one full member, estimated seconds = S × 1,000,000 ÷ rebuild rate in MB/s. At the example rate of 150 MB/s, 8,000,000 ÷ 150 gives about 53,333 seconds, or 14 hours 49 minutes. Reads and writes on a busy NAS can slow the rebuild.</p>
+
+      <h3>Sources</h3>
+      <ul class="sources">
+        <li><a href="https://www.snia.org/blog/2016/storage-basics-qa-and-no-ones-pride-was-hurt">SNIA on RAID levels and mirror pairs</a> and <a href="https://cloud.ibm.com/docs/bare-metal?locale=en&amp;topic=bare-metal-bm-raid-levels">IBM on fault tolerance and backups</a></li>
+        <li>OpenZFS on <a href="https://openzfs.github.io/openzfs-docs/man/master/7/zpoolconcepts.7.html">mirrors, RAIDZ and hot spares</a>, <a href="https://openzfs.github.io/openzfs-docs/Basic%20Concepts/Pool%20Structure/RAIDZ.html">RAIDZ allocation</a> and <a href="https://openzfs.github.io/openzfs-docs/man/master/7/zpoolprops.7.html">reserved space</a></li>
+        <li><a href="https://physics.nist.gov/cuu/Units/binary.html">NIST on binary prefixes</a> and <a href="https://www.seagate.com/support/kb/storage-capacity-measurement-standards-002046en/">Seagate on drive capacity units</a></li>
+        <li><a href="https://www.dell.com/en-us/infohub/articles/a-comparative-study-of-hardware-and-software-raid-performance-and-benefits">Dell on rebuild performance under load</a></li>
+      </ul>
+      <aside class="card see">
+        <h2>See your NAS in the rack</h2>
+        <p>Turn a spreadsheet of your gear into a 3D model of your home rack with <a href={u('/homelab')}>{PRODUCT_NAME}</a>. The free trial gives you {TRIAL.minutes} minutes of play. Nothing is saved.</p>
+        <a class="btn btn-primary" href={`${u('/try')}?edition=homelab`}>Try {PRODUCT_NAME}</a>
+      </aside>
+    </div>
+  </section>
+  <section class="section"><div class="wrap narrow"><Faq items={faq} /></div></section>
+</Base>
+
+<style>
+  .tool { max-width: 1040px; }
+  .sources { font-size: .9rem; }
+  .see { margin-top: 2em; }
+  .see h2 { font-size: 1.15rem; margin: 0 0 6px; }
+</style>
