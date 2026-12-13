@@ -1,0 +1,568 @@
+---
+interface Action { label: string; href: string }
+interface Props {
+  variant: 'raid' | 'capacity' | 'pue' | 'power';
+  kicker: string;
+  headline: [string, string];
+  copy: string;
+  primary: Action;
+  secondary?: Action;
+  seal: [string, string];
+}
+
+const { variant, kicker, headline, copy, primary, secondary, seal } = Astro.props;
+const range = (n: number) => Array.from({ length: n }, (_, i) => i);
+const pulled = 3;
+const sleds = [...range(8).filter(i => i !== pulled), pulled];
+// The capacity page's worked example, from today to month 14. Cooling hits 80% in month 12.
+const gauges = [
+  { label: 'Space', start: 260 / 400, end: 316 / 400 },
+  { label: 'Power', start: 70 / 120, end: 91 / 120 },
+  { label: 'Cooling', start: 70 / 110, end: 91 / 110 },
+];
+const branches = [
+  { d: 'M242 207H306', width: 42, color: 'var(--paper)' },
+  { d: 'M306 207C363 207 323 101 394 101H438', width: 28, color: 'var(--ok)' },
+  { d: 'M306 207C363 207 323 302 394 302H438', width: 14, color: 'var(--data)' },
+];
+---
+<header class="calc-hero" data-variant={variant} data-edition={variant === 'raid' ? 'homelab' : 'dc'}>
+  <div class="stage">
+    <div class="title">
+      <h1 class="kicker"><span class="bars" aria-hidden="true"></span>{kicker}</h1>
+      <p class="display">
+        <span class="ln"><span>{headline[0]}</span></span>{' '}
+        <span class="ln"><span>{headline[1]}</span></span>
+      </p>
+      <div class="details">
+        <p class="copy">{copy}</p>
+        <div class="actions">
+          <a class="open" href={primary.href}>{primary.label}<span aria-hidden="true">↓</span></a>
+          {secondary && <a class="secondary" href={secondary.href}>{secondary.label}</a>}
+        </div>
+        <p class="privacy">Free tool · runs in your browser, no data leaves it</p>
+      </div>
+    </div>
+
+    <div class="art">
+      <div class="shot" aria-hidden="true">
+        <svg class="hardware" viewBox="0 0 640 440" focusable="false" aria-hidden="true">
+          <defs>
+            <linearGradient id="chassis" x2="0" y2="1">
+              <stop stop-color="var(--line-strong)" />
+              <stop offset=".08" stop-color="var(--bg-300)" />
+              <stop offset="1" stop-color="var(--bg-100)" />
+            </linearGradient>
+            {(variant === 'raid' || variant === 'capacity') && (
+              <g id="bolt">
+                <circle r="6" fill="var(--line-strong)" stroke="var(--press)" stroke-width="2" />
+                <path d="M-3 2L3 -2" stroke="var(--press)" stroke-width="2" />
+              </g>
+            )}
+            {variant === 'raid' && (
+              <pattern id="vents" patternUnits="userSpaceOnUse" width="9" height="7">
+                <rect width="7" height="4" rx="2" fill="var(--press)" />
+              </pattern>
+            )}
+            {variant === 'capacity' && (
+              <pattern id="divisions" patternUnits="userSpaceOnUse" width="80" height="10" y="113">
+                <rect width="80" height="2" fill="var(--press)" />
+              </pattern>
+            )}
+          </defs>
+          {variant === 'raid' && (
+            <g transform="rotate(-5 320 210)">
+              <path class="shadow" d="M61 133H573L625 81V324L573 376H61Z" />
+              <path class="side" d="M566 112L620 58V302L566 356Z" />
+              <path class="lid" d="M54 112L108 58H620L566 112Z" />
+              <path d="M109 98L136 71H209L182 98Z M233 98L260 71H333L306 98Z M357 98L384 71H457L430 98Z" class="slots" />
+              <rect class="case" x="54" y="112" width="512" height="244" rx="8" />
+              <rect x="76" y="128" width="468" height="193" rx="5" />
+              {[66,554].map(x => [128,338].map(y => <use href="#bolt" x={x} y={y} />))}
+              <text class="label" x="92" y="345" text-anchor="start">RAID 6</text>
+              <g class="loop rebuild">
+                <text class="label" x="375" y="345">Rebuild</text>
+                <path d="M433 338H508" stroke="var(--warn)" stroke-width="10" stroke-dasharray="6 4" />
+              </g>
+              {/* Paint the removable sled last. Its rails are clipped at the mouth of the bay. */}
+              <clipPath id="bay"><path d="M0 0H52V180L-12 244H-64V64Z" /></clipPath>
+              {sleds.map(i => (
+                <g transform={`translate(${84 + i * 57} 135)`} clip-path={i === pulled ? 'url(#bay)' : undefined}>
+                  <g class:list={{ 'loop pull': i === pulled }}>
+                    {i === pulled && (
+                      <g>
+                        <path class="lid" d="M0 0L60 -60H112L52 0Z" />
+                        <path class="side" d="M52 0L112 -60V120L52 180Z" />
+                        <path d="M60 26L102 -16M60 34L102 -8M60 143L102 101" stroke="var(--line-strong)" stroke-width="4" />
+                      </g>
+                    )}
+                    <rect class="case" width="52" height="180" rx="5" />
+                    <text class="label" x="26" y="27">0{i + 1}</text>
+                    <path d="M12 40H40V110H12Z" class="slots" />
+                    <rect x="6" y="119" width="40" height="53" rx="5" />
+                    <circle class:list={['loop', i === pulled ? 'fault' : 'activity']} style={`--lag:${i === pulled ? 0 : i * .12}s`} cx="26" cy="135" r="7" />
+                    <path d="M14 153H38M14 161H38" stroke="var(--line-strong)" stroke-width="4" />
+                  </g>
+                </g>
+              ))}
+            </g>
+          )}
+
+          {variant === 'capacity' && (
+            <g>
+              <rect class="shadow" x="77" y="43" width="518" height="354" rx="20" />
+              <rect class="case" x="67" y="27" width="518" height="354" rx="20" />
+              {[85,567].map(x => [46,360].map(y => <use href="#bolt" x={x} y={y} />))}
+              <rect x="101" y="45" width="448" height="48" rx="6" />
+              <text class="label" x="117" y="76" text-anchor="start">Estimated month</text>
+              <svg x="312" y="51" width="48" height="36" overflow="hidden">
+                <g class="loop months">
+                  {range(15).map(i => <text class="value" x="24" y={29 + i * 36}>{String(i).padStart(2, '0')}</text>)}
+                </g>
+              </svg>
+              <g class="loop warning">
+                <rect x="370" y="50" width="174" height="38" rx="4" fill="var(--warn)" />
+                <text class="label" x="457" y="76" fill="var(--press)">Runs out first</text>
+                <path d="M447 88H467L457 98Z" fill="var(--warn)" />
+              </g>
+              {gauges.map(({ label, start, end }, i) => (
+                <g transform={`translate(${191 + i * 133} 0)`}>
+                  <rect x="-47" y="107" width="94" height="212" rx="6" stroke="var(--line-strong)" stroke-width="2" />
+                  <rect class:list={['loop', 'gauge', { cooling: i === 2 }]} style={`--start:${start};--end:${end}`}
+                    x="-40" y="113" width="80" height="200" />
+                  <path d="M-40 113H40V313H-40Z" class="segments" />
+                  <text class="label" x="0" y="350">{label}</text>
+                </g>
+              ))}
+              <text class="label" x="108" y="160">80%</text>
+              <path d="M133 153H524" stroke="var(--paper)" stroke-width="3" stroke-dasharray="8 5" />
+            </g>
+          )}
+
+          {variant === 'pue' && (
+            <g>
+              {branches.map(({ d, width, color }) => (
+                <g fill="none">
+                  <path d={d} stroke="var(--press)" stroke-width={width + 10} />
+                  <path d={d} stroke={color} stroke-width={width} />
+                  <path class="loop flow" d={d} stroke-width={width * .38} />
+                </g>
+              ))}
+              <circle cx="306" cy="207" r="24" />
+              <circle cx="306" cy="207" r="13" fill="var(--paper)" />
+              <g transform="translate(143 207)">
+                <circle class="shadow" cx="7" cy="14" r="118" />
+                <circle class="case" r="118" />
+                <circle r="103" />
+                {range(21).map(i => (
+                  <path d={i % 5 ? 'M0 -91V-82' : 'M0 -91V-71'} transform={`rotate(${i * 9 - 90})`}
+                    stroke={i === 10 ? 'var(--stock)' : 'var(--paper)'} stroke-width={i % 5 ? 2 : 5} />
+                ))}
+                <path class="loop needle" d="M-6 8L0 -81L6 8Z" fill="var(--warn)" />
+                <circle r="12" fill="var(--paper)" />
+                <text class="label" x="-80" y="28">1</text>
+                <text class="label" x="80" y="28">2</text>
+                <text class="label" y="40">PUE</text>
+                <text class="value" y="76">1.5</text>
+              </g>
+              <text class="label" x="143" y="66" fill="var(--press)">Utility</text>
+              <rect class="case" x="412" y="35" width="184" height="137" rx="10" />
+              <text class="label" x="504" y="65">IT</text>
+              {range(3).map(i => (
+                <g transform={`translate(429 ${76 + i * 28})`}>
+                  <rect width="150" height="24" rx="3" />
+                  <path d="M10 12H105" stroke="var(--line-strong)" stroke-width="10" stroke-dasharray="3 4" />
+                  <circle cx="132" cy="12" r="5" fill="var(--ok)" />
+                </g>
+              ))}
+              <rect class="case" x="412" y="204" width="184" height="139" rx="10" />
+              <text class="label" x="504" y="235">Overhead</text>
+              <g transform="translate(462 288)">
+                <circle r="40" />
+                {range(5).map(i => <path d="M0 -5Q-16 -32 7 -33Q28 -31 0 -5" fill="var(--data)" transform={`rotate(${i * 72})`} />)}
+                <circle r="6" fill="var(--paper)" />
+              </g>
+              <path d="M551 253L520 296H542L534 324L570 279H547Z" fill="var(--warn)" />
+              <text x="383" y="380" class="label" fill="var(--press)">Cooling + losses</text>
+            </g>
+          )}
+
+          {variant === 'power' && (
+            <g>
+              {['A','B'].map((feed, i) => (
+                <g transform={`translate(33 ${76 + 165 * i})`} class={i ? 'feed-b' : 'feed-a'}>
+                  <path d="M234 57H392" stroke="var(--press)" stroke-width="24" />
+                  <path class="loop wire" d="M234 57H392" stroke-width="14" />
+                  <path class="loop pulse" d="M234 57H392" stroke-width="6" />
+                  <rect class="shadow" x="6" y="9" width="248" height="114" rx="10" />
+                  <rect class="case" width="248" height="114" rx="10" />
+                  <circle class="loop status" cx="29" cy="33" r="8" />
+                  <text class="label" x="50" y="40" text-anchor="start">Feed {feed}</text>
+                  <text class="label" x="184" y="40">80%</text>
+                  <rect x="18" y="58" width="212" height="40" rx="4" />
+                  <rect class="loop load" x="24" y="64" width="200" height="28" />
+                  <path d="M184 49V104" stroke="var(--paper)" stroke-width="3" />
+                </g>
+              ))}
+              <path class="shadow" d="M406 84H565L611 42V339L565 381H406Z" />
+              <path class="lid" d="M393 66L439 24H599L553 66Z" />
+              <path class="side" d="M553 66L599 24V321L553 363Z" />
+              <rect class="case" x="393" y="66" width="160" height="297" rx="6" />
+              <path d="M405 79V346M541 79V346" stroke="var(--press)" stroke-width="6" stroke-dasharray="6 6" />
+              {range(8).map(i => (
+                <g transform={`translate(415 ${80 + i * 33})`}>
+                  <rect width="116" height="29" rx="3" />
+                  <path d="M10 14H83" stroke="var(--line-strong)" stroke-width="14" stroke-dasharray="3 4" />
+                  <circle cx="101" cy="14" r="5" fill="var(--ok)" />
+                </g>
+              ))}
+            </g>
+          )}
+        </svg>
+        <div class="seal"><div><b>{seal[0]}</b>{seal[1]}</div></div>
+      </div>
+      <button class="pause" type="button" aria-label="Pause animation" hidden>
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="currentColor">
+          <path class="stop" d="M3 2H7V16H3ZM11 2H15V16H11Z" />
+          <path class="play" d="M4 1L16 9L4 17Z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  for (const hero of document.querySelectorAll<HTMLElement>('.calc-hero')) {
+    const art = hero.querySelector<HTMLElement>('.art')!;
+    const pause = hero.querySelector<HTMLButtonElement>('.pause')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = false;
+    let paused = false;
+
+    function sync() {
+      hero.toggleAttribute('data-motion', !reduced.matches);
+      hero.toggleAttribute('data-running', visible && !paused && !reduced.matches);
+      pause.hidden = reduced.matches;
+      if (!visible || paused || reduced.matches) art.style.removeProperty('--shift');
+    }
+
+    pause.addEventListener('click', () => {
+      paused = !paused;
+      pause.setAttribute('aria-label', paused ? 'Resume animation' : 'Pause animation');
+      pause.classList.toggle('paused', paused);
+      sync();
+    });
+    reduced.addEventListener('change', () => {
+      sync();
+      // Seek to the same paused illustration as on a reduced-motion page load.
+      if (reduced.matches) {
+        for (const animation of art.getAnimations({ subtree: true })) animation.currentTime = 0;
+      }
+    });
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(hero);
+
+    hero.addEventListener('pointermove', (event) => {
+      if (!visible || paused || reduced.matches || event.pointerType !== 'mouse') return;
+      const rect = hero.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      art.style.setProperty('--shift', `translate(${x * 18}px, ${y * 14}px)`);
+    });
+    hero.addEventListener('pointerleave', () => art.style.removeProperty('--shift'));
+  }
+</script>
+
+<style>
+  .calc-hero {
+    --stock: var(--accent);
+    --paper: var(--ink);
+    --press: var(--on-accent);
+    --wash: 0%;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    --spring: cubic-bezier(.34, 1.42, .64, 1);
+    background: radial-gradient(ellipse at 77% 40%, color-mix(in srgb, var(--stock), var(--paper) 22%), transparent 58%),
+      color-mix(in srgb, var(--stock), var(--paper) var(--wash));
+    color: var(--press);
+    overflow: clip;
+  }
+  .calc-hero[data-variant="raid"] { --stock: var(--warn); }
+  :global(html[data-theme="light"]) .calc-hero { --wash: 12%; }
+  /* Leave the calculator's first controls below the sticky site header. */
+  .calc-hero + :global(*) :global([id$="-calc"]) { scroll-margin-top: calc(var(--size-top-bar) + 18px); }
+
+  .stage {
+    display: grid;
+    grid-template-columns: 49% 51%;
+    width: min(91%, 1260px);
+    margin-inline: auto;
+    align-items: center;
+    padding-block: clamp(36px, 4vw, 64px);
+  }
+  .title { min-width: 0; position: relative; z-index: 1; }
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: inherit;
+    font: 600 clamp(12px, 1vw, 15px)/1.3 var(--font-mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin: 0 0 clamp(20px, 2vw, 32px);
+  }
+  .bars {
+    flex: none;
+    width: 23px;
+    height: 1.12em;
+    background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 7px);
+    transform: skewX(-17deg);
+  }
+  .display {
+    font-size: min(7.5vw, 104px);
+    line-height: .855;
+    font-weight: 920;
+    text-transform: uppercase;
+    letter-spacing: -.071em;
+    margin: 0 0 0 -.046em;
+    white-space: nowrap;
+    transform: scaleX(.76);
+    transform-origin: left center;
+  }
+  [data-variant="raid"] .display { font-size: min(8.4vw, 116px); }
+  [data-variant="capacity"] .display { font-size: min(9vw, 125px); transform: scaleX(.79); }
+  [data-variant="power"] .display { font-size: min(7.1vw, 98px); }
+  .ln { display: block; width: max-content; overflow-y: clip; padding-block: .09em; margin-block: -.09em; }
+  .ln > span { display: inline-block; }
+  .details { padding-top: clamp(22px, 2.2vw, 36px); }
+  .copy {
+    max-width: min(95%, 42ch);
+    margin: 0 0 1.35em;
+    font-weight: 510;
+    line-height: 1.43;
+    letter-spacing: -.023em;
+    font-size: clamp(16px, 1.37vw, 20px);
+  }
+  .privacy { font: 500 clamp(11px, .92vw, 13px)/1.5 var(--font-mono); margin: 16px 0 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .actions a, .pause {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    border: 1.5px solid var(--press);
+    background: none;
+    cursor: pointer;
+    border-radius: var(--radius-pill);
+  }
+  .actions a {
+    padding: 0 clamp(20px, 2vw, 32px);
+    gap: .8em;
+    min-height: clamp(48px, 4vw, 58px);
+    font-size: clamp(15px, 1.18vw, 18px);
+    font-weight: 680;
+    letter-spacing: -.024em;
+    text-decoration: none;
+  }
+  .open span { font-size: 1.42em; line-height: 1; }
+  .actions .open, .secondary:hover, .pause:hover { color: var(--paper); background: var(--press); }
+  .actions .open:hover { color: var(--press); background: var(--paper); border-color: var(--paper); }
+  .calc-hero :focus-visible { outline: 3px solid var(--press); outline-offset: 4px; }
+
+  .art { position: relative; }
+  .shot { position: relative; pointer-events: none; }
+  .hardware { display: block; width: 100%; height: auto; fill: var(--press); }
+  .pause { position: absolute; bottom: -8px; left: 0; width: 42px; height: 42px; padding: 0; }
+  .pause[hidden], .pause:not(.paused) .play, .pause.paused .stop { display: none; }
+  .seal {
+    position: absolute;
+    bottom: 1%;
+    right: 0;
+    width: 17%;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    font-size: min(1.05vw, 15px);
+    filter: drop-shadow(2px 4px 0 var(--press));
+    transform: rotate(12deg);
+  }
+  .seal::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--paper);
+    mask: radial-gradient(circle, var(--press) 62%, transparent 63%),
+      repeating-conic-gradient(var(--press) 0deg 7deg, transparent 7deg 12deg);
+    border-radius: 50%;
+  }
+  .seal div {
+    position: relative;
+    width: 84%;
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid;
+    border-radius: 50%;
+    font: 600 1em/1.35 var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: .045em;
+  }
+  .seal b { color: inherit; font: 900 1.83em/.99 'Inter Variable', var(--font-sans); letter-spacing: -.07em; }
+
+  @media (max-width: 965px) {
+    .actions a { padding-inline: 16px; }
+    .seal div { border-width: 1px; }
+  }
+  @media (max-width: 830px) {
+    .stage { display: flex; flex-direction: column; align-items: stretch; width: min(90%, 570px); padding-block: 32px; }
+    .kicker { margin-bottom: 16px; font-size: clamp(11px, 2.94vw, 13px); }
+    .display { font-size: min(15vw, 95px); }
+    [data-variant="raid"] .display { font-size: min(17vw, 108px); }
+    [data-variant="capacity"] .display { font-size: min(18.25vw, 116px); }
+    [data-variant="power"] .display { font-size: min(14.2vw, 90px); }
+    .copy { max-width: none; margin-bottom: 18px; }
+    .art { margin-top: 16px; }
+    .seal { font-size: min(2.05vw, 13px); }
+  }
+  @media (max-width: 410px) {
+    .actions { gap: 8px; }
+    .actions a { font-size: 14px; padding-inline: 12px; gap: 6px; }
+    .privacy { text-wrap: balance; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hardware { transform: var(--shift, translate(0, 0)); transition: transform .42s ease-out; }
+    .actions a, .pause { transition: background-color .16s, color .16s; }
+    .ln > span { animation: rise .72s var(--ease) .06s backwards; }
+    .ln + .ln > span { animation-delay: .17s; }
+    .kicker, .details { animation: appear .56s var(--ease) .04s backwards; }
+    .details { animation-delay: .3s; }
+    .shot { animation: arrive .9s var(--spring) .09s backwards; }
+    .seal { animation: stamp .7s var(--spring) .52s backwards; }
+  }
+  @keyframes rise { from { transform: translateY(105%); } }
+  @keyframes appear { from { transform: translateY(14px); opacity: 0; } }
+  @keyframes arrive { from { transform: translateX(30%) rotate(14deg) scale(.65); opacity: 0; } }
+  @keyframes stamp { from { transform: rotate(-160deg) scale(0); } }
+
+  /* A paused frame at month 14 / rebuild / failover also works without script. */
+  .loop {
+    animation-duration: 8s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-delay: calc(-5.65s + var(--lag, 0s));
+    animation-play-state: paused;
+  }
+  [data-motion] .loop { animation-delay: var(--lag, 0s); }
+  [data-running] .loop { animation-play-state: running; }
+  .case, .side, .lid { stroke: var(--press); stroke-width: 4; stroke-linejoin: round; }
+  .case { fill: url(#chassis); }
+  .side { fill: var(--bg-300); }
+  .lid { fill: var(--line-strong); }
+  .shadow { opacity: .24; }
+  .hardware text { font: 600 19px var(--font-mono); text-transform: uppercase; }
+  .hardware text:where(:not([fill])) { fill: var(--paper); }
+  .hardware text:not([text-anchor]) { text-anchor: middle; }
+  .hardware .value { font-size: 34px; fill: var(--stock); }
+  .slots { fill: url(#vents); }
+  .pull { animation-name: pull; animation-timing-function: var(--ease); }
+  .fault { animation-name: fault; }
+  .activity { animation-name: activity; }
+  .rebuild { animation-name: rebuild; }
+  @keyframes pull {
+    0%, 23%, 87%, 100% { transform: none; }
+    34%, 76% { transform: translate(-54px, 54px); }
+  }
+  @keyframes fault {
+    0%, 22%, 88%, 100% { fill: var(--ok); }
+    24%, 85% { fill: var(--crit); }
+  }
+  @keyframes activity {
+    0%, 6%, 12%, 20%, 28%, 80%, 94%, 100% { fill: var(--ok); opacity: 1; }
+    9%, 17%, 91% { opacity: .25; }
+    32%, 46%, 60%, 74% { fill: var(--ok); opacity: .45; }
+    35%, 49%, 63% { fill: var(--warn); opacity: 1; }
+  }
+  @keyframes rebuild {
+    0%, 31%, 77%, 100% { opacity: 0; }
+    35%, 73% { opacity: 1; }
+  }
+
+  .segments { fill: url(#divisions); }
+  .gauge { transform-box: fill-box; transform-origin: bottom; fill: var(--ok); animation-name: fill-up; }
+  .gauge.cooling { animation-name: fill-up, limit; }
+  .months { animation-name: count; animation-timing-function: steps(14, end); }
+  .warning { animation-name: warning; }
+  @keyframes fill-up {
+    0%, 100% { transform: scaleY(var(--start)); }
+    70%, 90% { transform: scaleY(var(--end)); }
+  }
+  @keyframes count {
+    0%, 100% { transform: none; }
+    70%, 90% { transform: translateY(-504px); }
+  }
+  @keyframes limit {
+    0%, 59%, 92%, 100% { fill: var(--ok); }
+    60%, 91% { fill: var(--warn); }
+  }
+  @keyframes warning {
+    0%, 59.9%, 92%, 100% { opacity: 0; }
+    60%, 69%, 78%, 90% { opacity: 1; }
+    64%, 73% { opacity: .45; }
+  }
+
+  .needle { animation-name: settle; animation-timing-function: ease-in-out; }
+  .flow, .pulse { stroke: var(--press); stroke-dasharray: 14 18; }
+  .flow { animation-name: flow; animation-duration: .85s; }
+  @keyframes flow { to { stroke-dashoffset: -64; } }
+  @keyframes settle {
+    0%, 100% { transform: rotate(-80deg); }
+    22% { transform: rotate(12deg); }
+    32% { transform: rotate(-5deg); }
+    42%, 82% { transform: rotate(0deg); }
+  }
+
+  .wire { stroke: var(--ok); }
+  .status, .load { fill: var(--ok); }
+  .load { transform-box: fill-box; transform-origin: left; }
+  .feed-a .wire { animation-name: disconnect; }
+  .feed-a .status { animation-name: fault; }
+  .feed-a .load { animation-name: unload; }
+  .feed-a .pulse { animation-name: offline; }
+  .feed-b .wire, .feed-b .status { animation-name: overload; }
+  .feed-b .load { animation-name: transfer, overload; }
+  .feed-b .pulse { animation-name: accelerate; }
+  @keyframes disconnect {
+    0%, 22%, 88%, 100% { stroke: var(--ok); }
+    24%, 85% { stroke: var(--line-strong); }
+  }
+  @keyframes offline {
+    0% { stroke-dashoffset: 0; opacity: 1; }
+    22%, 90% { opacity: 1; }
+    25%, 87.5% { stroke-dashoffset: -128; opacity: 0; }
+    100% { stroke-dashoffset: -192; opacity: 1; }
+  }
+  @keyframes unload {
+    0%, 22%, 90%, 100% { transform: scaleX(.45); }
+    27%, 85% { transform: scaleX(0); }
+  }
+  @keyframes transfer {
+    0%, 22%, 90%, 100% { transform: scaleX(.45); }
+    27%, 85% { transform: scaleX(.9); }
+  }
+  @keyframes overload {
+    0%, 25%, 87%, 100% { fill: var(--ok); stroke: var(--ok); }
+    27%, 85% { fill: var(--crit); stroke: var(--crit); }
+  }
+  /* 64 units/s shared, 128 units/s carrying both feeds. End on a whole dash. */
+  @keyframes accelerate {
+    0% { stroke-dashoffset: 0; }
+    25% { stroke-dashoffset: -128; }
+    87.5% { stroke-dashoffset: -768; }
+    100% { stroke-dashoffset: -832; }
+  }
+</style>

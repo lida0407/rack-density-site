@@ -1,5 +1,6 @@
 ---
 import Base from "../../../../layouts/dc/Base.astro";
+import CalcHero from "../../../../components/calc/CalcHero.astro";
 import CapacityCalc from "../../../../components/dc/CapacityCalc.astro";
 import Faq from "../../../../components/dc/Faq.astro";
 import TemplateCTA from "../../../../components/dc/TemplateCTA.astro";
@@ -26,12 +27,14 @@ const faq = [
   crumbs={[{ name: "Resources", path: "resources/" }, { name: "Calculators", path: "resources/calculators/" }, { name: "Capacity planning", path }]}
   jsonLd={[webAppLd(title, description, path), ...faqLd(faq)]}
 >
+  <CalcHero variant="capacity" kicker={title}
+    headline={["What runs", "out first?"]}
+    copy="Set a growth rate and a planning threshold. See the estimated months left for rack space, IT power and cooling."
+    primary={{ label: "Use the calculator", href: "#capacity-calc" }}
+    secondary={{ label: "Try DC Sim", href: tryHref("en") }}
+    seal={["Free", "Tool"]} />
   <article class="container page">
-    <header class="page-head">
-      <span class="eyebrow">Free tool · runs in your browser, no data leaves it</span>
-      <h1>{title}</h1>
-      <p class="direct-answer">For each resource, multiply usable capacity by your planning threshold, subtract today’s load and divide by monthly growth. The shortest estimated time tells you which of rack space, IT power or cooling needs attention first.</p>
-    </header>
+    <p class="direct-answer">For each resource, multiply usable capacity by your planning threshold, subtract today’s load and divide by monthly growth. The shortest estimated time tells you which of rack space, IT power or cooling needs attention first.</p>
     <CapacityCalc />
     <div class="prose">
       <h2>How it is calculated</h2>

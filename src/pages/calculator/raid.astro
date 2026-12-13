@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
+import CalcHero from '../../components/calc/CalcHero.astro';
 import RaidCalc from '../../components/calc/RaidCalc.astro';
 import { BRAND, PRODUCT_NAME } from '../../config/brand';
 import { TRIAL } from '../../config/trial.mjs';
@@ -25,12 +26,16 @@ const faq = [
 <Base title={`RAID calculator for capacity and rebuild time | ${BRAND}`}
   description={description} path={path} schema={[app]} section="hub"
   crumbs={[{ name: 'Calculator', path: '/calculator' }, { name: 'RAID' }]}>
+  <CalcHero variant="raid" kicker="RAID calculator"
+    headline={['Pull a drive.', 'Still online?']}
+    copy="Compare usable space and estimated rebuild time, then pull virtual drives to see which failures your array can survive."
+    primary={{ label: 'Use the calculator', href: '#raid-calc' }}
+    secondary={{ label: PRODUCT_NAME, href: u('/homelab') }}
+    seal={['Free', 'Tool']} />
   <section class="section-tight">
     <div class="wrap tool">
-      <p class="eyebrow">Free tool · runs in your browser, no data leaves it</p>
-      <h1>RAID calculator</h1>
       <p class="answer">For RAID 6, subtract hot spares and two drives’ worth of parity from the drive count, then multiply by the smallest active drive size. Eight 8 TB drives with no spares give you <strong>48 TB usable</strong>. Change the level below, then pull a drive to see what stays online.</p>
-      <RaidCalc />
+      <div id="raid-calc"><RaidCalc /></div>
       <p class="small muted">The calculator runs entirely in your browser and stores nothing.</p>
     </div>
   </section>

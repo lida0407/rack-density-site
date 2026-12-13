@@ -1,5 +1,6 @@
 ---
 import Base from "../../../../layouts/dc/Base.astro";
+import CalcHero from "../../../../components/calc/CalcHero.astro";
 import RackPowerCalc from "../../../../components/dc/RackPowerCalc.astro";
 import Faq from "../../../../components/dc/Faq.astro";
 import TemplateCTA from "../../../../components/dc/TemplateCTA.astro";
@@ -20,12 +21,14 @@ const faq = [
   crumbs={[{ name: "Resources", path: "resources/" }, { name: "Calculators", path: "resources/calculators/" }, { name: "Data center power", path: "resources/calculators/rack-power/" }]}
   jsonLd={[webAppLd("Data center power calculator", "Load per PDU in normal operation and when one feed fails, checked against the 80 % rule.", "resources/calculators/rack-power/"), ...faqLd(faq)]}
 >
+  <CalcHero variant="power" kicker="Data center power calculator"
+    headline={["Lose a feed.", "Still standing?"]}
+    copy="Add up the watts in one rack. Check whether a single feed can carry the full load within your 80 % current budget."
+    primary={{ label: "Use the calculator", href: "#rack-power-calc" }}
+    secondary={{ label: "Try DC Sim", href: tryHref("en") }}
+    seal={["Free", "Tool"]} />
   <article class="container page">
-    <header class="page-head">
-      <span class="eyebrow">Free tool · runs in your browser, no data leaves it</span>
-      <h1>Data center power calculator</h1>
-      <p class="direct-answer">This data center power calculator works one rack at a time. Multiply each device’s watts by its quantity, add the results and divide by 1,000 for rack kW. Enter voltage, breaker size, power factor and feeds to check each PDU against the 80 % rule in normal operation and after an A/B feed failure. The calculator stores nothing.</p>
-    </header>
+    <p class="direct-answer">This data center power calculator works one rack at a time. Multiply each device’s watts by its quantity, add the results and divide by 1,000 for rack kW. Enter voltage, breaker size, power factor and feeds to check each PDU against the 80 % rule in normal operation and after an A/B feed failure. The calculator stores nothing.</p>
     <RackPowerCalc />
     <section class="prose">
       <h2>How it is calculated</h2>

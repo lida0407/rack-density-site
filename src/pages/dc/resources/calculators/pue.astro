@@ -1,5 +1,6 @@
 ---
 import Base from "../../../../layouts/dc/Base.astro";
+import CalcHero from "../../../../components/calc/CalcHero.astro";
 import PueCalc from "../../../../components/dc/PueCalc.astro";
 import Faq from "../../../../components/dc/Faq.astro";
 import { faqLd, webAppLd } from "../../../../lib/dc/schema";
@@ -24,12 +25,14 @@ const faq = [
   crumbs={[{ name: "Resources", path: "resources/" }, { name: "Calculators", path: "resources/calculators/" }, { name: "PUE", path }]}
   jsonLd={[webAppLd("PUE calculator", description, path), ...faqLd(faq)]}
 >
+  <CalcHero variant="pue" kicker="PUE calculator"
+    headline={["Where does", "the power go?"]}
+    copy="Split facility energy into IT and overhead. Set a target PUE to see your estimated annual savings."
+    primary={{ label: "Use the calculator", href: "#pue-calc" }}
+    secondary={{ label: "Try DC Sim", href: tryHref("en") }}
+    seal={["Free", "Tool"]} />
   <article class="container page">
-    <header class="page-head">
-      <span class="eyebrow">Free tool · runs in your browser, no data leaves it</span>
-      <h1>PUE calculator</h1>
-      <p class="direct-answer">To calculate power usage effectiveness (PUE), divide total data center energy by IT equipment energy over the same period. Enter meter readings or average loads to see how much goes to overhead and estimate what a lower PUE would save each year.</p>
-    </header>
+    <p class="direct-answer">To calculate power usage effectiveness (PUE), divide total data center energy by IT equipment energy over the same period. Enter meter readings or average loads to see how much goes to overhead and estimate what a lower PUE would save each year.</p>
     <PueCalc />
     <section class="prose">
       <h2>How it is calculated</h2>
