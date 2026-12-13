@@ -5,12 +5,13 @@ import Faq from "../../../../components/dc/Faq.astro";
 import Shot from "../../../../components/dc/Shot.astro";
 import TemplateCTA from "../../../../components/dc/TemplateCTA.astro";
 import RackPowerCalc from "../../../../components/dc/RackPowerCalc.astro";
+import PueCalc from "../../../../components/dc/PueCalc.astro";
 import TokensCalc from "../../../../components/dc/TokensCalc.astro";
 import DcimCostCalc from "../../../../components/dc/DcimCostCalc.astro";
 import Clip from "../../../../components/dc/Clip.astro";
-import { faqLd, articleLd, howToLd, datasetLd } from "../../../../lib/dc/schema";
+import { faqLd, articleLd, howToLd, datasetLd, webAppLd } from "../../../../lib/dc/schema";
 import { u } from "../../../../lib/dc/url";
-import { withTry } from "../../../../lib/dc/try";
+import { tryHref, withTry } from "../../../../lib/dc/try";
 import { mailto } from "../../../../config/dc/product";
 import { Image } from "astro:assets";
 import seeIt from "../../../../assets/dc/shots/hero-lightsoff-crop.png";
@@ -27,11 +28,13 @@ const tr = withTry(`guide/${guide.id}`, guide.data, guide.rendered?.html ?? "");
 const d = { ...guide.data, directAnswer: tr.directAnswer, faq: tr.faq };
 const { Content } = await render(guide);
 const path = `resources/guides/${guide.id}/`;
+const isPue = d.calculator === "pue";
 // A guide's own social card, when one was made (public/dc/og/<slug>.png).
 const ogImage = existsSync(`public/dc/og/${guide.id}.png`) ? `/dc/og/${guide.id}.png` : undefined;
 const jsonLd = [
   { ...articleLd(d.h1, d.description, path), ...(d.updated ? { dateModified: d.updated } : {}) },
   ...howToLd(d.h1, d.description, d.steps, d.totalTime),
+  ...(isPue ? [webAppLd("PUE calculator", "Calculate PUE, DCiE and estimated annual savings.", "resources/calculators/pue/")] : []),
   ...(d.dataset ? [datasetLd(d.dataset.name, d.dataset.description, path, d.dataset.variables)] : []),
   ...faqLd(d.faq),
 ];
@@ -46,14 +49,16 @@ const jsonLd = [
 >
   <article class="container page guide">
     <div class="guide-head">
+      {isPue && <span class="eyebrow">Free tool · runs in your browser, no data leaves it</span>}
       <h1>{d.h1}</h1>
       <span class="guide-meta">Guide{d.calculator ? " + calculator" : ""}{d.dataset ? " + data" : ""} · {d.faq.length} questions answered{d.updated ? ` · updated ${d.updated}` : ""}</span>
     </div>
     {d.calculator ? (
-      <div class="guide-top">
+      <div class:list={["guide-top", { "guide-wide": isPue }]}>
         <p class="direct-answer">{d.directAnswer}</p>
         <div class="guide-calc">
           {d.calculator === "rack-power" && <RackPowerCalc />}
+          {isPue && <PueCalc />}
           {d.calculator === "tokens-per-kwh" && <TokensCalc />}
           {d.calculator === "dcim-cost" && <DcimCostCalc />}
         </div>
@@ -74,7 +79,11 @@ const jsonLd = [
         <div class:list={["grid", { "grid-2": d.clips.length > 1 }]}>{d.clips.map((c) => <Clip name={c.name} title={c.title} caption={c.caption} />)}</div>
       </section>
     )}
-    <aside class="guide-seeit">
+    {isPue ? (
+      <aside class="prose">
+        <p>For a rack-level check, use <a href={u("product/facility/")}>DC Sim’s Power layer</a> to see load per rack, PDU and UPS in 3D. <a href={tryHref("en")}>Try DC Sim</a> and fail a feed to see what goes dark.</p>
+      </aside>
+    ) : <aside class="guide-seeit">
       <Image class="only-dark" src={seeIt} alt="A data hall in DC Sim with the lights off: racks glow green from their LEDs." widths={[480, 960]} sizes="(max-width: 900px) 100vw, 560px" format="webp" quality={72} loading="lazy" />
       <Image class="only-light" src={seeItLit} alt="A data hall in DC Sim with the lights on: rows of black racks on a light floor." widths={[480, 960]} sizes="(max-width: 900px) 100vw, 560px" format="webp" quality={72} loading="lazy" />
       <div class="guide-seeit-copy">
@@ -83,9 +92,9 @@ const jsonLd = [
         <p>Import your Devices and Power sheets and see load per rack, PDU and UPS in 3D, then fail a feed and watch what goes dark. We show it on your own file in a walkthrough.</p>
         <div class="btn-row"><a class="cs-btn cs-btn--primary" href={mailto("DC Sim walkthrough", "Hi Da,\n\nI'd like a walkthrough of DC Sim with our own file.\n\nRacks: \nCompany: \n")}>Request a walkthrough</a><a class="cs-btn cs-btn--secondary" href={u("resources/excel-template/")}>The Excel template</a></div>
       </div>
-    </aside>
+    </aside>}
     <Faq items={d.faq} />
-    <TemplateCTA />
+    {!isPue && <TemplateCTA />}
     {d.related.length > 0 && (
       <nav class="section guide-related" aria-label="Related">
         <span class="eyebrow">Related</span>
@@ -101,6 +110,7 @@ const jsonLd = [
   .guide .direct-answer { margin-top: 32px; }
   .guide-top { margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; align-items: stretch; }
   .guide-top .direct-answer { margin: 0; max-width: none; }
+  .guide-top.guide-wide { grid-template-columns: minmax(0, 1fr); }
   .guide-calc .calc { margin: 0; height: 100%; }
   .guide .prose { margin-top: 40px; }
   .guide-steps { margin-top: 48px; }

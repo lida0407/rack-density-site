@@ -42,7 +42,7 @@ const guides = defineCollection({
     section: z.literal("guides").default("guides"),
     order: z.number().default(0),
     faq,
-    calculator: z.enum(["rack-power", "tokens-per-kwh", "dcim-cost"]).optional(),
+    calculator: z.enum(["rack-power", "tokens-per-kwh", "dcim-cost", "pue"]).optional(),
     shots: z.array(shot).default([]),
     // SEO-GEO-PLAN §3/§5: steps → HowTo, a "see it in the twin" clip, a Dataset for data pages, 3 related links.
     steps: z.array(z.object({ name: z.string(), text: z.string() })).default([]),
