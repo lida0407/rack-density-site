@@ -1,0 +1,60 @@
+---
+import Base from "../../../../layouts/dc/Base.astro";
+import CapacityCalc from "../../../../components/dc/CapacityCalc.astro";
+import Faq from "../../../../components/dc/Faq.astro";
+import TemplateCTA from "../../../../components/dc/TemplateCTA.astro";
+import { faqLd, webAppLd } from "../../../../lib/dc/schema";
+import { tryHref } from "../../../../lib/dc/try";
+import { u } from "../../../../lib/dc/url";
+
+const title = "Data center capacity planning calculator";
+const path = "resources/calculators/capacity-planning/";
+const description = "Estimate when rack space, IT power or cooling will run out. Compare monthly and compound growth, add a project and see which resource hits its threshold first.";
+const faq = [
+  { q: "How do I calculate data center capacity in months?", a: "For steady growth, divide the remaining U or kW up to your threshold by the amount you add each month. The shortest time is your estimated runway." },
+  { q: "Is 80 % a required utilisation limit?", a: "Here it is an adjustable planning trigger. Choose a threshold that gives your team time to act and check individual equipment limits separately." },
+  { q: "What if the room is already over the threshold?", a: "The calculator shows zero months for that resource. Check the separate time to 100 % to see whether you have already used all surviving capacity." },
+  { q: "Can I plan for GPU racks arriving in one month?", a: "Yes. Enable the project and enter the month, occupied U, IT draw and estimated heat added at that point. Exclude that installation from the baseline growth rate to avoid counting it twice." },
+  { q: "Why does a resource show no limit?", a: "At the current growth rate, the load never reaches that line, even with the project included. Compound growth from zero stays at zero until you add a load." },
+  { q: "Does the forecast stop at five years?", a: "The chart and slider cover 60 months. The estimated crossing times include later growth and projects beyond the chart." },
+];
+---
+<Base
+  title={title}
+  description={description}
+  path={path}
+  crumbs={[{ name: "Resources", path: "resources/" }, { name: "Calculators", path: "resources/calculators/" }, { name: "Capacity planning", path }]}
+  jsonLd={[webAppLd(title, description, path), ...faqLd(faq)]}
+>
+  <article class="container page">
+    <header class="page-head">
+      <span class="eyebrow">Free tool · runs in your browser, no data leaves it</span>
+      <h1>{title}</h1>
+      <p class="direct-answer">For each resource, multiply usable capacity by your planning threshold, subtract today’s load and divide by monthly growth. The shortest estimated time tells you which of rack space, IT power or cooling needs attention first.</p>
+    </header>
+    <CapacityCalc />
+    <div class="prose">
+      <h2>How it is calculated</h2>
+      <p>Use the same room or zone for every input. For a 2N power system, enter what either independent side can carry alone. For N+1 cooling, enter the estimated capacity available with one unit out. See <a href="https://journal.uptimeinstitute.com/survey-findings-link-higher-redundancy-to-lower-outage-risk/">Uptime Institute’s redundancy definitions</a>.</p>
+      <p>Start with the highest total IT draw measured at one time. The default estimated heat load equals IT draw. Edit it if the cooling zone serves a different load. The <a href="https://datacenters.lbl.gov/sites/default/files/DOE%20AM%20Tool--Data%20Collection%20Guide%20v2.1%20%2812-3-2021%29.pdf#page=11">US Department of Energy air management guide</a> covers metering rack power and estimating heat release.</p>
+      <p>Let C be usable capacity, L the current load and p the threshold as a fraction. Utilisation is L ÷ C × 100 %. Calculate each crossing twice, first with your chosen p and then with p = 1 for full capacity.</p>
+      <ul>
+        <li><strong>Linear growth.</strong> Months = (p × C − L) ÷ monthly growth. The kW increase applies separately to IT draw and estimated heat. Space grows in U.</li>
+        <li><strong>Compound growth.</strong> For annual growth a as a fraction, the monthly rate g = (1 + a)<sup>1/12</sup> − 1. Months = ln(p × C ÷ L) ÷ ln(1 + g).</li>
+        <li><strong>Planned project.</strong> Keep any earlier crossing. Otherwise grow the load up to the project month, add the project once and check again. If the new total is still below the line, add the remaining months from that new starting load.</li>
+      </ul>
+      <p>A resource already at or above the line has zero runway. A flat load below the line has no limit unless the project takes it across. The estimated calendar month starts from today and uses the unrounded time. Move the slider to inspect whole months.</p>
+      <h3>Worked example</h3>
+      <p>A room has 400 U installed and 260 U occupied. IT draw and estimated heat are each 70 kW. Usable power is 120 kW and estimated cooling with one unit lost is 110 kW. Set the threshold to 80 % and linear growth to 4 U and 1.5 kW per month. Leave the project off to estimate the first crossing.</p>
+      <ul>
+        <li>Space reaches 320 U in (320 − 260) ÷ 4 = <strong>15 months</strong>.</li>
+        <li>Power reaches 96 kW in (96 − 70) ÷ 1.5 ≈ <strong>17.3 months</strong>.</li>
+        <li>Cooling reaches 88 kW in (88 − 70) ÷ 1.5 = <strong>12 months</strong>.</li>
+      </ul>
+      <p><strong>Cooling binds first.</strong> At month 12, 92 U and 32 kW of power remain unused. Of that stranded capacity, only 12 U and 8 kW remain below the other planning thresholds. Read the <a href={u("resources/guides/data-center-capacity-planning/")}>data center capacity planning guide</a> for the measurement and review checklist.</p>
+      <p>Import your Excel inventory into <a href={u("product/design/")}>DC Sim design mode</a> to check U fit, weight, breaker load and estimated cooling against heat. Run the N−1 audit or <a href={tryHref("en")}>try DC Sim for 60 minutes</a>. The trial is play only and saves nothing.</p>
+    </div>
+    <Faq items={faq} />
+    <TemplateCTA compact />
+  </article>
+</Base>
