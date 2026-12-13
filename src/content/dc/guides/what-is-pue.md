@@ -25,7 +25,7 @@ faq:
 
 ## The PUE formula and what the number means
 
-**PUE = total data center energy ÷ IT equipment energy.** Both readings use the same unit, usually kilowatt-hours (kWh). The units cancel, so PUE is a ratio. [The Green Grid’s definition](https://www.thegreengrid.org/resources/glossary?combine=pue) puts all the energy entering the facility on top and the energy used by IT equipment underneath.
+**PUE = total data center energy ÷ IT equipment energy.** Both readings use the same unit, usually kilowatt-hours (kWh). The units cancel, so PUE is a ratio. [ISO/IEC 30134-2](https://www.iso.org/standard/63451.html), the international standard for PUE, defines it as the ratio of the data centre's total energy consumption to the energy consumed by IT equipment.
 
 Imagine a meter at the entrance to a dedicated data center and a second set of meters at the IT equipment. The gap between their totals is the energy spent supporting the IT load. To see the size of that gap on the electricity bill, reverse the division.
 
@@ -43,7 +43,7 @@ Mark the meters on a drawing of the power path. Start with the rooms and equipme
 
 Now trace the IT side. Include servers, storage and network equipment. If a rack takes power from two feeds, add the actual energy delivered by both. Count each kWh once. Adding the reading at the UPS output to readings from the racks it supplies counts some energy twice.
 
-A shared building takes more care. Suppose the main meter covers offices and a server room, while the room panel misses a central chiller. The building meter includes unrelated loads and the panel misses part of the cooling cost. Record which loads each meter covers and how you attributed shared services. [ISO/IEC 30134-2](https://www.iso.org/standard/30134-2) defines the PUE key performance indicator and covers measurement categories, mixed-use buildings, on-site generation and reporting.
+A shared building takes more care. Suppose the main meter covers offices and a server room, while the room panel misses a central chiller. The building meter includes unrelated loads and the panel misses part of the cooling cost. Record which loads each meter covers and how you attributed shared services. [ISO/IEC 30134-2](https://www.iso.org/standard/63451.html) defines the PUE key performance indicator and covers measurement categories, mixed-use buildings, on-site generation and reporting.
 
 ### Match the dates and add the energy first
 
@@ -68,7 +68,7 @@ If you only have load estimates, start with average electrical power. For exampl
 
 ## What is partial PUE?
 
-Partial PUE (pPUE) narrows the measurement boundary. [The Green Grid](https://www.thegreengrid.org/resources/glossary?combine=pue) gives cooling as an example of a function you can isolate. Write down exactly which equipment you included before comparing the result with another reading.
+Partial PUE (pPUE) narrows the measurement boundary to part of the facility, for example the cooling system; [ISO/IEC 30134-2](https://www.iso.org/standard/63451.html) lists it among the derivatives of PUE. Write down exactly which equipment you included before comparing the result with another reading.
 
 Suppose a room uses 100,000 kWh for IT and its dedicated cooling equipment uses 20,000 kWh. A cooling-only partial PUE is (100,000 + 20,000) ÷ 100,000 = **1.20**. You can use that number to track changes to the room’s cooling. It leaves out upstream electrical losses and lighting, so label it as partial wherever you report it.
 

@@ -41,7 +41,7 @@ const faq = [
       <p>A facility uses 1,500,000 kWh in a year, including 1,000,000 kWh for IT. PUE is 1.50, DCiE is 66.7 % and overhead is 33.3 %. The 500,000 kWh of overhead costs USD 60,000 at USD 0.12 per kWh.</p>
       <p>At a target of 1.30, estimated annual savings are 1,000,000 × (1.50 − 1.30) = <strong>200,000 kWh</strong>, worth <strong>USD 24,000</strong>.</p>
       <h3>Sources and measurement boundaries</h3>
-      <p>See <a href="https://www.thegreengrid.org/resources/glossary?combine=pue">The Green Grid’s PUE definition</a>, <a href="https://www.iso.org/standard/30134-2">ISO/IEC 30134-2</a> and section 8.1 of the <a href="https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf#page=38">US Department of Energy design guide</a>. For help choosing meters, read <a href={u("resources/guides/what-is-pue/")}>What is PUE?</a></p>
+      <p>See <a href="https://www.iso.org/standard/63451.html">ISO/IEC 30134-2</a>, the international standard for PUE (the 2016 edition, since replaced by a 2026 edition), and section 8.1 of the <a href="https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf#page=38">US Department of Energy design guide</a>. For help choosing meters, read <a href={u("resources/guides/what-is-pue/")}>What is PUE?</a></p>
     </section>
     <Faq items={faq} />
     <p>To check the power path behind the IT load, use <a href={u("product/facility/")}>DC Sim’s Power layer</a> to fail a feed and see which racks go dark. <a href={tryHref("en")}>Try DC Sim</a> for 60 minutes. Play only, nothing saved.</p>
