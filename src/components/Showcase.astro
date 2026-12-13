@@ -19,7 +19,6 @@ const items = slides.map((slide, index) => {
     srcset: `${src} 1x, ${u(`/hero/${slide.image}-2x.webp`)} 2x`,
   };
 });
-const count = String(items.length).padStart(2, '0');
 const first = items[0];
 ---
 <link rel="preload" as="image" type="image/webp" href={first.src} imagesrcset={first.srcset} fetchpriority="high" />
@@ -29,11 +28,11 @@ const first = items[0];
       <div class="title">
         <p class="kicker">
           <span class="bars" aria-hidden="true"></span>
-          {items.map((p, i) => <span data-item={i} hidden={i !== 0}>{p.name} — {p.number} / {count}</span>)}
+          {items.map((p, i) => <span data-item={i} hidden={i !== 0}>{p.name}</span>)}
         </p>
         <h1>
           {items.map((p, i) => (
-            <span data-item={i} hidden={i !== 0}>{p.headline[0]}{" "}<br />{p.headline[1]}</span>
+            <span data-item={i} hidden={i !== 0}><span class="ln"><span>{p.headline[0]}</span></span>{" "}<span class="ln"><span>{p.headline[1]}</span></span></span>
           ))}
         </h1>
       </div>
@@ -62,15 +61,17 @@ const first = items[0];
       </div>
     </div>
     <div class="switcher" role="group" aria-label="Select a slide">
+      <div class="picks">
       {items.map((p, i) => (
-        <button type="button" class="pick" data-id={p.id} data-product={p.product} data-slide-edition={p.edition} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={p.name}>
+        <button type="button" title={p.label ?? p.name} class="pick" data-id={p.id} data-product={p.product} data-slide-edition={p.edition} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={p.name}>
           <span class="thumb"><img src={p.thumb} width="160" height="128" alt="" /></span>
           <span class="label">{p.label ?? p.name}</span>
         </button>
       ))}
+      </div>
       <div class="steps">
         <span class="position" aria-live="polite" aria-atomic="true">
-          <span class="sr-only">{first.name} </span><b>{first.number}</b> / {count}
+          {first.name}
         </span>
         <button type="button" class="back" aria-label="Previous slide">←</button>
         <button type="button" class="forward" aria-label="Next slide">→</button>
@@ -85,9 +86,18 @@ const first = items[0];
     const picks = [...show.querySelectorAll<HTMLButtonElement>('.pick')];
     const items = show.querySelectorAll<HTMLElement>('[data-item]');
     const position = show.querySelector('.position')!;
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const ease = 'cubic-bezier(.22, 1, .36, 1)';
+    const spring = 'cubic-bezier(.34, 1.42, .64, 1)';
     let current = 0;
-    function select(index: number) {
-      current = (index + picks.length) % picks.length;
+    function select(index: number, dir?: number) {
+      const next = (index + picks.length) % picks.length;
+      if (next === current) return;
+      const way = dir ?? Math.sign(next - current);
+      const before = current;
+      current = next;
+      const moving = !still.matches && typeof Element.prototype.animate === 'function';
+      const leaving = moving ? show.querySelector<HTMLElement>(`.shot-wrap[data-item="${before}"]`) : null;
       const pick = picks[current];
       show.dataset.product = pick.dataset.product;
       show.dataset.edition = pick.dataset.slideEdition;
@@ -101,16 +111,51 @@ const first = items[0];
         }
       }
       picks.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
-      position.querySelector('.sr-only')!.textContent = pick.getAttribute('aria-label') + ' ';
-      position.querySelector('b')!.textContent = String(current + 1).padStart(2, '0');
+      position.textContent = pick.getAttribute('aria-label');
+      if (moving) play(before, way, leaving);
+    }
+    // Slide change: the old product is thrown out sideways while the new one swings in,
+    // the headline lines rise in turn, the seal spins on and the copy follows.
+    function play(before: number, way: number, leaving: HTMLElement | null) {
+      show.querySelectorAll<HTMLElement>('.shot-wrap, .seal, .ln > span, .details > div, .kicker > span[data-item]')
+        .forEach((el) => el.getAnimations().forEach((a) => a.finish()));
+      if (leaving) {
+        leaving.hidden = false;
+        leaving.classList.add('leaving');
+        leaving.animate([
+          { transform: 'none', opacity: 1 },
+          { transform: `translateX(${-way * 38}%) rotate(${-way * 14}deg) scale(.72)`, opacity: 0 },
+        ], { duration: 520, easing: ease }).finished.then(() => {
+          leaving.classList.remove('leaving');
+          leaving.hidden = Number(leaving.dataset.item) !== current;
+        }, () => {});
+      }
+      const shot = show.querySelector<HTMLElement>(`.shot-wrap[data-item="${current}"]`);
+      shot?.animate([
+        { transform: `translateX(${way * 46}%) rotate(${way * 18}deg) scale(.6)`, opacity: 0 },
+        { transform: 'none', opacity: 1 },
+      ], { duration: 900, delay: 90, easing: spring, fill: 'backwards' });
+      shot?.querySelector('.seal')?.animate([
+        { transform: 'rotate(-160deg) scale(0)' },
+        { transform: 'rotate(12deg) scale(1)' },
+      ], { duration: 700, delay: 520, easing: spring, fill: 'backwards' });
+      show.querySelectorAll<HTMLElement>(`h1 > [data-item="${current}"] .ln > span`).forEach((line, i) => {
+        line.animate([{ transform: 'translateY(105%)' }, { transform: 'none' }],
+          { duration: 720, delay: 60 + i * 110, easing: ease, fill: 'backwards' });
+      });
+      for (const sel of [`.kicker > [data-item="${current}"]`, `.details > [data-item="${current}"]`]) {
+        show.querySelector<HTMLElement>(sel)?.animate(
+          [{ transform: 'translateY(14px)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+          { duration: 560, delay: sel.startsWith('.kicker') ? 40 : 300, easing: ease, fill: 'backwards' });
+      }
     }
     picks.forEach((button, i) => button.addEventListener('click', () => select(i)));
-    show.querySelector('.back')!.addEventListener('click', () => select(current - 1));
-    show.querySelector('.forward')!.addEventListener('click', () => select(current + 1));
+    show.querySelector('.back')!.addEventListener('click', () => select(current - 1, -1));
+    show.querySelector('.forward')!.addEventListener('click', () => select(current + 1, 1));
     show.querySelector('.switcher')!.addEventListener('keydown', (event) => {
       if (!(event instanceof KeyboardEvent) || event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key === 'ArrowLeft') select(current - 1);
-      else if (event.key === 'ArrowRight') select(current + 1);
+      if (event.key === 'ArrowLeft') select(current - 1, -1);
+      else if (event.key === 'ArrowRight') select(current + 1, 1);
       else if (event.key === 'Home') select(0);
       else if (event.key === 'End') select(picks.length - 1);
       else return;
@@ -118,7 +163,6 @@ const first = items[0];
       if (picks.includes(event.target as HTMLButtonElement)) picks[current].focus({ preventScroll: true });
     });
 
-    const still = matchMedia('(prefers-reduced-motion: reduce)');
     const art = show.querySelector<HTMLElement>('.art')!;
     show.addEventListener('pointermove', (event) => {
       if (still.matches || event.pointerType !== 'mouse') return;
@@ -132,6 +176,7 @@ const first = items[0];
 </script>
 
 <style>
+  @property --stock { syntax: '<color>'; inherits: true; initial-value: transparent; }
   /* Keep the dark edition inks on saturated stock in both site themes. */
   .showcase {
     --stock: var(--accent);
@@ -145,6 +190,7 @@ const first = items[0];
     line-height: 1.6;
     overflow: clip;
   }
+  .showcase { transition: --stock .7s ease; }
   .showcase[data-product="homelab"] { --stock: var(--accent-strong); }
   .showcase[data-product="calculator"] { --stock: var(--warn); }
   :global(html[data-theme="light"]) .showcase { --wash: 12%; }
@@ -261,12 +307,16 @@ const first = items[0];
   .seal b { font: 900 2.67em/.99 'Inter Variable', var(--font-sans); letter-spacing: -.07em; }
   .seal b.compact { font-size: 1.83em; }
 
-  .switcher, .steps { display: flex; align-items: center; }
+  .picks, .steps { display: flex; align-items: center; }
   .switcher {
-    gap: clamp(16px, 3.15vw, 52px);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
     border-top: 1px solid color-mix(in srgb, var(--press) 45%, transparent);
     padding: clamp(20px, 2.35vw, 36px) 0;
   }
+  .picks { gap: clamp(10px, 1.4vw, 20px); min-width: 0; }
+  .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .pick {
     gap: 13px;
     border: 0;
@@ -285,20 +335,20 @@ const first = items[0];
   }
   .pick:hover .thumb { background: color-mix(in srgb, var(--paper) 46%, transparent); }
   .pick[aria-pressed="true"] .thumb { border-color: var(--press); background: var(--paper); box-shadow: 2px 3px var(--press); }
-  .steps { margin-left: auto; gap: 10px; }
-  .position { margin-right: 14px; white-space: nowrap; }
+  .steps { grid-column: 2; gap: 14px; }
+  .position { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  h1 .ln { display: block; overflow-x: visible; overflow-y: clip; padding-block: .09em; margin-block: -.09em; }
+  h1 .ln > span { display: inline-block; }
+  .art { position: relative; }
+  .shot-wrap.leaving { position: absolute; inset: 0 auto auto 0; }
   .steps button { width: clamp(44px, 4vw, 58px); aspect-ratio: 1; font-size: 1.6rem; line-height: 1; }
 
   @media (prefers-reduced-motion: no-preference) {
     .hardware { transform: var(--shift, translate(0, 0)); transition: transform .42s ease-out; }
-    .shot-wrap { animation: lift .38s ease-out; }
-    @keyframes lift { from { transform: translateY(10px); } }
     .steps button, .thumb, .actions a { transition: background-color .16s, color .16s; }
   }
   @media (max-width: 965px) {
     .pick { gap: 8px; }
-    .switcher { gap: 16px; }
-    .position { margin-right: 2px; }
     .actions a { padding-inline: 16px; }
   }
   @media (max-width: 830px) {
@@ -313,15 +363,14 @@ const first = items[0];
     .seal div { border-width: 1px; }
     .details { padding-top: 5px; width: 100%; }
     .details p { max-width: 100%; margin-bottom: 18px; }
-    .switcher { gap: 10px; padding-block: 20px; }
-    .label { display: none; }
+    .switcher { grid-template-columns: 1fr; justify-items: center; gap: 14px; padding-block: 20px; }
+    .steps { grid-column: 1; }
     .thumb { width: clamp(52px, 16.4vw, 78px); padding: 2px; }
-    .position { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-    .steps { gap: 6px; }
+    .steps { gap: 12px; }
   }
   @media (max-width: 380px) {
     .actions { gap: 8px; }
     .actions a { font-size: 14px; padding-inline: 12px; gap: 6px; }
-    .switcher { gap: 7px; }
+    .picks { gap: 7px; }
   }
 </style>
