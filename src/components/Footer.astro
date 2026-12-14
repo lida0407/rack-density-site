@@ -1,19 +1,25 @@
 ---
-// Shared footer (marketing/SITE-NAV.md): RACKDENSITY · Homelab Twin · DC Sim · Company, plus the product switcher and the "Our other sites" row (SISTER_SITES).
-// Self-contained styles (hub/homelab and DC stylesheets).
+// Shared footer: RACKDENSITY wordmark, product switcher, five columns (DC Sim, Homelab Twin, Calculators, Resources, Company),
+// "Our other sites" row (SISTER_SITES), and legal/attribution line. Self-contained styles (hub/homelab and DC stylesheets).
 import { ui, fill, label, lp, type Locale } from '../i18n';
-import { BRAND, PRODUCT_NAME, DC_PRODUCT_NAME, COMPANY } from '../config/brand';
-import { FOOTER, PRODUCTS, SISTER_SITES, type Section } from '../config/nav';
+import { BRAND, COMPANY } from '../config/brand';
+import { NAV, FOOTER_COMPANY, PRODUCTS, SISTER_SITES, type Section, type NavLink } from '../config/nav';
 
 interface Props { section?: Section; locale?: Locale }
 const { section = 'hub', locale = 'en' } = Astro.props;
 const t = ui(locale);
 const brandA = BRAND.slice(0, 4), brandB = BRAND.slice(4);
+const groupLinks = (g: (typeof NAV)[number]): NavLink[] => [
+  ...(g.overview ? [g.overview] : []),
+  ...(g.groups ? g.groups.flatMap((sg) => sg.items) : []),
+  ...(g.items ?? []),
+];
 const cols = [
-  { h: BRAND, links: FOOTER.hub },
-  { h: PRODUCT_NAME, links: FOOTER.homelab },
-  { h: DC_PRODUCT_NAME, links: FOOTER.dc },
-  { h: t.company, links: locale === 'de' ? [...FOOTER.company, { href: '/impressum', label: 'Legal notice' }] : FOOTER.company },
+  ...NAV.map((g) => ({ h: label(locale, g.label), links: groupLinks(g) })),
+  {
+    h: t.company,
+    links: locale === 'de' ? [...FOOTER_COMPANY, { href: '/impressum', label: 'Legal notice' }] : FOOTER_COMPANY,
+  },
 ];
 const ext = (href: string) => /^(https?:|mailto:)/.test(href);
 ---
@@ -66,7 +72,7 @@ const ext = (href: string) => /^(https?:|mailto:)/.test(href);
   .sf-pill.is-current { background: var(--pa); color: var(--pon); font-weight: 600; }
   .sf-pill.is-current .sf-led { background: var(--pon); }
   .sf-cols { display: grid; gap: 22px; grid-template-columns: 1fr 1fr; }
-  @media (min-width: 860px) { .sf-cols { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 860px) { .sf-cols { grid-template-columns: repeat(5, 1fr); } }
   .sf-h { margin: 0 0 10px; color: var(--ink-dim); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
   li a { display: inline-block; padding: 3px 0; color: var(--ink-muted); text-decoration: none; overflow-wrap: anywhere; }

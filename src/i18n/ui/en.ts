@@ -13,7 +13,13 @@ export const en = {
   simulated: 'simulated data', demoLab: 'Demo lab', transcript: 'What the clip shows', impressum: 'Legal notice',
   /** Nav and footer labels, keyed by the English label (also used for DC labels until DC adds its own). */
   labels: {
-    Calculator: 'Calculator', Devices: 'Devices', Learn: 'Learn', Pricing: 'Pricing', Changelog: 'Changelog', 'See it': 'See it',
+    Calculator: 'Calculator', Calculators: 'Calculators', 'All calculators': 'All calculators',
+    'Data center': 'Data center', Homelab: 'Homelab', 'Try free': 'Try free', Company: 'Company',
+    'Data center power': 'Data center power', 'Capacity planning': 'Capacity planning', PUE: 'PUE',
+    'Tokens per kWh': 'Tokens per kWh', 'DCIM cost': 'DCIM cost', 'Rack density': 'Rack density',
+    'Server power': 'Server power', 'UPS runtime': 'UPS runtime', RAID: 'RAID',
+    'DC guides': 'DC guides', 'Homelab Learn': 'Homelab Learn', Videos: 'Videos',
+    Devices: 'Devices', Learn: 'Learn', Pricing: 'Pricing', Changelog: 'Changelog', 'See it': 'See it',
     'All products': 'All products', 'Rack Density Calculator': 'Rack Density Calculator', 'UPS Runtime Calculator': 'UPS Runtime Calculator', 'Server Power Calculator': 'Server Power Calculator',
     About: 'About', 'Device database': 'Device database', Overview: 'Overview', Privacy: 'Privacy', 'Legal notice': 'Legal notice',
     Product: 'Product', Integrations: 'Integrations', Partners: 'Partners', Resources: 'Resources', 'Excel template': 'Excel template',

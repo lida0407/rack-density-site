@@ -1,7 +1,7 @@
 ---
 interface Action { label: string; href: string }
 interface Props {
-  variant: 'raid' | 'capacity' | 'pue' | 'power';
+  variant: 'raid' | 'capacity' | 'pue' | 'power' | 'hub';
   kicker: string;
   headline: [string, string];
   copy: string;
@@ -24,6 +24,11 @@ const branches = [
   { d: 'M242 207H306', width: 42, color: 'var(--paper)' },
   { d: 'M306 207C363 207 323 101 394 101H438', width: 28, color: 'var(--ok)' },
   { d: 'M306 207C363 207 323 302 394 302H438', width: 14, color: 'var(--data)' },
+];
+const hubBars = [
+  { x: 40, start: 0.42, end: 0.68, lag: '0s' },
+  { x: 96, start: 0.55, end: 0.84, lag: '.18s' },
+  { x: 152, start: 0.36, end: 0.58, lag: '.36s' },
 ];
 ---
 <header class="calc-hero" data-variant={variant} data-edition={variant === 'raid' ? 'homelab' : 'dc'}>
@@ -53,13 +58,13 @@ const branches = [
               <stop offset=".08" stop-color="var(--bg-300)" />
               <stop offset="1" stop-color="var(--bg-100)" />
             </linearGradient>
-            {(variant === 'raid' || variant === 'capacity') && (
+            {(variant === 'raid' || variant === 'capacity' || variant === 'hub') && (
               <g id="bolt">
                 <circle r="6" fill="var(--line-strong)" stroke="var(--press)" stroke-width="2" />
                 <path d="M-3 2L3 -2" stroke="var(--press)" stroke-width="2" />
               </g>
             )}
-            {variant === 'raid' && (
+            {(variant === 'raid' || variant === 'hub') && (
               <pattern id="vents" patternUnits="userSpaceOnUse" width="9" height="7">
                 <rect width="7" height="4" rx="2" fill="var(--press)" />
               </pattern>
@@ -218,6 +223,86 @@ const branches = [
               ))}
             </g>
           )}
+
+          {variant === 'hub' && (
+            <g>
+              {/* Top-left: power meter (needle) */}
+              <g transform="translate(44 28)">
+                <rect class="shadow" x="8" y="10" width="264" height="182" rx="12" />
+                <rect class="case" width="264" height="182" rx="12" />
+                <use href="#bolt" x="18" y="18" />
+                <use href="#bolt" x="246" y="18" />
+                <rect x="18" y="34" width="228" height="114" rx="6" />
+                <g transform="translate(132 132)">
+                  <path d="M-76 0A76 76 0 0 1 76 0" fill="none" stroke="var(--line-strong)" stroke-width="6" />
+                  {range(9).map(i => (
+                    <path d={i % 2 ? 'M0 -72V-64' : 'M0 -72V-58'} transform={`rotate(${i * 22.5 - 90})`}
+                      stroke={i >= 7 ? 'var(--warn)' : 'var(--paper)'} stroke-width={i % 2 ? 2 : 3} />
+                  ))}
+                  <path class="loop hub-needle" d="M-5 6L0 -62L5 6Z" fill="var(--warn)" />
+                  <circle r="9" fill="var(--paper)" />
+                </g>
+                <circle class="loop hub-led" cx="228" cy="50" r="5" />
+                <text class="label" x="132" y="170">Power</text>
+              </g>
+
+              {/* Top-right: capacity bar gauge */}
+              <g transform="translate(332 28)">
+                <rect class="shadow" x="8" y="10" width="264" height="182" rx="12" />
+                <rect class="case" width="264" height="182" rx="12" />
+                <use href="#bolt" x="18" y="18" />
+                <use href="#bolt" x="246" y="18" />
+                <rect x="18" y="34" width="228" height="114" rx="6" />
+                {hubBars.map(({ x, start, end, lag }, i) => (
+                  <g transform={`translate(${x} 46)`}>
+                    <rect width="40" height="90" rx="3" stroke="var(--line-strong)" stroke-width="2" />
+                    <rect class:list={['loop', 'hub-bar', { warn: i === 1 }]} style={`--start:${start};--end:${end};--lag:${lag}`}
+                      x="4" y="4" width="32" height="82" />
+                  </g>
+                ))}
+                <path d="M28 64H236" stroke="var(--paper)" stroke-width="2.5" stroke-dasharray="6 4" />
+                <text class="label" x="132" y="170">Capacity</text>
+              </g>
+
+              {/* Bottom-left: PUE dial */}
+              <g transform="translate(44 230)">
+                <rect class="shadow" x="8" y="10" width="264" height="182" rx="12" />
+                <rect class="case" width="264" height="182" rx="12" />
+                <use href="#bolt" x="18" y="18" />
+                <use href="#bolt" x="246" y="18" />
+                <rect x="18" y="34" width="228" height="114" rx="6" />
+                <g transform="translate(92 91)">
+                  <circle r="46" stroke="var(--line-strong)" stroke-width="3" />
+                  {range(11).map(i => (
+                    <path d={i % 5 ? 'M0 -40V-35' : 'M0 -40V-30'} transform={`rotate(${i * 18 - 90})`}
+                      stroke={i === 5 ? 'var(--stock)' : 'var(--paper)'} stroke-width={i % 5 ? 2 : 3} />
+                  ))}
+                  <path class="loop needle" d="M-4 5L0 -34L4 5Z" fill="var(--warn)" />
+                  <circle r="6" fill="var(--paper)" />
+                </g>
+                <text class="value" x="192" y="102">1.5</text>
+                <text class="label" x="132" y="170">PUE</text>
+              </g>
+
+              {/* Bottom-right: drive bay with LEDs */}
+              <g transform="translate(332 230)">
+                <rect class="shadow" x="8" y="10" width="264" height="182" rx="12" />
+                <rect class="case" width="264" height="182" rx="12" />
+                <use href="#bolt" x="18" y="18" />
+                <use href="#bolt" x="246" y="18" />
+                <rect x="18" y="34" width="228" height="114" rx="6" />
+                {range(4).map(i => (
+                  <g transform={`translate(${28 + i * 54} 42)`}>
+                    <rect class="case" width="46" height="98" rx="4" />
+                    <path d="M9 12H37V52H9Z" class="slots" />
+                    <rect x="7" y="60" width="32" height="30" rx="3" />
+                    <circle class="loop activity" style={`--lag:${i * .16}s`} cx="23" cy="75" r="5" />
+                  </g>
+                ))}
+                <text class="label" x="132" y="170">RAID</text>
+              </g>
+            </g>
+          )}
         </svg>
         <div class="seal"><div><b>{seal[0]}</b>{seal[1]}</div></div>
       </div>
@@ -288,7 +373,8 @@ const branches = [
     color: var(--press);
     overflow: clip;
   }
-  .calc-hero[data-variant="raid"] { --stock: var(--warn); }
+  .calc-hero[data-variant="raid"],
+  .calc-hero[data-variant="hub"] { --stock: var(--warn); }
   :global(html[data-theme="light"]) .calc-hero { --wash: 12%; }
   /* Leave the calculator's first controls below the sticky site header. */
   .calc-hero + :global(*) :global([id$="-calc"]) { scroll-margin-top: calc(var(--size-top-bar) + 18px); }
@@ -330,7 +416,8 @@ const branches = [
     transform: scaleX(.76);
     transform-origin: left center;
   }
-  [data-variant="raid"] .display { font-size: min(8.4vw, 116px); }
+  [data-variant="raid"] .display,
+  [data-variant="hub"] .display { font-size: min(8.4vw, 116px); }
   [data-variant="capacity"] .display { font-size: min(9vw, 125px); transform: scaleX(.79); }
   [data-variant="power"] .display { font-size: min(7.1vw, 98px); }
   .ln { display: block; width: max-content; overflow-y: clip; padding-block: .09em; margin-block: -.09em; }
@@ -420,7 +507,8 @@ const branches = [
     .stage { display: flex; flex-direction: column; align-items: stretch; width: min(90%, 570px); padding-block: 32px; }
     .kicker { margin-bottom: 16px; font-size: clamp(11px, 2.94vw, 13px); }
     .display { font-size: min(15vw, 95px); }
-    [data-variant="raid"] .display { font-size: min(17vw, 108px); }
+    [data-variant="raid"] .display,
+    [data-variant="hub"] .display { font-size: min(17vw, 108px); }
     [data-variant="capacity"] .display { font-size: min(18.25vw, 116px); }
     [data-variant="power"] .display { font-size: min(14.2vw, 90px); }
     .copy { max-width: none; margin-bottom: 18px; }
@@ -524,6 +612,21 @@ const branches = [
     22% { transform: rotate(12deg); }
     32% { transform: rotate(-5deg); }
     42%, 82% { transform: rotate(0deg); }
+  }
+
+  .hub-needle { animation-name: hub-sweep; animation-timing-function: ease-in-out; }
+  .hub-bar { transform-box: fill-box; transform-origin: bottom; fill: var(--ok); animation-name: fill-up; }
+  .hub-bar.warn { animation-name: fill-up, limit; }
+  .hub-led { fill: var(--ok); animation-name: hub-tick; }
+  @keyframes hub-sweep {
+    0%, 100% { transform: rotate(-64deg); }
+    28% { transform: rotate(42deg); }
+    38% { transform: rotate(28deg); }
+    48%, 84% { transform: rotate(34deg); }
+  }
+  @keyframes hub-tick {
+    0%, 24%, 86%, 100% { fill: var(--ok); }
+    28%, 80% { fill: var(--warn); }
   }
 
   .wire { stroke: var(--ok); }
