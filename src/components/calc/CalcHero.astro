@@ -45,7 +45,7 @@ const branches = [
     </div>
 
     <div class="art">
-      <div class="shot" aria-hidden="true">
+      <div class="hero-art" aria-hidden="true">
         <svg class="hardware" viewBox="0 0 640 440" focusable="false" aria-hidden="true">
           <defs>
             <linearGradient id="chassis" x2="0" y2="1">
@@ -371,7 +371,7 @@ const branches = [
   .calc-hero :focus-visible { outline: 3px solid var(--press); outline-offset: 4px; }
 
   .art { position: relative; }
-  .shot { position: relative; pointer-events: none; }
+  .hero-art { position: relative; pointer-events: none; }
   .hardware { display: block; width: 100%; height: auto; fill: var(--press); }
   .pause { position: absolute; bottom: -8px; left: 0; width: 42px; height: 42px; padding: 0; }
   .pause[hidden], .pause:not(.paused) .play, .pause.paused .stop { display: none; }
@@ -440,7 +440,7 @@ const branches = [
     .ln + .ln > span { animation-delay: .17s; }
     .kicker, .details { animation: appear .56s var(--ease) .04s backwards; }
     .details { animation-delay: .3s; }
-    .shot { animation: arrive .9s var(--spring) .09s backwards; }
+    .hero-art { animation: arrive .9s var(--spring) .09s backwards; }
     .seal { animation: stamp .7s var(--spring) .52s backwards; }
   }
   @keyframes rise { from { transform: translateY(105%); } }
