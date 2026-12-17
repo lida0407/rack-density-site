@@ -34,13 +34,14 @@ const answer = [
   dims ? ` and measures ${dims} (W × H × D)` : '', '.',
   price ? (d.list_price?.kind === 'reseller' ? ` A reseller listed it at ${price.replace('List ', '')}.` : ` ${price.replace('List', 'Its list price was')}${d.list_price?.kind ? `, the ${PRICE_KIND[d.list_price.kind] ?? 'list price'}` : ''}.`) : '',
 ].join('');
-const qv = (value: number | null | undefined, unitCode: string) => (value ? { '@type': 'QuantitativeValue', value, unitCode } : undefined);
-const prop = (name: string, value: unknown, unitText?: string) => (value == null || value === '' ? null : { '@type': 'PropertyValue', name, value, ...(unitText ? { unitText } : {}) });
-const product = { '@context': 'https://schema.org', '@type': 'Product', '@id': abs(path) + '#product', name: full, model: d.model, brand: { '@type': 'Brand', name: d.vendor },
-  category: label, description: answer, url: abs(path), weight: qv(d.weight_kg, 'KGM'), width: qv(dim?.width_body, 'MMT'), height: qv(dim?.height, 'MMT'), depth: qv(dim?.depth, 'MMT'),
-  additionalProperty: [prop('Rack units', d.rack_units, 'U'), prop('Idle power', p.idle, 'W'), prop('Typical power', p.typical, 'W'), prop('Maximum power', p.max, 'W'),
-    prop('Airflow', d.airflow), prop('Ports', d.ports_summary), prop('List price (USD)', d.list_price?.usd), prop('List price date', d.list_price?.date)].filter(Boolean),
-  subjectOf: { '@id': abs('/devices/') + '#dataset' } };
+// JSON-LD: a TechArticle about the model, not a Product. Google's Product snippets need offers, a review or a rating, and
+// these pages sell nothing (the catalog's list price is a dated launch or reseller price, not an offer), so a Product node
+// here is an invalid item in Search Console (alert 2026-11-23). The specs stay in the visible table and the description.
+const spec = { '@context': 'https://schema.org', '@type': 'TechArticle', '@id': abs(path) + '#spec', headline: `${full} specs and power`,
+  name: full, description: answer, url: abs(path), inLanguage: 'en',
+  dateModified: note && note.data.updated > d.updated ? note.data.updated : d.updated,
+  about: { '@type': 'Thing', name: full, description: d.name }, image: abs(note ? `/devices/og/${slug}.png` : '/og/hub.png'),
+  author: { '@id': `${abs('/')}#org` }, publisher: { '@id': `${abs('/')}#org` }, isPartOf: { '@id': abs('/devices/') + '#dataset' } };
 const base = `${full} Specs & Power`;
 const title = note?.data.title ?? (`${base} | ${BRAND}`.length <= 60 ? `${base} | ${BRAND}` : base.length <= 60 ? base : `${full.slice(0, 48).trim()} Specs`);
 const desc = [`${full}`, d.rack_units && `${d.rack_units}U`, p.idle && `idle ${fmtW(p.idle)}`, p.typical && `typical ${fmtW(p.typical)}`, p.max && `max ${fmtW(p.max)}`, d.weight_kg && `${fmtNum(d.weight_kg)} kg`, price].filter(Boolean).join(', ') + '. Dimensions, ports, airflow and sources.';
@@ -53,7 +54,7 @@ const rows: [string, string | null][] = [
   ['List price', price ? `${price}${d.list_price?.kind ? ` · ${PRICE_KIND[d.list_price.kind] ?? d.list_price.kind}` : ''}${d.list_price?.config ? ` · ${d.list_price.config}` : ''}` : null],
 ];
 ---
-<Base title={title} description={note?.data.description ?? desc.slice(0, 155)} path={path} ogImage={note ? `/devices/og/${slug}.png` : '/og/hub.png'} schema={[product]} section="hub"
+<Base title={title} description={note?.data.description ?? desc.slice(0, 155)} path={path} ogImage={note ? `/devices/og/${slug}.png` : '/og/hub.png'} schema={[spec]} section="hub"
   crumbs={[{ name: 'Devices', path: '/devices' }, { name: label, path: `/devices/${catSlug(d.category)}` }, { name: d.model }]}>
   <section class="section-tight">
     <div class="wrap narrow">
