@@ -6,7 +6,7 @@ h1: "Liquid cooling leaks: what a CDU manifold leak takes out, and how to model 
 directAnswer: "A coolant distribution unit (CDU) separates the facility water from the coolant that runs to the racks, and pumps that coolant through manifolds to cold plates, rear doors or immersion tanks. When a manifold leaks, the loop loses coolant and pressure; leak detection should close that manifold's isolation valves, so only the racks it serves lose cooling and their chips throttle or shut down while the rest of the loop runs on. How much coolant reaches the floor depends on how fast the leak is detected and isolated, and how much the isolated section holds."
 section: "guides"
 order: 18
-updated: "2026-10-27"
+updated: "2026-12-18"
 calculator: "rack-power"
 shots:
   - { name: "water-gpu-row", alt: "Water layer of a 96-rack hall: a liquid-cooled GPU row coloured by coolant return temperature (estimated, 28 to 50 °C), with CDUs and UPS units in the background.", caption: "Coolant return temperature along a liquid-cooled GPU row, estimated." }
@@ -112,6 +112,12 @@ How the importer reads it:
 - `coolant` and `return_c` are read for the flow only; the model keeps no coolant type.
 
 If the Power sheet has mechanical boards (names with mech, cooling, HVAC or CDU), the CDUs and cooling units run from them, and DC Sim flags CDU pumps that are not on UPS. The [Excel template page](../../excel-template/) lists every sheet and column.
+
+### Rehearse a leak alarm without disturbing the live loop
+
+Choose a detector on the drawing and give the exercise team only its alarm label. Ask them to trace the covered area to the manifold, list the racks on that branch and identify any other branches served by the same CDU. Record which answers come from the drawing and which require someone to walk the room.
+
+Repeat the exercise with the detector location known but the leaking connection unknown. The alarm zone and the group of racks that could lose cooling may have different boundaries. Mark both on the diagram and assign an owner to correct missing labels before the next rehearsal.
 
 ## 7. Run the leak what-if
 

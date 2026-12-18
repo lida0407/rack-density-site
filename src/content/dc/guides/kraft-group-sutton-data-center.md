@@ -5,7 +5,7 @@ h1: "Kraft Group data center in Sutton: what the 900 MW plan asks of a town of 9
 directAnswer: "The Kraft Group data center proposed for Sutton, Massachusetts, would grow from two buildings of about 90 MW each in 2029 to ten buildings and roughly 900 MW by 2033, with more than $16 billion of investment, according to a town memo reported by DCD on 11 November 2026. No application has been filed and the town would vote in May 2027."
 section: "guides"
 order: 27
-updated: "2026-11-13"
+updated: "2026-12-18"
 related:
   - { href: "resources/guides/amsterdam-data-center-protest-europe/", label: "Amsterdam data center protest: what site planners face now", kind: "Guide" }
   - { href: "resources/guides/data-center-ballot-measures-ohio-2026/", label: "Data center ballot measures in Ohio: what voters restricted", kind: "Guide" }
@@ -60,6 +60,12 @@ State rules shape that path. Under an executive order from Massachusetts Governo
 The Select Board met on 10 November 2026. It was not a formal public hearing, but public comment was allowed. DCD, citing social media comments after the meeting, reported that residents raised concerns about noise from an operating data center and about a possible moratorium on data centers in the town.
 
 The reaction fits the national pattern. DCD notes that several moratoria and other restrictions were voted on during the 3 November 2026 elections, which we covered in our guide to [data center ballot measures in Ohio](/dc/resources/guides/data-center-ballot-measures-ohio-2026/). In Europe, the same concerns drove the [Amsterdam data center protest](/dc/resources/guides/amsterdam-data-center-protest-europe/) a week earlier.
+
+### How to check a revised Sutton proposal
+
+Put the date and revision of the site plan beside the utility request and the public hearing record. Check whether each document describes the initial construction phase or the entire property. A power request for the completed campus and a water estimate for the opening phase cannot describe the same operating day.
+
+For each figure, note who supplied it, what the figure measures and whether a board has acted on it. If a later filing changes the cooling design, flag the earlier water estimate for review. Keep a request for service separate from a signed commitment to provide it.
 
 ## 5. What to take from it
 

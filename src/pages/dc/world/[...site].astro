@@ -70,6 +70,19 @@ const descriptions: Record<string, string> = {
             <figcaption>Photo: {s.image!.author}, {s.image!.license}, via <a href={s.image!.source_page} rel="noopener">Wikimedia Commons</a></figcaption></figure>
         ) : <WorldMap points={[{ lat: s.lat, lon: s.lon, label: s.name, hot: true }]} title={`${s.name} on the map`} pad={140} />}
         {s.story && <section><h2>The story</h2><p>{s.story}</p></section>}
+        {s.id === "de/equinix-fr5-frankfurt" && (
+          <section>
+            <h2>Planning a connection from FR5</h2>
+            <p>Ask the carrier to name the building and handoff point on the quote. A connection delivered inside FR5 and a circuit extended from another Frankfurt facility can involve different installation work. For a DE-CIX connection, confirm who supplies the access circuit, who orders the cross-connect and where each party tests the handoff.</p>
+          </section>
+        )}
+        {s.id === "us/westin-building-seattle" && (
+          <section>
+            <h2>How to check route diversity in the Westin Building</h2>
+            <p>Trace each proposed circuit from the tenant rack to the carrier handoff. Ask the provider to identify the riser, meeting room and building entrance used by each route. Different carrier names can hide a shared physical path. Record any common segment before treating the circuits as independent backups.</p>
+          </section>
+        )}
+
         {s.notable?.length ? <section><h2>Notable</h2><ul>{s.notable.map((n) => <li>{n}</li>)}</ul></section> : null}
         {s.expansions?.length ? <section><h2>Expansions</h2><ul>{s.expansions.map((n) => <li>{n}</li>)}</ul></section> : null}
       </div>

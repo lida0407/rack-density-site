@@ -5,7 +5,7 @@ description: Lenovo ThinkCentre M920q Tiny supports up to 32GB DDR4-2666, PCIe 3
 aka:
 - Lenovo M920q
 - ThinkCentre M920 Tiny
-updated: '2026-12-01'
+updated: "2026-12-18"
 cover:
   kind: mini-pc
   lines:
@@ -44,6 +44,10 @@ Lenovo documents two memory slots. Check installed memory and expansion hardware
 | Published memory maximum | 32GB DDR4-2666 |
 | Expansion | Low-profile PCIe 3.0 x8 |
 | Display outputs | HDMI 1.4, DisplayPort 1.2 |
+
+## Should I use the expansion space for storage or networking?
+
+For a router build, sketch the physical network ports you need and check the riser and bracket supplied with the card. With the card installed, plan around M.2 storage. For a storage node, keep the drive bay and check whether the onboard networking meets your needs. Compare the cost of each complete build, including any missing mounting hardware.
 
 ## Can it hold a drive and a PCIe card?
 

@@ -3,7 +3,7 @@ device: "mini_pc/dell/optiplex-7060-micro"
 title: "Dell OptiPlex 7060 Micro Specs: CPU, RAM, Ports, Power"
 description: "Dell OptiPlex 7060 Micro specs include 8th-gen Core T-series CPUs, up to 32 GB RAM, M.2 plus 2.5-inch storage and typical draw of 27 W (our estimate)."
 aka: ["OptiPlex 7060 Micro", "OptiPlex 7060 MFF"]
-updated: "2026-12-01"
+updated: "2026-12-18"
 faq:
   - q: "Which processors are available in the OptiPlex 7060 Micro?"
     a: "Options range from the four-core i3-8100T and i3-8300T to six-core i5-8400T, i5-8500T, i5-8600T and i7-8700T. The i7 has 12 threads."
@@ -37,6 +37,10 @@ Dell lists Core i3, i5 and i7 T-series options for the Micro. The platform uses 
 | Core i7-8700T | 6 cores, 12 threads, up to 4.0 GHz |
 | Memory | 2 × SODIMM, up to 32 GB |
 | Storage | 1 × 2.5-inch bay + 1 × M.2 storage slot |
+
+## What do I need to add a second drive?
+
+If the installed system boots from M.2, ask for a photo of the empty drive area. Check whether the seller includes the carrier and cable for a SATA drive. Put those items on the parts list before comparing used systems. If the node will use shared storage instead, plan the network path for backups alongside normal workload traffic.
 
 ## What RAM and storage can it hold?
 

@@ -3,7 +3,7 @@ device: "server/dell/poweredge-r730"
 title: "Dell PowerEdge R730 Specs: CPU, RAM, Drives and Power"
 description: "Dell PowerEdge R730 is a 13th-generation 2U server with two Xeon E5-2600 v3/v4 sockets, 24 DIMM slots and typical draw of 240 W (our estimate)."
 aka: ["Dell R730", "PowerEdge R730"]
-updated: "2026-12-13"
+updated: "2026-12-18"
 faq:
   - q: "Which generation is the Dell R730?"
     a: "The PowerEdge R730 is a Dell 13th-generation, two-socket 2U rack server."
@@ -43,6 +43,10 @@ The R730 uses the Intel C610 chipset and supports up to two processors. Dell's s
 | Dimensions, H × W × D | 87.3 × 444.0 × 684.0 mm |
 
 Memory options include RDIMM and LRDIMM, with DIMM capacities from 4 GB to 128 GB.
+
+## Can I reuse my R730 memory in a replacement host?
+
+Copy the part number, capacity and type from each installed module. Group the modules by processor and slot, then compare that layout with the replacement server’s memory population guide. A match on DDR4 alone leaves open whether the destination supports the module type and the proposed mix. Price any missing modules before comparing a bare server with a populated one.
 
 ## Which drive bays and RAID controllers are available?
 

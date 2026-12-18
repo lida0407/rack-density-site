@@ -4,7 +4,7 @@ metaTitle: "Proxmox Power Consumption: Measure & Cut It | RACKDENSITY"
 metaDescription: "Measure a Proxmox host's real power draw (wall meter, UPS, IPMI, RAPL), check the CPU governor, cut idle watts, and see if new hardware pays back."
 slug: proxmox-power-usage
 date: 2026-10-14
-updated: 2026-10-14
+updated: "2026-12-18"
 keyword: proxmox power consumption
 supporting: [proxmox power usage, proxmox idle power consumption, proxmox power saving, proxmox reduce power consumption, proxmox power usage monitor]
 answer: "Proxmox has no power meter of its own, and a VM can't see real watts. Measure the host at the wall (smart plug or meter), through the UPS (NUT), or through the server's management controller (IPMI). Then check the CPU scaling driver and governor, enable power-saving states, spin down idle disks, and remove idle hardware, measuring before and after each change."
@@ -56,9 +56,15 @@ cat /proc/cmdline                                           # any governor / pst
 
 - With **intel_pstate** or **amd-pstate in active mode**, only `performance` and `powersave` are offered. `powersave` still scales up under load; the energy preference (EPP) decides how eagerly.
 - With **amd-pstate in guided mode**, the classic governors (`schedutil`, `ondemand` …) return.
-- Try `powersave` (or `schedutil`) for a day: `echo powersave | tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor` (lost at reboot). Measure idle watts before and after. To keep it, add `cpufreq.default_governor=powersave` to the kernel command line and run `proxmox-boot-tool refresh` (systemd-boot) or `update-grub` (GRUB).
+### Test a governor change
 
-Don't trust a default; check what your host actually runs.
+Record the current setting first. If your host offers `powersave`, you can test it until the next reboot. Run the following as root on the test host.
+
+```bash
+echo powersave | tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
+```
+
+Check the active governor again, then measure idle watts and the time it takes to complete a typical job. Restore the original setting if the workload suffers. Only consider making the change persistent after comparing both results.
 
 ## Step 3: cut idle watts (measure after each)
 
@@ -68,6 +74,12 @@ Don't trust a default; check what your host actually runs.
 4. **Remove what idles.** Unused HBAs, 10G NICs, GPUs and extra drives each draw several watts or more around the clock.
 5. **Stop or consolidate idle VMs.** Busy-polling guests and many small VMs keep cores out of deep idle. Containers (LXC) usually cost less than a full VM for the same service.
 6. **Fans and BMC profiles.** On rack servers, a "minimum power" or "optimal" profile in the management controller can lower fan speed and idle draw.
+
+### Did the change actually save energy?
+
+Compare matched periods on the same meter. Keep the guest list, storage configuration and scheduled tasks the same. Note whether a backup, scrub or migration ran in either period. A quiet reading immediately after a reboot can miss work that starts later.
+
+For a cluster, add the energy readings across all affected hosts. If you moved guests to another node, include the receiving node in both totals. Check job completion times as well. A lower wattage can still use more energy if a job runs longer.
 
 ## Step 4: is new hardware worth it?
 

@@ -5,7 +5,7 @@ description: 'Lenovo ThinkSystem SR650 V3: 2U rack server, one or two Xeon Scala
 aka:
 - Lenovo SR650 V3
 - ThinkSystem SR650 Gen 3
-updated: '2026-12-01'
+updated: "2026-12-18"
 cover:
   kind: rack
   u: 2
@@ -45,6 +45,10 @@ Lenovo lists supported processors with up to 64 cores each. Memory capacity reac
 | Memory slots | 32 with two processors |
 | Maximum RDIMM memory | 8TB |
 | Catalog chassis depth | 766 mm |
+
+## Will the quoted SR650 V3 support a later storage expansion?
+
+Draw the intended drive layout twice, for delivery and for the final build. Ask the supplier to mark the backplanes, cables, controllers and risers required for each. Check the final layout against the processor count on the quote. A planned expansion that needs another controller may also take the slot reserved for a network adapter.
 
 ## Which storage and network options matter?
 

@@ -3,7 +3,7 @@ device: "server/dell/poweredge-r730xd"
 title: "Dell PowerEdge R730xd Specs: Drives, CPU, RAM and Power"
 description: "Dell PowerEdge R730xd is a 2U storage server with up to 24 front 2.5-inch or 12 3.5-inch bays, two Xeon E5-2600 v3/v4 sockets and 3 TB of DDR4."
 aka: ["Dell R730xd", "PowerEdge R730xd", "R730xd"]
-updated: "2026-12-13"
+updated: "2026-12-18"
 cover:
   kind: "rack"
   u: 2
@@ -43,6 +43,10 @@ The Dell PowerEdge R730xd is a 13th-generation, two-socket 2U rack server built 
 | Dimensions, H × W × D | 87.3 × 444.0 × 684.0 mm |
 
 Dell's R730xd Owner's Manual lists up to two Intel Xeon E5-2600 v3 or v4 processors. Dell's R730xd spec sheet lists 24 DDR4 slots taking 4 GB to 128 GB DIMMs, up to 3 TB of memory and speeds up to 2400 MT/s.
+
+## How many R730xd bays can I use for data?
+
+Start with a photograph of the actual front and rear bays. Mark each position as boot, data, spare or empty. For each empty bay, confirm that the backplane, controller connection and carrier are present. Count the positions that accept your drive size before calculating usable capacity after redundancy. Keep optional rear bays out of the total until the seller confirms the kit.
 
 ## Which drive layouts does the R730xd support?
 

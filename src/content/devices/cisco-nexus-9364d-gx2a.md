@@ -5,7 +5,7 @@ description: "See Cisco Nexus 9364D-GX2A switch specs for 64 fixed 400G QSFP-DD 
 aka:
 - N9K-C9364D-GX2A
 - Cisco N9364D-GX2A
-updated: '2026-12-01'
+updated: "2026-12-18"
 cover:
   kind: rack
   u: 2
@@ -42,6 +42,10 @@ The Cisco Nexus 9364D-GX2A is a 2U fixed-port data-center switch with 64 fixed 4
 | Main data ports | 64 x 400G QSFP-DD |
 | Additional data ports | 2 x 1/10G SFP+ |
 | Bandwidth | 51.2 Tbps |
+
+## Which side of the rack should face the ports?
+
+Start with the patch panels and mark the preferred cable route. Confirm the airflow direction of the installed fans and power supplies against the cold aisle before choosing the mounting orientation. Add the expected optics load to the power worksheet only if the switch estimate excludes it. Leave enough room to remove a transceiver with adjacent ports populated.
 
 ## Which ports should a buyer check?
 

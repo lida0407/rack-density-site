@@ -5,7 +5,7 @@ description: HP EliteDesk 800 G9 Mini, named Elite Mini by HP, supports 64 GB DD
 aka:
 - HP Elite Mini 800 G9
 - HP EliteDesk 800 G9 Desktop Mini PC
-updated: '2026-12-01'
+updated: "2026-12-18"
 cover:
   kind: mini-pc
   lines:
@@ -44,6 +44,10 @@ The catalog records a body measuring 177 mm wide, 175 mm deep and 34 mm high, wi
 | Memory sockets | Two SODIMM |
 | M.2 storage slots | Two M.2 2280 |
 | Wired network | Intel I219LM GbE |
+
+## How should I compare used G9 Mini configurations?
+
+Ask for the installed memory layout and the contents of each storage slot. A larger total SSD capacity can still leave less room for a later upgrade if every slot is occupied. List the modules and drives you would have to replace, then compare the cost of reaching the same final configuration. Include the supplied adapter and any rear port options you need.
 
 ## Which ports and upgrades should be checked?
 

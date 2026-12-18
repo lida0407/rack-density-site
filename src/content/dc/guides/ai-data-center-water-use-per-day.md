@@ -5,7 +5,7 @@ h1: "AI data center water use per day: cooling design, climate and the numbers t
 directAnswer: "AI data center water use per day can reach 10 million gallons for a 1 GW campus, researcher Shaolei Ren of the University of California, Riverside told CNBC on 5 November 2026, while a site on dry cooling may use almost none for most of the year. The internal liquid loop barely loses water. The external heat rejection method and the weather decide the daily figure."
 section: "guides"
 order: 25
-updated: "2026-12-13"
+updated: "2026-12-18"
 related:
   - { href: "resources/guides/liquid-cooling-leak-what-if/", label: "Liquid cooling leak what-if: isolation loops and containment", kind: "Guide" }
   - { href: "resources/guides/rack-power-capacity-planning/", label: "Rack power capacity planning with the 80 % rule", kind: "Guide" }
@@ -38,6 +38,12 @@ There are two main ways to reject the heat, and each costs something different. 
 Many sites mix the two by season, with dry cooling in cold months and evaporative cooling when it is hot. The Indiana campus above keeps power use down in summer by spraying mist into the air rather than relying only on refrigeration. For a planner, every gallon saved in summer shows up as extra electrical load, which has to fit inside the site's power envelope; see [rack power capacity planning](/dc/resources/guides/rack-power-capacity-planning/).
 
 Disclosed totals keep rising. CNBC reports that one global colocation operator used 1.2 billion gallons of water across its operations in 2025, up 10% on the year before. The Lincoln Institute notes that one large search company reported more than 5 billion gallons across its data centers in 2023, with 31% of its freshwater withdrawals from watersheds at medium or high risk of scarcity.
+
+### How to check a daily water estimate
+
+Ask for the meter boundary, the reporting period and the operating load behind the figure. A utility meter can include offices and landscaping. A cooling tower makeup meter covers a narrower use. Comparing them directly can make a change in scope look like a change in efficiency.
+
+For a daily average, divide metered volume by the days covered by the reading. For a peak day, use the largest daily reading from the same meter. If you only have an annual total, label the peak as unknown. Keep water withdrawn and water consumed in separate columns, especially when some water returns to the utility.
 
 ## 4. How much water storage does a data center need?
 

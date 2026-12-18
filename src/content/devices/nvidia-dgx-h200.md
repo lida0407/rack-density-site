@@ -5,7 +5,7 @@ description: 'NVIDIA DGX H200: eight H200 GPUs, 1,128GB GPU memory and an 8U cha
 aka:
 - DGX H200 system
 - NVIDIA DGX H200 server
-updated: '2026-12-01'
+updated: "2026-12-18"
 cover:
   kind: rack
   u: 8
@@ -47,6 +47,10 @@ Each H200 GPU has 141GB of memory. The two host processors have 56 cores each, a
 | System memory | 2 TB |
 | Rack height | 8U |
 | Standard configuration maximum | 10.2 kW |
+
+## What belongs on a DGX H200 delivery plan?
+
+Mark the intended rack position and record the loaded rack weight with the system installed. Ask the facility team to check the delivery route, lift access and floor rating at that position. For the power review, map each cord to its outlet and upstream feed. Compare the load remaining on each feed after a loss with the site limit. Keep the system maximum separate from the measured draw used for energy budgeting.
 
 ## What storage and network connections are included?
 

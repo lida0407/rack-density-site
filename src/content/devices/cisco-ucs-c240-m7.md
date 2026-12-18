@@ -5,7 +5,7 @@ description: 'Cisco UCS C240 M7: 2U rack server with 32 DDR5 DIMM slots, up to 8
 aka:
 - Cisco C240 M7
 - UCS C240 M7 rack server
-updated: '2026-12-01'
+updated: "2026-12-18"
 cover:
   kind: rack
   u: 2
@@ -51,6 +51,10 @@ Memory and expansion depend on the configuration you buy. Cisco lists up to four
 | Maximum memory | 8 TB |
 | PCIe 5.0 expansion | Up to 4 slots |
 | Typical power | 480 W, our estimate |
+
+## What should I record before moving a C240 M7?
+
+Record the chassis variant, management mode and adapter positions. Label the management connection separately from the workload links, then map each cable to its switch and port. If the destination uses a different management setup, ask the receiving team who will own the boot policy and network configuration before scheduling the move.
 
 ## Which storage version should you choose?
 

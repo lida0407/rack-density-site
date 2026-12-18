@@ -4,7 +4,7 @@ metaTitle: "Homelab Power Consumption Calculator | RACKDENSITY"
 metaDescription: "Add your devices and electricity price to see your homelab's average watts, kWh and cost per month and year, which device costs most, and its heat."
 slug: homelab-power-calculator
 date: 2026-10-14
-updated: 2026-10-14
+updated: "2026-12-18"
 keyword: homelab power consumption calculator
 supporting: [homelab electricity cost calculator, server electricity cost calculator, home server electricity cost, homelab power cost]
 answer: "Monthly cost = average watts × 730 hours ÷ 1,000 × your price per kWh. A lab that averages 200 W uses 146 kWh a month: about €44 at €0.30/kWh or $25 at $0.17/kWh. Idle draw is most of the bill, because a homelab sits idle most of the day."
@@ -79,6 +79,12 @@ Example lab: one 2U server busy 4 h a day, plus an idle 4-bay NAS, two low-power
 - **Whole lab.** Use a meter at the feed for grid energy or read UPS output watts for the equipment load. A UPS load percentage can be converted to watts only when the manufacturer defines it relative to the watt rating.
 - **Per device:** a smart plug per device for a week, or the server's management controller (`ipmitool dcmi power reading` on most rack servers).
 - **Over time:** log readings to see idle versus busy hours. That's what turns the "Busy h/day" column from a guess into a number.
+
+## Which readings belong in the calculator?
+
+Pick a single measurement boundary. If the meter sits at the input of a UPS, that reading already includes the devices behind it and the UPS losses. Add a separately powered switch only if it sits outside that boundary. Adding each server again would count the same energy twice.
+
+For a server that sleeps between jobs, use the energy recorded over a complete work cycle. Divide watt hours by elapsed hours to get average watts. Enter that average for the full cycle, or enter active and idle loads separately for their respective hours. Use only one method for each device.
 
 ## Where the money goes
 

@@ -3,7 +3,7 @@ device: "server/dell/poweredge-r740"
 title: "Dell PowerEdge R740 Specs: CPU, RAM, Storage and Power"
 description: "Dell R740 is a two-socket 2U Xeon Scalable server with 24 DDR4 slots, BOSS boot options and typical draw of 280 W (our estimate), about €61 monthly."
 aka: ["Dell R740", "PowerEdge R740"]
-updated: "2026-12-01"
+updated: "2026-12-18"
 faq:
   - q: "Which CPUs does the Dell R740 support?"
     a: "Dell lists up to two 2nd Generation Intel Xeon Scalable processors, with up to 28 cores each."
@@ -39,6 +39,10 @@ The two sockets talk over UPI (the R730 used QPI). Memory requires registered EC
 | PCIe | Up to 8 × Gen 3 slots, maximum 4 × x16 |
 | Height × width | 86.8 × 434.0 mm, 482.0 mm wide with rack ears |
 | Maximum weight | 28.6 kg, 3.5-inch chassis; 26.3 kg, 2.5-inch chassis |
+
+## Will the R740 fit with the rear door closed?
+
+Measure between the front and rear mounting posts for the rail kit. Then measure from the front mounting plane to the closed rear door for the chassis, plugs and cable bends. These measurements start at the same place but answer different questions. Mark the vertical power strips on the drawing and check that a technician can slide out a power supply without moving a strip.
 
 ## Which drive bays and boot options are available?
 

@@ -40,6 +40,14 @@ const others = [...byCategory()].filter(([k]) => k !== c && (CATEGORIES[k]?.edit
       <h1>{label}: power, size and list prices</h1>
       <p class="answer">Across the {list.length} models in this category, the median draw is {fmtW(m('idle'))} idle, {fmtW(m('typical'))} typical and {fmtW(m('max'))} at most{w ? `, and the median weight ${fmtNum(w)} kg` : ''}{us.length ? `; rack-mount models take ${us.join(', ')}U` : ''}. Every model lists its sources; ≈ marks our estimates.</p>
       {byU.length > 1 && <p class="small">{byU.map((b) => <span class="cs-chip">{b.n}U: median idle {fmtW(b.idle)} · {b.count} models</span>)}</p>}
+      {c === 'cdu' && (
+        <section>
+          <h2>Should the CDU serve a rack or a row?</h2>
+          <p>Draw the boundary around the racks each coolant distribution unit would serve. For a rack unit, check the space it occupies and where the hoses exit. For a shared row unit, trace the longest branch and list the racks that would lose flow during maintenance.</p>
+          <p>Compare cooling ratings at the same facility water temperature, coolant mixture and flow conditions. Ask for the pressure available at the required flow and compare it with the pressure drop through the proposed loop. Record pump electrical demand separately from cooling capacity.</p>
+        </section>
+      )}
+
       {sizing && <aside class="card sizing"><h2>{sizing.h}</h2><p>{sizing.text}</p><p><a href={u(sizing.href)}>{sizing.link} →</a></p></aside>}
       <div class="tbl"><table>
         <thead><tr><th scope="col">Model</th><th scope="col">U</th><th scope="col">Idle</th><th scope="col">Typical</th><th scope="col">Max</th><th scope="col">Weight</th><th scope="col">List price</th></tr></thead>

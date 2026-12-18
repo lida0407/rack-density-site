@@ -46,6 +46,10 @@ circuit_kW = √3 × V × A × PF / 1000     {c.how.three}</code></pre>
       <p>{c.how.p}</p>
       {locale === 'en' && (
         <>
+          <h2>Can another server fit if the average rack density looks low?</h2>
+          <p>Divide total IT power by the number of racks in the same group to get average kW per rack. Record whether empty racks are included. Adding empty positions lowers the average without changing the load on any occupied rack.</p>
+          <p>For a placement decision, add the proposed server load to the measured peak of its destination rack. Compare that result with the power available after a feed loss and the cooling available in that row. Check the busiest rack separately before using a room average to approve the move.</p>
+
           <h2>{c.kw15.h2}</h2>
           <p>{c.kw15.p}</p>
           <table>
