@@ -44,6 +44,12 @@ const others = [...byCategory()].filter(([k]) => k !== c && (CATEGORIES[k]?.edit
         <section>
           <h2>Should the CDU serve a rack or a row?</h2>
           <p>Draw the boundary around the racks each coolant distribution unit would serve. For a rack unit, check the space it occupies and where the hoses exit. For a shared row unit, trace the longest branch and list the racks that would lose flow during maintenance.</p>
+          <img
+            src={u('/devices/cdu-layout.svg')}
+            width="640" height="320" loading="lazy"
+            style="display:block;width:100%;max-width:640px;height:auto;margin:1.5rem 0"
+            alt="An in-rack CDU serves one rack. A shared row CDU connects several racks, so check which branches lose flow during maintenance."
+          />
           <p>Compare cooling ratings at the same facility water temperature, coolant mixture and flow conditions. Ask for the pressure available at the required flow and compare it with the pressure drop through the proposed loop. Record pump electrical demand separately from cooling capacity.</p>
         </section>
       )}
