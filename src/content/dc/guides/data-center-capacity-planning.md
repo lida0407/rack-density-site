@@ -88,6 +88,20 @@ At month 12, the room still has 400 − 308 = **92 U** and 120 − 88 = **32 kW*
 
 Consider a proposal for another 8 U drawing an estimated 6 kW. It fits both remaining planning budgets. If it adds 6 kW of heat to the same zone, estimated heat rises to 94 kW, above the 88 kW trigger. Compare moving the job to a different zone with freeing capacity here. Recheck the receiving zone before reserving space.
 
+## Compare rack layouts before reserving space
+
+Would spreading the same equipment across rows solve the cooling shortfall? If both rows share the same cooling zone, moving the load between them leaves the zone total unchanged. A different row only helps with that limit if it moves heat to a zone with spare capacity.
+
+Use the same equipment list and peak load for each layout. Mark the serving equipment on your rack diagram, then compare the options in [DC Sim design mode](/product/design/).
+
+| Proposed placement | What to check | Reason to hold the reservation |
+| --- | --- | --- |
+| Keep the racks together | Add their heat to the local peak and check the remaining cooling after a unit outage. | The zone exceeds its planning limit. |
+| Split the racks across zones | Check each zone separately, then trace both power paths back to the shared UPS. | Local cooling fits but the surviving power path cannot carry the combined load. |
+| Reuse space after a migration | Compare the cutover peak with the load after retirement. | The layout only fits once the old servers are off. |
+
+Record the limiting component, the date of the peak reading and the condition that would make each placement viable. A team waiting for a retirement can then see exactly which equipment must come offline before the move.
+
 ## Capacity review checklist
 
 1. Confirm which racks, feeds and cooling units belong to the plan.
